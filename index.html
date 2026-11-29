@@ -585,7 +585,7 @@
   .rec-kpi-k { color: var(--ink-muted) !important; }
   .rec-kpi-v { color: var(--ink) !important; }
   .rec-kpi-s { color: var(--ink-muted) !important; }
-  .ind-card, .org-card, .disp-card {
+  .ind-card, .org-card, .disp-card, .chart-panel, .kv-box, .prov-card {
     background: var(--paper) !important;
     box-shadow: none !important;
   }
@@ -595,7 +595,7 @@
     transform: none !important;
     box-shadow: none !important;
   }
-  .view-tab.active {
+  .view-tab.active, .pill-btn.active {
     background: var(--deep) !important;
     color: var(--paper) !important;
     border-color: var(--deep) !important;
@@ -615,12 +615,122 @@
     color: var(--ink) !important;
     border-bottom: 1px solid var(--line-strong) !important;
   }
+  .drawer-eyebrow { color: var(--ink-muted) !important; }
   .drawer-title { color: var(--ink) !important; }
   .drawer-close {
     background: var(--paper) !important;
     color: var(--ink) !important;
     border: 1px solid var(--line-strong) !important;
   }
+  .ts-tooltip {
+    background: #282b29 !important;
+    color: #f3f2ee !important;
+    border: 1px solid #4c514a !important;
+    min-width: 245px;
+    max-width: 340px;
+  }
+
+  /* Global / Regional / Cluster Chart Controls, Legend Chips & Benchmark Comparison Strip */
+  .agg-ctrl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 8px 10px;
+    margin: 8px 0 6px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .agg-ctrl-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-family: var(--mono);
+  }
+  .agg-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 8px;
+  }
+  .agg-leg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .agg-leg-chip.is-static { cursor: default; background: var(--paper-warm); border-color: var(--line); }
+  .agg-leg-chip.on { background: var(--paper-warm); border-color: var(--ink-soft); }
+  .agg-leg-chip.off { opacity: 0.52; background: var(--paper); border-style: dashed; }
+  .agg-leg-chip:not(.is-static):hover { border-color: var(--deep); }
+  .agg-swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(43, 46, 44, 0.25);
+  }
+  .agg-bench-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .agg-bench-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+  }
+  .agg-bench-card:hover { border-color: var(--deep); }
+  .agg-bench-card.is-active {
+    background: #deded3;
+    border-color: var(--deep);
+    cursor: default;
+  }
+  .agg-bench-k {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-family: var(--mono);
+    color: var(--ink-muted);
+  }
+  .agg-bench-title {
+    font-size: 12.5px;
+    color: var(--ink);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agg-bench-val {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+  .agg-bench-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    font-family: var(--mono);
+  }
+
   #manifoldHost {
     max-width: 1440px;
     margin: 14px auto 24px;
@@ -677,7 +787,7 @@
     </div>
     <div class="view-tabs" role="tablist">
       <button class="view-tab active" id="tabIndicators" type="button">Indicators <span class="cnt" id="tabIndCnt"></span></button>
-      <button class="view-tab tab-manifold-special" id="tabManifold" type="button" title="Interactive 2D/3D map of how 195 countries moved across 897 indicators from 1970 to 2026">Country Map (1970–2026) <span class="cnt">195×57y</span></button>
+      <button class="view-tab tab-manifold-special" id="tabManifold" type="button" title="Interactive 2D/3D map of how 195 countries, 5 UN regions, and 10 climate/energy clusters moved across 897 indicators from 1970 to 2026">Country Map (1970–2026) <span class="cnt">195×57y</span></button>
       <button class="view-tab tab-rec-special" id="tabRecovery" type="button">Recovery Lab <span class="cnt" id="tabRecCnt"></span></button>
       <button class="view-tab" id="tabCountries" type="button">Countries <span class="cnt" id="tabCountryCnt"></span></button>
       <button class="view-tab" id="tabOrgs" type="button">Organizations <span class="cnt" id="tabOrgCnt"></span></button>
@@ -719,6 +829,7 @@
     cat: "all",
     recSlice: "all_panel",    // "all_panel" | "full_national" | "high_conf" | "hurdle_zeros" | "bounded_sum" | "masked_na" | "screening" | "temporal_own"
     regionFilter: "all",
+    clusterFilter: "all",
     orgCat: "all",
     orgDisp: "all",           // "all" | "kept_all" | "rejected_all" | "1" | "2" | "3" | "4" | "5"
     orgGroup: true,           // Group orgs into color-coded Keep vs Reject sections
@@ -948,6 +1059,7 @@
     if (p.has("ogrp")) state.orgGroup = p.get("ogrp") !== "0";
     if (p.has("tier")) state.tierFilter = p.get("tier") || "all";
     if (p.has("reg")) state.regionFilter = p.get("reg") || "all";
+    if (p.has("cgrp")) state.clusterFilter = p.get("cgrp") || "all";
     if (p.has("q")) state.q = p.get("q") || "";
     if (p.get("ind")) {
       state.drawer = {
@@ -957,6 +1069,8 @@
         year: p.get("yr") ? Number(p.get("yr")) : null,
         axisOutliers: false,
         showRecov: p.get("mode") !== "obs",
+        chartMode: ["entity", "regions", "clusters"].includes(p.get("cmode")) ? p.get("cmode") : "entity",
+        aggMethod: ["pop_mean", "mean", "sum"].includes(p.get("agg")) ? p.get("agg") : null,
         entFilter: "all",
       };
     } else if (p.get("country")) {
@@ -977,6 +1091,7 @@
     if (state.view === "orgs" && !state.orgGroup) p.set("ogrp", "0");
     if (state.tierFilter !== "all") p.set("tier", state.tierFilter);
     if (state.regionFilter !== "all") p.set("reg", state.regionFilter);
+    if (state.clusterFilter !== "all") p.set("cgrp", state.clusterFilter);
     if (state.q.trim()) p.set("q", state.q.trim());
     if (state.drawer) {
       if (state.drawer.type === "ind") {
@@ -984,6 +1099,8 @@
         if (state.drawer.entity) p.set("ent", state.drawer.entity);
         if (state.drawer.year) p.set("yr", String(state.drawer.year));
         if (state.drawer.showRecov === false) p.set("mode", "obs");
+        if (state.drawer.chartMode && state.drawer.chartMode !== "entity") p.set("cmode", state.drawer.chartMode);
+        if (state.drawer.aggMethod) p.set("agg", state.drawer.aggMethod);
       } else if (state.drawer.type === "country") {
         p.set("country", String(state.drawer.id));
         if (state.drawer.entFilter && state.drawer.entFilter !== "all") p.set("mode", state.drawer.entFilter);
@@ -1176,11 +1293,11 @@
   function buildBenchBarsSvg(regObj, metricKey, titleStr) {
     if (!regObj) return "";
     const order = [
-      ["MedianCarry", "Median/Carry Baseline", "#94a3b8"],
-      ["BilinearDynFactor", "Bilinear Tensor Factor", "#3b82f6"],
-      ["ChainedMICERidge", "Chained MICE Ridge", "#2563eb"],
-      ["MaskedHurdleModel", "Small Masked Hurdle NN", "#0f766e"],
-      ["RegimeSwitchingEnsemble", "Regime-Switching Ensemble", "#15803d"],
+      ["MedianCarry", "Median/Carry Baseline", "#857854"],
+      ["BilinearDynFactor", "Bilinear Tensor Factor", "#4881B1"],
+      ["ChainedMICERidge", "Chained MICE Ridge", "#2D838D"],
+      ["MaskedHurdleModel", "Small Masked Hurdle NN", "#855280"],
+      ["RegimeSwitchingEnsemble", "Regime-Switching Ensemble", "#2C5B4C"],
     ].filter(([k]) => regObj[k] && Number.isFinite(regObj[k][metricKey]));
     if (!order.length) return "";
 
@@ -1245,7 +1362,7 @@
 
     let html = `
       <section class="rec-hero">
-        <div class="brand-eyebrow" style="color:#9fe3c4;">Stage 13 Pilot-Proven Missing-Value Recovery Pipeline</div>
+        <div class="brand-eyebrow" style="color:var(--ink-muted);">Stage 13 Pilot-Proven Missing-Value Recovery Pipeline</div>
         <h2>Observation &times; Structural Applicability &times; Identification Bounds &times; Two-Part Hurdle Ensemble</h2>
         <p>
           All <b>${DATA.meta.consolidatedCount.toLocaleString()}</b> consolidated climate indicators were audited and processed using the optimal architecture from our pilot study:
@@ -1382,7 +1499,8 @@
   function renderCountriesView() {
     const terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const base = DATA.countries.filter((c) => !terms.length || matchesQuery(c._search, terms));
-    const filtered = state.regionFilter === "all" ? base.slice() : base.filter((c) => c.reg === state.regionFilter);
+    const regFiltered = state.regionFilter === "all" ? base.slice() : base.filter((c) => c.reg === state.regionFilter);
+    const filtered = state.clusterFilter === "all" ? regFiltered : regFiltered.filter((c) => `G${AGG_META.countries[c.iso3]?.g}` === state.clusterFilter);
 
     if (state.countrySort === "obs_ind") filtered.sort((a, b) => (b.icnt - a.icnt) || (b.ccells - a.ccells));
     else if (state.countrySort === "cells") filtered.sort((a, b) => ((b.ccells + b.rcells) - (a.ccells + a.rcells)) || (b.icnt - a.icnt));
@@ -1412,13 +1530,19 @@
         `).join("")}
       </div>
       <div class="toolbar">
-        <span class="results-meta">${filtered.length} countries shown &middot; Click any country to inspect observed &amp; AI-recovered national series</span>
-        <select id="countrySort" class="select-sm">
+        <span class="results-meta">${filtered.length} countries shown &middot; Filter by UN Region above or 64D Climate &amp; Energy Cluster</span>
+        <div class="toolbar-group">
+          <select id="countryClusterFilter" class="select-sm">
+            <option value="all" ${state.clusterFilter === "all" ? "selected" : ""}>All 10 Climate &amp; Energy Clusters</option>
+            ${AGG_META.clusters.map((cl) => `<option value="${esc(cl.code)}" ${state.clusterFilter === cl.code ? "selected" : ""}>${esc(cl.name)} (${cl.n})</option>`).join("")}
+          </select>
+          <select id="countrySort" class="select-sm">
           <option value="total_ind" ${state.countrySort === "total_ind" ? "selected" : ""}>Sort: Total Indicators (Observed + Recovered)</option>
           <option value="obs_ind" ${state.countrySort === "obs_ind" ? "selected" : ""}>Sort: Most Directly Observed Indicators</option>
           <option value="cells" ${state.countrySort === "cells" ? "selected" : ""}>Sort: Total Country-Year Cells</option>
           <option value="alpha" ${state.countrySort === "alpha" ? "selected" : ""}>Sort: Country A &rarr; Z</option>
-        </select>
+          </select>
+        </div>
       </div>
       <div class="org-grid">
         ${filtered.map((c) => `
@@ -1431,7 +1555,8 @@
               <div class="org-card-dom">${esc(c.reg)}${c.sub ? " &middot; " + esc(c.sub) : ""}</div>
               <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;">
                 ${c.inc ? `<span class="badge badge-dom">${esc(c.inc)}</span>` : ""}
-                ${c.rcnt > 0 ? `<span class="badge badge-rec">+${c.rcnt} AI-recovered</span>` : ""}
+                ${AGG_META.countries[c.iso3] !== undefined ? `<span class="badge badge-dom" title="${esc(AGG_CLUST_BY_GID.get(AGG_META.countries[c.iso3].g)?.name || "")}"><span class="agg-swatch" style="background:${AGG_CLUST_BY_GID.get(AGG_META.countries[c.iso3].g)?.chartColor || "#4881B1"};width:7px;height:7px;margin-right:4px;"></span>G${AGG_META.countries[c.iso3].g}</span>` : ""}
+                ${c.rcnt > 0 ? `<span class="badge badge-rec">+${c.rcnt} recovered</span>` : ""}
               </div>
             </div>
             <div class="org-card-foot">
@@ -1591,7 +1716,7 @@
     return `
       <div class="conf-strip">
         <div style="max-width:940px;">
-          <div style="font-weight:700;color:#9fe3c4;font-size:11.5px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:2px;">
+          <div style="font-weight:700;color:var(--ink-muted);font-size:11.5px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:2px;">
             3-Gate Keep vs. Reject Provenance Audit &amp; Statistical-Primary Confidence Calibration
           </div>
           <div>
@@ -1650,8 +1775,242 @@
     `;
   }
 
-  /* Inline SVG Sparkline Helper */
-  function buildSparklineSvg(pts, isRecovered = false) {
+  /* === BIT Global, Regional & Manifold-Cluster Aggregation & Multi-Series Chart Engine === */
+  const AGG_META = {"global":{"key":"GLOBAL","name":"Global Benchmark","short":"Global","n":195,"pop":8177226968,"color":"#4B4E85","dash":"9,3,2.5,3","marker":"diamond"},"regions":[{"key":"REG:Europe","id":"Europe","name":"Europe (UN Region)","short":"Europe","n":44,"pop":742959648,"color":"#4881B1","dash":"6,3","marker":"square","isos":["ALB","AND","AUT","BEL","BGR","BIH","BLR","CHE","CZE","DEU","DNK","ESP","EST","FIN","FRA","GBR","GRC","HRV","HUN","IRL","ISL","ITA","LIE","LTU","LUX","LVA","MCO","MDA","MKD","MLT","MNE","NLD","NOR","POL","PRT","ROU","RUS","SMR","SRB","SVK","SVN","SWE","UKR","VAT"]},{"key":"REG:Asia","id":"Asia","name":"Asia (UN Region)","short":"Asia","n":48,"pop":4794688135,"color":"#B56B35","dash":"2.5,2.5","marker":"triangle","isos":["AFG","ARE","ARM","AZE","BGD","BHR","BRN","BTN","CHN","CYP","GEO","IDN","IND","IRN","IRQ","ISR","JOR","JPN","KAZ","KGZ","KHM","KOR","KWT","LAO","LBN","LKA","MDV","MMR","MNG","MYS","NPL","OMN","PAK","PHL","PRK","PSE","QAT","SAU","SGP","SYR","THA","TJK","TKM","TLS","TUR","UZB","VNM","YEM"]},{"key":"REG:Americas","id":"Americas","name":"Americas (UN Region)","short":"Americas","n":35,"pop":1046244110,"color":"#2C5B4C","dash":"8,3,2,3","marker":"diamond","isos":["ARG","ATG","BHS","BLZ","BOL","BRA","BRB","CAN","CHL","COL","CRI","CUB","DMA","DOM","ECU","GRD","GTM","GUY","HND","HTI","JAM","KNA","LCA","MEX","NIC","PAN","PER","PRY","SLV","SUR","TTO","URY","USA","VCT","VEN"]},{"key":"REG:Africa","id":"Africa","name":"Africa (UN Region)","short":"Africa","n":54,"pop":1546877498,"color":"#855280","dash":"4,3","marker":"circle","isos":["AGO","BDI","BEN","BFA","BWA","CAF","CIV","CMR","COD","COG","COM","CPV","DJI","DZA","EGY","ERI","ETH","GAB","GHA","GIN","GMB","GNB","GNQ","KEN","LBR","LBY","LSO","MAR","MDG","MLI","MOZ","MRT","MUS","MWI","NAM","NER","NGA","RWA","SDN","SEN","SLE","SOM","SSD","STP","SWZ","SYC","TCD","TGO","TUN","TZA","UGA","ZAF","ZMB","ZWE"]},{"key":"REG:Oceania","id":"Oceania","name":"Oceania (UN Region)","short":"Oceania","n":14,"pop":46457577,"color":"#2D838D","dash":"10,3","marker":"hollow","isos":["AUS","FJI","FSM","KIR","MHL","NRU","NZL","PLW","PNG","SLB","TON","TUV","VUT","WSM"]}],"clusters":[{"key":"CLUST:G0","gid":0,"code":"G0","name":"G0: Net-Zero Policy & Clean-Grid Leaders","short":"G0 \u00b7 Net-Zero Policy & Clean-Grid Leaders","n":50,"pop":1124993035,"color":"#4881B1","dash":"","marker":"circle","isos":["AND","ARM","AUT","BEL","BGR","BIH","BLR","BWA","CAN","CHE","CYP","CZE","DEU","DNK","EGY","ESP","EST","FIN","FRA","GBR","GEO","GRC","HRV","HUN","IRL","ITA","KAZ","LIE","LSO","LTU","LUX","LVA","MDA","MKD","MNE","MNG","NLD","NOR","POL","PRT","ROU","RUS","SRB","SVK","SVN","SWE","TUR","UKR","UZB","ZAF"],"chartColor":"#4881B1"},{"key":"CLUST:G1","gid":1,"code":"G1","name":"G1: Emerging Rapidly Urbanizing Low-Grid","short":"G1 \u00b7 Emerging Rapidly Urbanizing Low-Grid","n":47,"pop":849381528,"color":"#857854","dash":"6,3","marker":"square","isos":["AFG","BDI","BEN","BFA","BTN","CAF","CIV","CMR","COG","COM","CUB","DJI","ERI","GAB","GHA","GIN","GMB","GNB","GNQ","HTI","KEN","KGZ","LAO","LBR","MAR","MDG","MOZ","MRT","MWI","NER","NIC","RWA","SDN","SEN","SLE","SOM","SSD","STP","SWZ","TCD","TGO","TJK","TUN","TZA","UGA","ZMB","ZWE"],"chartColor":"#857854"},{"key":"CLUST:G5","gid":5,"code":"G5","name":"G5: Emerging Solar & Electrifying Growth","short":"G5 \u00b7 Emerging Solar & Electrifying Growth","n":35,"pop":4981709468,"color":"#596117","dash":"2.5,2.5","marker":"triangle","isos":["AGO","ARG","BGD","BOL","BRN","CHL","CHN","COL","CRI","ECU","GTM","IDN","IND","IRN","JPN","KOR","LKA","MEX","MLI","MMR","MYS","NGA","NZL","PAK","PAN","PER","PHL","PRK","PRY","SLV","THA","URY","VEN","VNM","WSM"],"chartColor":"#596117"},{"key":"CLUST:G7","gid":7,"code":"G7","name":"G7: Pacific Maritime Small-Island States","short":"G7 \u00b7 Pacific Maritime Small-Island States","n":16,"pop":361583199,"color":"#2D838D","dash":"8,3,2,3","marker":"diamond","isos":["FJI","FSM","GUY","KIR","MDV","MHL","NAM","NRU","PNG","SLB","SUR","TLS","TON","TUV","USA","VUT"],"chartColor":"#2D838D"},{"key":"CLUST:G8","gid":8,"code":"G8","name":"G8: Arid Petro-Cooling & High-Density Hubs","short":"G8 \u00b7 Arid Petro-Cooling & High-Density Hubs","n":15,"pop":202848070,"color":"#4B4E85","dash":"10,3","marker":"hollow","isos":["ARE","BHR","COD","HND","KWT","LBY","MCO","MLT","OMN","QAT","SAU","SGP","SMR","TTO","VAT"],"chartColor":"#4B4E85"},{"key":"CLUST:G10","gid":10,"code":"G10","name":"G10: Caribbean & Atlantic Small-Island States","short":"G10 \u00b7 Caribbean & Atlantic Small-Island States","n":12,"pop":17014069,"color":"#4881B1","dash":"4,2,1.5,2","marker":"circle","isos":["ATG","BHS","BRB","DMA","DOM","GRD","JAM","KNA","LCA","MUS","SYC","VCT"],"chartColor":"#2C5B4C"},{"key":"CLUST:G11","gid":11,"code":"G11","name":"G11: Arid Hydrocarbon & Water-Stress States","short":"G11 \u00b7 Arid Hydrocarbon & Water-Stress States","n":12,"pop":513999205,"color":"#857854","dash":"5,4","marker":"square","isos":["AZE","BRA","CPV","ETH","IRQ","ISR","JOR","LBN","PSE","SYR","TKM","YEM"],"chartColor":"#855280"},{"key":"CLUST:G4","gid":4,"code":"G4","name":"G4: Resource & Hydropower Continental States","short":"G4 \u00b7 Resource & Hydropower Continental States","n":4,"pop":77791707,"color":"#6A2E11","dash":"9,2.5,2,2.5,2,2.5","marker":"triangle","isos":["ALB","AUS","DZA","ISL"],"chartColor":"#6A2E11"},{"key":"CLUST:G3","gid":3,"code":"G3","name":"G3: Historical Agrarian Pre-Grid Baseline","short":"G3 \u00b7 Historical Agrarian Pre-Grid Baseline","n":2,"pop":29635781,"color":"#855280","dash":"3,3","marker":"diamond","isos":["NPL","PLW"],"chartColor":"#B35D6B"},{"key":"CLUST:G12","gid":12,"code":"G12","name":"G12: Tropical Forest & Coastal Transition","short":"G12 \u00b7 Tropical Forest & Coastal Transition","n":2,"pop":18270906,"color":"#2C5B4C","dash":"7,2.5","marker":"hollow","isos":["BLZ","KHM"],"chartColor":"#B56B35"}],"countries":{"AFG":{"pop":43844111,"reg":"Asia","g":1,"gc":1},"AGO":{"pop":39040039,"reg":"Africa","g":5,"gc":0},"ALB":{"pop":2349580,"reg":"Europe","g":4,"gc":0},"AND":{"pop":82904,"reg":"Europe","g":0,"gc":0},"ARE":{"pop":11513149,"reg":"Asia","g":8,"gc":3},"ARG":{"pop":45851378,"reg":"Americas","g":5,"gc":0},"ARM":{"pop":3086700,"reg":"Asia","g":0,"gc":0},"ATG":{"pop":94209,"reg":"Americas","g":10,"gc":6},"AUS":{"pop":27614411,"reg":"Oceania","g":4,"gc":0},"AUT":{"pop":9208163,"reg":"Europe","g":0,"gc":0},"AZE":{"pop":10246996,"reg":"Asia","g":11,"gc":1},"BDI":{"pop":14390003,"reg":"Africa","g":1,"gc":1},"BEL":{"pop":11941781,"reg":"Europe","g":0,"gc":0},"BEN":{"pop":14814460,"reg":"Africa","g":1,"gc":1},"BFA":{"pop":24074580,"reg":"Africa","g":1,"gc":1},"BGD":{"pop":175686899,"reg":"Asia","g":5,"gc":0},"BGR":{"pop":6433302,"reg":"Europe","g":0,"gc":0},"BHR":{"pop":1600366,"reg":"Asia","g":8,"gc":3},"BHS":{"pop":403033,"reg":"Americas","g":10,"gc":6},"BIH":{"pop":3140095,"reg":"Europe","g":0,"gc":0},"BLR":{"pop":9085991,"reg":"Europe","g":0,"gc":0},"BLZ":{"pop":422924,"reg":"Americas","g":12,"gc":1},"BOL":{"pop":12581843,"reg":"Americas","g":5,"gc":0},"BRA":{"pop":212812405,"reg":"Americas","g":11,"gc":3},"BRB":{"pop":282623,"reg":"Americas","g":10,"gc":6},"BRN":{"pop":466330,"reg":"Asia","g":5,"gc":0},"BTN":{"pop":796682,"reg":"Asia","g":1,"gc":1},"BWA":{"pop":2562122,"reg":"Africa","g":0,"gc":0},"CAF":{"pop":5513282,"reg":"Africa","g":1,"gc":1},"CAN":{"pop":41651653,"reg":"Americas","g":0,"gc":0},"CHE":{"pop":9092436,"reg":"Europe","g":0,"gc":0},"CHL":{"pop":19859921,"reg":"Americas","g":5,"gc":0},"CHN":{"pop":1406585000,"reg":"Asia","g":5,"gc":0},"CIV":{"pop":32711547,"reg":"Africa","g":1,"gc":1},"CMR":{"pop":29879337,"reg":"Africa","g":1,"gc":1},"COD":{"pop":112832473,"reg":"Africa","g":8,"gc":1},"COG":{"pop":6484437,"reg":"Africa","g":1,"gc":1},"COL":{"pop":53425635,"reg":"Americas","g":5,"gc":0},"COM":{"pop":882847,"reg":"Africa","g":1,"gc":1},"CPV":{"pop":527326,"reg":"Africa","g":11,"gc":1},"CRI":{"pop":5152950,"reg":"Americas","g":5,"gc":0},"CUB":{"pop":10937203,"reg":"Americas","g":1,"gc":1},"CYP":{"pop":1370754,"reg":"Asia","g":0,"gc":0},"CZE":{"pop":10886878,"reg":"Europe","g":0,"gc":0},"DEU":{"pop":83491249,"reg":"Europe","g":0,"gc":0},"DJI":{"pop":1184076,"reg":"Africa","g":1,"gc":1},"DMA":{"pop":65871,"reg":"Americas","g":10,"gc":6},"DNK":{"pop":6009169,"reg":"Europe","g":0,"gc":0},"DOM":{"pop":11520487,"reg":"Americas","g":10,"gc":6},"DZA":{"pop":47435312,"reg":"Africa","g":4,"gc":0},"ECU":{"pop":18289896,"reg":"Americas","g":5,"gc":0},"EGY":{"pop":118365995,"reg":"Africa","g":0,"gc":1},"ERI":{"pop":3607003,"reg":"Africa","g":1,"gc":1},"ESP":{"pop":49355143,"reg":"Europe","g":0,"gc":0},"EST":{"pop":1366475,"reg":"Europe","g":0,"gc":0},"ETH":{"pop":135472051,"reg":"Africa","g":11,"gc":3},"FIN":{"pop":5646436,"reg":"Europe","g":0,"gc":0},"FJI":{"pop":933154,"reg":"Oceania","g":7,"gc":5},"FRA":{"pop":68720337,"reg":"Europe","g":0,"gc":0},"FSM":{"pop":113683,"reg":"Oceania","g":7,"gc":5},"GAB":{"pop":2593130,"reg":"Africa","g":1,"gc":1},"GBR":{"pop":69487000,"reg":"Europe","g":0,"gc":0},"GEO":{"pop":3935766,"reg":"Asia","g":0,"gc":0},"GHA":{"pop":35064272,"reg":"Africa","g":1,"gc":1},"GIN":{"pop":15099727,"reg":"Africa","g":1,"gc":1},"GMB":{"pop":2822093,"reg":"Africa","g":1,"gc":1},"GNB":{"pop":2249515,"reg":"Africa","g":1,"gc":1},"GNQ":{"pop":1938431,"reg":"Africa","g":1,"gc":1},"GRC":{"pop":10413962,"reg":"Europe","g":0,"gc":0},"GRD":{"pop":117303,"reg":"Americas","g":10,"gc":6},"GTM":{"pop":18687881,"reg":"Americas","g":5,"gc":0},"GUY":{"pop":835986,"reg":"Americas","g":7,"gc":5},"HND":{"pop":11005850,"reg":"Americas","g":8,"gc":1},"HRV":{"pop":3876200,"reg":"Europe","g":0,"gc":0},"HTI":{"pop":11906095,"reg":"Americas","g":1,"gc":1},"HUN":{"pop":9514251,"reg":"Europe","g":0,"gc":0},"IDN":{"pop":285721236,"reg":"Asia","g":5,"gc":0},"IND":{"pop":1463865525,"reg":"Asia","g":5,"gc":0},"IRL":{"pop":5484367,"reg":"Europe","g":0,"gc":0},"IRN":{"pop":92417681,"reg":"Asia","g":5,"gc":0},"IRQ":{"pop":47020774,"reg":"Asia","g":11,"gc":1},"ISL":{"pop":392404,"reg":"Europe","g":4,"gc":0},"ISR":{"pop":10122800,"reg":"Asia","g":11,"gc":1},"ITA":{"pop":58915656,"reg":"Europe","g":0,"gc":0},"JAM":{"pop":2837077,"reg":"Americas","g":10,"gc":6},"JOR":{"pop":11520684,"reg":"Asia","g":11,"gc":1},"JPN":{"pop":123366734,"reg":"Asia","g":5,"gc":0},"KAZ":{"pop":20843754,"reg":"Asia","g":0,"gc":0},"KEN":{"pop":57532493,"reg":"Africa","g":1,"gc":1},"KGZ":{"pop":7343064,"reg":"Asia","g":1,"gc":0},"KHM":{"pop":17847982,"reg":"Asia","g":12,"gc":1},"KIR":{"pop":136488,"reg":"Oceania","g":7,"gc":5},"KNA":{"pop":46922,"reg":"Americas","g":10,"gc":6},"KOR":{"pop":51684564,"reg":"Asia","g":5,"gc":0},"KWT":{"pop":4865298,"reg":"Asia","g":8,"gc":3},"LAO":{"pop":7873046,"reg":"Asia","g":1,"gc":1},"LBN":{"pop":5849421,"reg":"Asia","g":11,"gc":1},"LBR":{"pop":5731206,"reg":"Africa","g":1,"gc":1},"LBY":{"pop":7458555,"reg":"Africa","g":8,"gc":3},"LCA":{"pop":180149,"reg":"Americas","g":10,"gc":6},"LIE":{"pop":41024,"reg":"Europe","g":0,"gc":0},"LKA":{"pop":21756000,"reg":"Asia","g":5,"gc":0},"LSO":{"pop":2363325,"reg":"Africa","g":0,"gc":0},"LTU":{"pop":2888774,"reg":"Europe","g":0,"gc":0},"LUX":{"pop":686970,"reg":"Europe","g":0,"gc":0},"LVA":{"pop":1847785,"reg":"Europe","g":0,"gc":0},"MAR":{"pop":38430770,"reg":"Africa","g":1,"gc":0},"MCO":{"pop":38341,"reg":"Europe","g":8,"gc":6},"MDA":{"pop":2360527,"reg":"Europe","g":0,"gc":0},"MDG":{"pop":32740678,"reg":"Africa","g":1,"gc":1},"MDV":{"pop":529676,"reg":"Asia","g":7,"gc":5},"MEX":{"pop":131946900,"reg":"Americas","g":5,"gc":0},"MHL":{"pop":36282,"reg":"Oceania","g":7,"gc":5},"MKD":{"pop":1820909,"reg":"Europe","g":0,"gc":0},"MLI":{"pop":25198821,"reg":"Africa","g":5,"gc":0},"MLT":{"pop":579704,"reg":"Europe","g":8,"gc":6},"MMR":{"pop":54850648,"reg":"Asia","g":5,"gc":2},"MNE":{"pop":623129,"reg":"Europe","g":0,"gc":0},"MNG":{"pop":3568978,"reg":"Asia","g":0,"gc":0},"MOZ":{"pop":35631653,"reg":"Africa","g":1,"gc":1},"MRT":{"pop":5315065,"reg":"Africa","g":1,"gc":1},"MUS":{"pop":1243741,"reg":"Africa","g":10,"gc":6},"MWI":{"pop":22216120,"reg":"Africa","g":1,"gc":1},"MYS":{"pop":35977838,"reg":"Asia","g":5,"gc":0},"NAM":{"pop":3092816,"reg":"Africa","g":7,"gc":5},"NER":{"pop":27917831,"reg":"Africa","g":1,"gc":1},"NGA":{"pop":237527782,"reg":"Africa","g":5,"gc":0},"NIC":{"pop":7007502,"reg":"Americas","g":1,"gc":1},"NLD":{"pop":18087633,"reg":"Europe","g":0,"gc":0},"NOR":{"pop":5610870,"reg":"Europe","g":0,"gc":0},"NPL":{"pop":29618118,"reg":"Asia","g":3,"gc":0},"NRU":{"pop":12025,"reg":"Oceania","g":7,"gc":5},"NZL":{"pop":5324700,"reg":"Oceania","g":5,"gc":0},"OMN":{"pop":5494691,"reg":"Asia","g":8,"gc":3},"PAK":{"pop":255219554,"reg":"Asia","g":5,"gc":0},"PAN":{"pop":4571189,"reg":"Americas","g":5,"gc":0},"PER":{"pop":34576665,"reg":"Americas","g":5,"gc":0},"PHL":{"pop":116786962,"reg":"Asia","g":5,"gc":0},"PLW":{"pop":17663,"reg":"Oceania","g":3,"gc":3},"PNG":{"pop":10762817,"reg":"Oceania","g":7,"gc":5},"POL":{"pop":36435861,"reg":"Europe","g":0,"gc":0},"PRK":{"pop":26571036,"reg":"Asia","g":5,"gc":0},"PRT":{"pop":10804871,"reg":"Europe","g":0,"gc":0},"PRY":{"pop":7013078,"reg":"Americas","g":5,"gc":0},"PSE":{"pop":5413596,"reg":"Asia","g":11,"gc":1},"QAT":{"pop":2972215,"reg":"Asia","g":8,"gc":3},"ROU":{"pop":19020271,"reg":"Europe","g":0,"gc":0},"RUS":{"pop":143513328,"reg":"Europe","g":0,"gc":0},"RWA":{"pop":14569341,"reg":"Africa","g":1,"gc":1},"SAU":{"pop":36973555,"reg":"Asia","g":8,"gc":3},"SDN":{"pop":51662147,"reg":"Africa","g":1,"gc":1},"SEN":{"pop":18931966,"reg":"Africa","g":1,"gc":1},"SGP":{"pop":6111175,"reg":"Asia","g":8,"gc":6},"SLB":{"pop":838645,"reg":"Oceania","g":7,"gc":5},"SLE":{"pop":8819794,"reg":"Africa","g":1,"gc":1},"SLV":{"pop":6365503,"reg":"Americas","g":5,"gc":0},"SMR":{"pop":34109,"reg":"Europe","g":8,"gc":6},"SOM":{"pop":19654739,"reg":"Africa","g":1,"gc":1},"SRB":{"pop":6549143,"reg":"Europe","g":0,"gc":0},"SSD":{"pop":12188788,"reg":"Africa","g":1,"gc":1},"STP":{"pop":240254,"reg":"Africa","g":1,"gc":1},"SUR":{"pop":639850,"reg":"Americas","g":7,"gc":5},"SVK":{"pop":5413813,"reg":"Europe","g":0,"gc":0},"SVN":{"pop":2130986,"reg":"Europe","g":0,"gc":0},"SWE":{"pop":10596620,"reg":"Europe","g":0,"gc":0},"SWZ":{"pop":1256174,"reg":"Africa","g":1,"gc":1},"SYC":{"pop":122730,"reg":"Africa","g":10,"gc":6},"SYR":{"pop":25620427,"reg":"Asia","g":11,"gc":1},"TCD":{"pop":21003705,"reg":"Africa","g":1,"gc":1},"TGO":{"pop":8591626,"reg":"Africa","g":1,"gc":1},"THA":{"pop":71619863,"reg":"Asia","g":5,"gc":0},"TJK":{"pop":10786734,"reg":"Asia","g":1,"gc":0},"TKM":{"pop":7618847,"reg":"Asia","g":11,"gc":3},"TLS":{"pop":1418517,"reg":"Asia","g":7,"gc":5},"TON":{"pop":103742,"reg":"Oceania","g":7,"gc":5},"TTO":{"pop":1367764,"reg":"Americas","g":8,"gc":6},"TUN":{"pop":12348573,"reg":"Africa","g":1,"gc":0},"TUR":{"pop":85878556,"reg":"Asia","g":0,"gc":0},"TUV":{"pop":9492,"reg":"Oceania","g":7,"gc":5},"TZA":{"pop":70545865,"reg":"Africa","g":1,"gc":1},"UGA":{"pop":51384894,"reg":"Africa","g":1,"gc":1},"UKR":{"pop":38980376,"reg":"Europe","g":0,"gc":0},"URY":{"pop":3384688,"reg":"Americas","g":5,"gc":0},"USA":{"pop":341784857,"reg":"Americas","g":7,"gc":5},"UZB":{"pop":37053428,"reg":"Asia","g":0,"gc":0},"VAT":{"pop":825,"reg":"Europe","g":8,"gc":6},"VCT":{"pop":99924,"reg":"Americas","g":10,"gc":6},"VEN":{"pop":28516896,"reg":"Americas","g":5,"gc":0},"VNM":{"pop":101598527,"reg":"Asia","g":5,"gc":1},"VUT":{"pop":335169,"reg":"Oceania","g":7,"gc":5},"WSM":{"pop":219306,"reg":"Oceania","g":5,"gc":0},"YEM":{"pop":41773878,"reg":"Asia","g":11,"gc":1},"ZAF":{"pop":64747319,"reg":"Africa","g":0,"gc":0},"ZMB":{"pop":21913874,"reg":"Africa","g":1,"gc":1},"ZWE":{"pop":16950795,"reg":"Africa","g":1,"gc":1}}};
+  const AGG_REG_BY_KEY = new Map(AGG_META.regions.map((r) => [r.key, r]));
+  const AGG_REG_BY_NAME = new Map(AGG_META.regions.map((r) => [r.id, r]));
+  const AGG_CLUST_BY_KEY = new Map(AGG_META.clusters.map((cl) => [cl.key, cl]));
+  const AGG_CLUST_BY_GID = new Map(AGG_META.clusters.map((cl) => [cl.gid, cl]));
+
+  function isExtensiveIndicator(c) {
+    if (!c || c.s01 === 1) return false;
+    const u = String(c.unit || "").trim();
+    const ul = u.toLowerCase();
+    const ulBase = ul.replace(/\s*(\/|per\s+)(yr|year)s?$/i, "").trim();
+    const nm = String(c.name || "").trim().toLowerCase();
+
+    if (ulBase === "year" || ulBase === "years" || ulBase === "age") return false;
+    const intenUnitTerms = [
+      "%", "percent", "share", "ratio", "score", "index", "rank", "rating",
+      "°c", "°f", "deg", "celsius", "kelvin", "per ", "/cap", "/gdp", "/kwh",
+      "/mwh", "/km", "/mile", "/ha", "/m2", "/m²", "ppm", "ppb", "w/m", "kg m-2",
+      "mm", "cm", "days", "hours", "months", "ph", "intensity", "rate"
+    ];
+    for (const k of intenUnitTerms) {
+      if (ulBase.includes(k)) return false;
+    }
+    const intenNameTerms = [
+      "per capita", "share of", "percentage", "intensity", "score", "index",
+      "rank", "rate of", "anomaly", "anomalies", "temperature", "precipitation",
+      "mean ", "average ", "median ", "ratio"
+    ];
+    for (const k of intenNameTerms) {
+      if (nm.includes(k)) return false;
+    }
+    if (c.gUb === 1) return true;
+    return /(mt|gt|kt|t|kg|g)\s*co2|(mtco2|gtco2|ktco2|tco2|kton)|\b(tonnes?|tons?|twh|gwh|mwh|kwh|pj|ej|tj|toe|mtoe|boe|gw|mw|kw|ha|hectares?|mha|km2|km²|usd|eur|dollars?|billion|million|trillion|people|deaths|jobs|vehicles|cars|chargers|plants|stations|projects|facilities|buildings|dwellings|companies|cities|countries|targets|sectors|indicators)\b/i.test(ulBase);
+  }
+
+  function defaultAggMethod(c) {
+    return isExtensiveIndicator(c) ? "sum" : "pop_mean";
+  }
+
+  function aggMethodLabel(m, short = false) {
+    if (m === "sum") return short ? "Total Sum" : "Total Sum across countries";
+    if (m === "mean") return short ? "Country Mean" : "Equal-weighted country mean";
+    return short ? "Pop-Weighted Mean" : "Population-weighted mean";
+  }
+
+  function quantileSorted(sortedArr, q) {
+    if (!sortedArr.length) return null;
+    if (sortedArr.length === 1) return sortedArr[0];
+    const pos = (sortedArr.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    const nxt = sortedArr[Math.min(sortedArr.length - 1, base + 1)];
+    return sortedArr[base] + rest * (nxt - sortedArr[base]);
+  }
+
+  function buildCohortScope(metaObj, kind, memberIsos, rec, recovMap, naByIso, showRecov, aggMethod, allowGlobalDirectObs) {
+    const appIsos = memberIsos.filter((iso) => !naByIso.has(iso));
+    const nTotal = memberIsos.length;
+    const nApp = appIsos.length;
+
+    const countryData = [];
+    const candidateHistYrs = new Map(); // yr -> count of observed countries
+    let anyRecov = false;
+
+    for (const iso of appIsos) {
+      const sArr = rec.series?.[iso] || null;
+      const rPack = showRecov ? (recovMap?.[iso] || null) : null;
+      if (rPack) anyRecov = true;
+      if (!sArr && !rPack) continue;
+      const sByYr = new Map();
+      if (sArr) {
+        for (const row of sArr) {
+          sByYr.set(row[0], row);
+          candidateHistYrs.set(row[0], (candidateHistYrs.get(row[0]) || 0) + 1);
+        }
+      }
+      const pop = AGG_META.countries[iso]?.pop || 1000000;
+      countryData.push({ iso, pop, sByYr, rPack });
+    }
+
+    const targetYears = new Set();
+    if (showRecov && anyRecov) {
+      for (let yr = 2015; yr <= 2026; yr++) targetYears.add(yr);
+      const minHistCnt = Math.max(3, Math.ceil(0.70 * Math.max(1, countryData.length)));
+      for (const [yr, cnt] of candidateHistYrs.entries()) {
+        if (yr < 2015 && cnt >= minHistCnt) targetYears.add(yr);
+      }
+    } else {
+      const minObsCnt = aggMethod === "sum"
+        ? Math.max(2, Math.ceil(0.60 * Math.max(1, countryData.length)))
+        : Math.min(2, Math.max(1, countryData.length));
+      for (const [yr, cnt] of candidateHistYrs.entries()) {
+        if (cnt >= minObsCnt) targetYears.add(yr);
+      }
+    }
+
+    const sortedYrs = Array.from(targetYears).sort((a, b) => a - b);
+    const points = [];
+    const ptsByYr = new Map();
+
+    for (const yr of sortedYrs) {
+      const ti = (yr >= 2015 && yr <= 2026) ? (yr - 2015) : -1;
+      let sumW = 0, sumV = 0, sumLo = 0, sumHi = 0;
+      let nCnt = 0, nObsCnt = 0;
+      const crossVals = [];
+
+      for (const cd of countryData) {
+        const obsRow = cd.sByYr.get(yr);
+        let val = null, lo = null, hi = null, isObs = false;
+        if (obsRow) {
+          val = obsRow[1]; lo = obsRow[2]; hi = obsRow[3]; isObs = true;
+        } else if (ti >= 0 && cd.rPack && Array.isArray(cd.rPack[1])) {
+          val = cd.rPack[1][ti];
+          lo = cd.rPack[2][ti];
+          hi = cd.rPack[3][ti];
+          isObs = (((cd.rPack[0] >> ti) & 1) === 1);
+        }
+        if (val === null || !Number.isFinite(val)) continue;
+        const w = aggMethod === "sum" ? 1.0 : (aggMethod === "pop_mean" ? cd.pop : 1.0);
+        sumW += w;
+        sumV += w * val;
+        sumLo += w * (Number.isFinite(lo) ? lo : val);
+        sumHi += w * (Number.isFinite(hi) ? hi : val);
+        nCnt += 1;
+        if (isObs) nObsCnt += 1;
+        crossVals.push(val);
+      }
+
+      if (nCnt === 0 || sumW <= 0) continue;
+      crossVals.sort((a, b) => a - b);
+      const denom = aggMethod === "sum" ? 1.0 : sumW;
+      const pt = {
+        yr,
+        val: sumV / denom,
+        lo: sumLo / denom,
+        hi: sumHi / denom,
+        p10Cross: quantileSorted(crossVals, 0.10),
+        p90Cross: quantileSorted(crossVals, 0.90),
+        nCountries: nCnt,
+        nObsCountries: nObsCnt,
+        isAllObs: nObsCnt === nCnt,
+      };
+      points.push(pt);
+      ptsByYr.set(yr, pt);
+    }
+
+    // Also preserve direct multi-org GLOBAL series if available and using default aggregation
+    const directGlobalObs = (allowGlobalDirectObs && Array.isArray(rec.series?.GLOBAL) && rec.series.GLOBAL.length)
+      ? rec.series.GLOBAL
+      : [];
+    if (directGlobalObs.length && points.length === 0) {
+      for (const r of directGlobalObs) {
+        const pt = {
+          yr: r[0], val: r[1], lo: r[2], hi: r[3],
+          p10Cross: r[2], p90Cross: r[3],
+          nCountries: nApp, nObsCountries: nApp, isAllObs: true, isDirectGlobal: true,
+        };
+        points.push(pt);
+        ptsByYr.set(pt.yr, pt);
+      }
+    }
+
+    const chartColor = metaObj.chartColor || metaObj.color;
+    let summaryRow = null;
+    if (points.length > 0) {
+      const prefPt = ptsByYr.get(2025) || points[points.length - 1];
+      summaryRow = {
+        ek: metaObj.key,
+        eName: metaObj.name,
+        shortName: metaObj.short,
+        reg: kind === "global" ? "Planetary / World" : (kind === "region" ? "UN M49 Region" : "64D Manifold Cluster"),
+        rowType: "agg",
+        aggKind: kind,
+        naReason: null,
+        latestYr: prefPt.yr,
+        val: prefPt.val,
+        lo: prefPt.lo,
+        hi: prefPt.hi,
+        nCountries: prefPt.nCountries,
+        nObsCountries: prefPt.nObsCountries,
+        nTotal,
+        inCnt: prefPt.nObsCountries,
+        drpCnt: 0,
+        yMin: points[0].yr,
+        yMax: points[points.length - 1].yr,
+        sparkPts: points.map((p) => [p.yr, p.val]),
+        confCode: prefPt.isAllObs ? 0 : 2,
+        isRecSpark: !prefPt.isAllObs,
+        strokeColor: chartColor,
+      };
+    }
+
+    return {
+      key: metaObj.key,
+      kind,
+      name: metaObj.name,
+      short: metaObj.short,
+      code: metaObj.code || metaObj.short,
+      color: chartColor,
+      dash: metaObj.dash || "",
+      marker: metaObj.marker || "circle",
+      nTotal,
+      nApp,
+      points,
+      ptsByYr,
+      directGlobalObs,
+      summaryRow,
+    };
+  }
+
+  function computeIndicatorAggregates(c, rec, naByIso, showRecov, aggMethod) {
+    const recovMap = rec.recov ? (rec.recov.c || {}) : {};
+    const allIsos = Object.keys(AGG_META.countries);
+    const isDefAgg = aggMethod === defaultAggMethod(c);
+
+    const globalScope = buildCohortScope(
+      AGG_META.global, "global", allIsos, rec, recovMap, naByIso, showRecov, aggMethod, isDefAgg
+    );
+    const regionScopes = AGG_META.regions.map((r) =>
+      buildCohortScope(r, "region", r.isos, rec, recovMap, naByIso, showRecov, aggMethod, false)
+    );
+    const clusterScopes = AGG_META.clusters.map((cl) =>
+      buildCohortScope(cl, "cluster", cl.isos, rec, recovMap, naByIso, showRecov, aggMethod, false)
+    );
+
+    const scopeByKey = new Map();
+    scopeByKey.set("GLOBAL", globalScope);
+    for (const r of regionScopes) scopeByKey.set(r.key, r);
+    for (const cl of clusterScopes) scopeByKey.set(cl.key, cl);
+
+    return { globalScope, regionScopes, clusterScopes, scopeByKey };
+  }
+
+  /* Inline SVG Sparkline Helper (BIT Showcase Mineral Expanded colors) */
+  function buildSparklineSvg(pts, isRecovered = false, strokeOverride = null) {
     if (!pts || pts.length < 2) return `<span style="color:var(--ink-faint);font-size:11px;">1 yr</span>`;
     const w = 88, h = 24, pad = 3;
     const yrs = pts.map((p) => p[0]);
@@ -1665,65 +2024,141 @@
       const y = (h - pad) - ((p[1] - minV) / dv) * (h - 2 * pad);
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(" ");
-    const strokeCol = isRecovered ? "#1f6f50" : "#6b5e3c";
+    const strokeCol = strokeOverride || (isRecovered ? "#2C5B4C" : "#857854");
     const dash = isRecovered ? 'stroke-dasharray="3,2"' : "";
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;"><polyline fill="none" stroke="${strokeCol}" ${dash} stroke-width="1.8" points="${coords}"/></svg>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;"><polyline fill="none" stroke="${strokeCol}" ${dash} stroke-width="1.9" points="${coords}"/></svg>`;
+  }
+
+  function svgMarkerShape(type, cx, cy, r, fill, stroke = "#f3f2ee") {
+    const x = Number(cx), y = Number(cy);
+    if (type === "hollow") {
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#f3f2ee" stroke="${fill}" stroke-width="2"/>`;
+    }
+    if (type === "square") {
+      const s = r * 0.92;
+      return `<rect x="${(x - s).toFixed(1)}" y="${(y - s).toFixed(1)}" width="${(2 * s).toFixed(1)}" height="${(2 * s).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+    }
+    if (type === "diamond") {
+      const d = r * 1.22;
+      return `<polygon points="${x.toFixed(1)},${(y - d).toFixed(1)} ${(x + d).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + d).toFixed(1)} ${(x - d).toFixed(1)},${y.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+    }
+    if (type === "triangle") {
+      const d = r * 1.22;
+      return `<polygon points="${x.toFixed(1)},${(y - d).toFixed(1)} ${(x + d * 0.95).toFixed(1)},${(y + d * 0.78).toFixed(1)} ${(x - d * 0.95).toFixed(1)},${(y + d * 0.78).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+    }
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
   }
 
   let ACTIVE_TS_HOVER = null;
 
-  /* Unified Dynamic Time-Series SVG Chart: Observed Consensus + AI-Recovered 2015–2026 Trajectory & Interactive Hover */
-  function buildTimeSeriesChartSvg(obsSeriesRows, recPack, entityObs, unit, includeOutliersOnAxis, showRecov) {
-    const hasObs = obsSeriesRows && obsSeriesRows.length > 0;
-    const hasRec = showRecov && recPack && Array.isArray(recPack[1]) && recPack[1].length === 12;
-    if (!hasObs && !hasRec) {
-      ACTIVE_TS_HOVER = null;
-      return `<div class="empty-box">No time-series points for this selection.</div>`;
-    }
+  /* Unified Multi-Scope SVG Chart: Entity + Global/Regional/Cluster Benchmarks, Regional Comparison, & Cluster Comparison */
+  function buildMultiScopeChartSvg(cfg) {
+    const {
+      chartMode,       // "entity" | "regions" | "clusters"
+      selEnt,          // ISO3 or "GLOBAL" | "REG:*" | "CLUST:G*"
+      selName,
+      obsSeriesRows,
+      recPack,
+      aggPrimaryScope, // non-null if selEnt is an aggregate scope ("GLOBAL", "REG:*", "CLUST:G*")
+      entityObs,
+      unit,
+      includeOutliersOnAxis,
+      showRecov,
+      overlayScopes,   // array of { scope, color, dash, marker, label }
+      multiScopes,     // array of scopes when chartMode === "regions" or "clusters"
+      pinnedCountry,   // optional { iso, name, obsRows, recPack } when chartMode !== "entity"
+      aggLabel,
+    } = cfg;
 
-    const W = 860, H = 260, padL = 68, padR = 24, padT = 20, padB = 34;
+    const W = 860, H = 276, padL = 68, padR = 24, padT = 20, padB = 34;
     const plotW = W - padL - padR, plotH = H - padT - padB;
 
-    const obsByYr = new Map();
-    if (hasObs) {
-      for (const r of obsSeriesRows) obsByYr.set(r[0], r);
-    }
+    // 1. Collect all series to plot depending on chartMode
+    const yearSet = new Set();
+    let yVals = [];
 
+    const obsByYr = new Map();
     const recPts = [];
     const recByYr = new Map();
-    if (hasRec) {
-      const maskBits = recPack[0];
-      const vals = recPack[1], los = recPack[2], his = recPack[3];
-      const ppos = recPack[6] || null;
-      for (let ti = 0; ti < 12; ti++) {
-        const yr = 2015 + ti;
-        const isObsYr = ((maskBits >> ti) & 1) === 1;
-        const pt = { yr, val: vals[ti], lo: los[ti], hi: his[ti], isObs: isObsYr, ppos: ppos ? ppos[ti] : null };
-        recPts.push(pt);
-        recByYr.set(yr, pt);
+
+    const isMultiMode = chartMode === "regions" || chartMode === "clusters";
+
+    if (!isMultiMode) {
+      if (obsSeriesRows && obsSeriesRows.length) {
+        for (const r of obsSeriesRows) {
+          obsByYr.set(r[0], r);
+          yearSet.add(r[0]);
+          yVals.push(r[1], r[2], r[3]);
+        }
+      }
+      if (showRecov && recPack && Array.isArray(recPack[1]) && recPack[1].length === 12) {
+        const maskBits = recPack[0];
+        const vals = recPack[1], los = recPack[2], his = recPack[3];
+        const ppos = recPack[6] || null;
+        for (let ti = 0; ti < 12; ti++) {
+          const yr = 2015 + ti;
+          const isObsYr = ((maskBits >> ti) & 1) === 1;
+          const pt = { yr, val: vals[ti], lo: los[ti], hi: his[ti], isObs: isObsYr, ppos: ppos ? ppos[ti] : null };
+          recPts.push(pt);
+          recByYr.set(yr, pt);
+          yearSet.add(yr);
+          yVals.push(pt.val, pt.lo, pt.hi);
+        }
+      }
+      if (aggPrimaryScope && aggPrimaryScope.points.length) {
+        for (const p of aggPrimaryScope.points) {
+          yearSet.add(p.yr);
+          yVals.push(p.val, p.lo, p.hi);
+        }
+      }
+      for (const o of (entityObs || [])) {
+        if (o[7] === 0 || includeOutliersOnAxis) yVals.push(o[4]);
+      }
+      for (const ov of (overlayScopes || [])) {
+        for (const p of ov.scope.points) {
+          yearSet.add(p.yr);
+          yVals.push(p.val);
+        }
+      }
+    } else {
+      for (const sc of (multiScopes || [])) {
+        for (const p of sc.points) {
+          yearSet.add(p.yr);
+          yVals.push(p.val);
+        }
+      }
+      if (pinnedCountry) {
+        for (const r of (pinnedCountry.obsRows || [])) {
+          if (yearSet.size === 0 || r[0] >= 1990) {
+            yearSet.add(r[0]);
+            yVals.push(r[1]);
+          }
+        }
+        if (showRecov && pinnedCountry.recPack && Array.isArray(pinnedCountry.recPack[1])) {
+          for (let ti = 0; ti < 12; ti++) {
+            yearSet.add(2015 + ti);
+            yVals.push(pinnedCountry.recPack[1][ti]);
+          }
+        }
       }
     }
 
-    const yearSet = new Set();
-    if (hasObs) for (const r of obsSeriesRows) yearSet.add(r[0]);
-    if (hasRec) for (const p of recPts) yearSet.add(p.yr);
+    yVals = yVals.filter((v) => v !== null && Number.isFinite(v));
+    if (!yearSet.size || !yVals.length) {
+      ACTIVE_TS_HOVER = null;
+      return `<div class="empty-box">No time-series points available for this selection.</div>`;
+    }
+
     const sortedYears = Array.from(yearSet).sort((a, b) => a - b);
     const minYr = sortedYears[0], maxYr = sortedYears[sortedYears.length - 1];
     const spanYr = Math.max(1, maxYr - minYr);
 
-    let yVals = [];
-    if (hasObs) for (const r of obsSeriesRows) yVals.push(r[1], r[2], r[3]);
-    if (hasRec) for (const p of recPts) yVals.push(p.val, p.lo, p.hi);
-    for (const o of entityObs) {
-      if (o[7] === 0 || includeOutliersOnAxis) yVals.push(o[4]);
-    }
-    yVals = yVals.filter((v) => v !== null && Number.isFinite(v));
     let minV = Math.min(...yVals), maxV = Math.max(...yVals);
     if (minV === maxV) {
       const bump = Math.abs(minV) * 0.1 || 1;
       minV -= bump; maxV += bump;
     } else {
-      const padV = (maxV - minV) * 0.08;
+      const padV = (maxV - minV) * 0.09;
       minV -= padV; maxV += padV;
     }
 
@@ -1733,103 +2168,218 @@
       return padT + plotH - ((clamped - minV) / (maxV - minV)) * plotH;
     };
 
-    // Group raw org observations by year for rich hover tooltip
-    const orgsByYr = new Map();
-    for (const o of entityObs) {
-      if (!orgsByYr.has(o[1])) orgsByYr.set(o[1], []);
-      orgsByYr.get(o[1]).push(o);
-    }
-
-    // Store hover lookup table for dynamic mouse tracking
-    const confMeta = (hasRec && Array.isArray(recPack[7])) ? recPack[7] : null;
-    ACTIVE_TS_HOVER = {
-      W, H, padL, padR, padT, padB, plotW, plotH, unit, confMeta,
-      years: sortedYears.map((yr) => {
-        const obsR = obsByYr.get(yr) || null;
-        const recR = recByYr.get(yr) || null;
-        const orgs = orgsByYr.get(yr) || [];
-        return {
-          yr,
-          x: xOf(yr),
-          obsY: obsR ? yOf(obsR[1]) : null,
-          recY: (recR && !recR.isObs) ? yOf(recR.val) : (recR && !obsR ? yOf(recR.val) : null),
-          obs: obsR,
-          rec: recR,
-          orgs,
-        };
-      }),
-    };
-
-    // 1. Observed bounds band
-    let obsPoly = "";
-    if (hasObs && obsSeriesRows.length >= 2) {
-      const u = obsSeriesRows.map((r) => `${xOf(r[0]).toFixed(1)},${yOf(r[3]).toFixed(1)}`);
-      const l = obsSeriesRows.slice().reverse().map((r) => `${xOf(r[0]).toFixed(1)},${yOf(r[2]).toFixed(1)}`);
-      obsPoly = `<polygon points="${u.concat(l).join(" ")}" fill="rgba(43,91,132,0.14)" stroke="none"/>`;
-    }
-
-    // 2. Recovered [p10, p90] interval band + dashed trajectory across 2015-2026
-    let recPoly = "";
-    let recLine = "";
-    let recNodes = "";
-    if (hasRec) {
-      const uR = recPts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.hi).toFixed(1)}`);
-      const lR = recPts.slice().reverse().map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.lo).toFixed(1)}`);
-      recPoly = `<polygon points="${uR.concat(lR).join(" ")}" fill="rgba(31,111,80,0.14)" stroke="none"/>`;
-      const rLinePts = recPts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
-      recLine = `<polyline fill="none" stroke="#1f6f50" stroke-width="2.2" stroke-dasharray="5,3.5" points="${rLinePts}"/>`;
-      recNodes = recPts.filter((p) => !p.isObs).map((p) => {
-        const cx = xOf(p.yr).toFixed(1), cy = yOf(p.val).toFixed(1);
-        return `<circle cx="${cx}" cy="${cy}" r="4.1" fill="#faf9f6" stroke="#1f6f50" stroke-width="2"/>`;
-      }).join("");
-    }
-
-    const obsLinePts = hasObs ? obsSeriesRows.map((r) => `${xOf(r[0]).toFixed(1)},${yOf(r[1]).toFixed(1)}`).join(" ") : "";
     const yTicks = [0, 0.25, 0.5, 0.75, 1].map((q) => minV + q * (maxV - minV));
-    const xTickSet = Array.from(new Set([minYr, Math.round((minYr + maxYr) / 2), maxYr])).sort((a, b) => a - b);
+    const xTickCandidates = [minYr];
+    if (maxYr - minYr >= 6) {
+      xTickCandidates.push(Math.round(minYr + (maxYr - minYr) * 0.33));
+      xTickCandidates.push(Math.round(minYr + (maxYr - minYr) * 0.67));
+    } else if (maxYr > minYr) {
+      xTickCandidates.push(Math.round((minYr + maxYr) / 2));
+    }
+    xTickCandidates.push(maxYr);
+    const xTickSet = Array.from(new Set(xTickCandidates)).sort((a, b) => a - b);
 
     const gridSvg = yTicks.map((tv) => {
       const py = yOf(tv).toFixed(1);
-      return `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="#e4e2d8" stroke-width="1"/>
-              <text x="${padL - 8}" y="${Number(py) + 4}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#6b6e67">${esc(fmtNum(tv, ""))}</text>`;
+      return `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="#dcdbd2" stroke-width="1"/>
+              <text x="${padL - 8}" y="${Number(py) + 4}" text-anchor="end" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#5d6059">${esc(fmtNum(tv, ""))}</text>`;
     }).join("");
 
     const xAxisSvg = xTickSet.map((ty) => {
       const px = xOf(ty).toFixed(1);
-      return `<text x="${px}" y="${H - 10}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#5b5f58">${ty}</text>`;
+      return `<text x="${px}" y="${H - 10}" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#5d6059">${ty}</text>`;
     }).join("");
 
-    const inlierDots = entityObs.filter((o) => o[7] === 0 && o[4] !== null).map((o) => {
-      const cx = xOf(o[1]).toFixed(1), cy = yOf(o[4]).toFixed(1);
-      return `<circle cx="${cx}" cy="${cy}" r="3.1" fill="#2b5b84" opacity="0.65"/>`;
-    }).join("");
+    let bodyLayersSvg = "";
 
-    const outlierMarks = entityObs.filter((o) => o[7] === 1 && o[4] !== null).map((o) => {
-      const cx = xOf(o[1]), cy = yOf(o[4]);
-      return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#c4493f" stroke-width="2"/><line x1="-4" y1="4" x2="4" y2="-4" stroke="#c4493f" stroke-width="2"/></g>`;
-    }).join("");
+    if (!isMultiMode) {
+      // A. Primary Entity or Primary Aggregate Scope
+      if (aggPrimaryScope && aggPrimaryScope.points.length) {
+        const pts = aggPrimaryScope.points;
+        if (pts.length >= 2) {
+          const uA = pts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.hi).toFixed(1)}`);
+          const lA = pts.slice().reverse().map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.lo).toFixed(1)}`);
+          bodyLayersSvg += `<polygon points="${uA.concat(lA).join(" ")}" fill="${aggPrimaryScope.color}" fill-opacity="0.13" stroke="none"/>`;
+          const aLine = pts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+          bodyLayersSvg += `<polyline fill="none" stroke="${aggPrimaryScope.color}" stroke-width="2.7" points="${aLine}"/>`;
+        }
+        bodyLayersSvg += pts.map((p) =>
+          svgMarkerShape(aggPrimaryScope.marker, xOf(p.yr), yOf(p.val), 4.0, aggPrimaryScope.color)
+        ).join("");
+      }
 
-    const consensusNodes = hasObs ? obsSeriesRows.map((r) => {
-      const cx = xOf(r[0]).toFixed(1), cy = yOf(r[1]).toFixed(1);
-      return `<circle cx="${cx}" cy="${cy}" r="4.4" fill="#6b5e3c" stroke="#faf9f6" stroke-width="1.4"/>`;
-    }).join("") : "";
+      if (recPts.length) {
+        const uR = recPts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.hi).toFixed(1)}`);
+        const lR = recPts.slice().reverse().map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.lo).toFixed(1)}`);
+        bodyLayersSvg += `<polygon points="${uR.concat(lR).join(" ")}" fill="rgba(44,91,76,0.13)" stroke="none"/>`;
+        const rLinePts = recPts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+        bodyLayersSvg += `<polyline fill="none" stroke="#2C5B4C" stroke-width="2.5" stroke-dasharray="5,3.2" points="${rLinePts}"/>`;
+        bodyLayersSvg += recPts.filter((p) => !p.isObs).map((p) =>
+          svgMarkerShape("hollow", xOf(p.yr), yOf(p.val), 3.9, "#2C5B4C")
+        ).join("");
+      }
+
+      if (obsSeriesRows && obsSeriesRows.length >= 2) {
+        const u = obsSeriesRows.map((r) => `${xOf(r[0]).toFixed(1)},${yOf(r[3]).toFixed(1)}`);
+        const l = obsSeriesRows.slice().reverse().map((r) => `${xOf(r[0]).toFixed(1)},${yOf(r[2]).toFixed(1)}`);
+        bodyLayersSvg += `<polygon points="${u.concat(l).join(" ")}" fill="rgba(72,129,177,0.14)" stroke="none"/>`;
+        const obsLinePts = obsSeriesRows.map((r) => `${xOf(r[0]).toFixed(1)},${yOf(r[1]).toFixed(1)}`).join(" ");
+        bodyLayersSvg += `<polyline fill="none" stroke="#857854" stroke-width="2.7" points="${obsLinePts}"/>`;
+      }
+
+      // B. Global, Regional & Cluster Benchmark Overlays on the Country Chart!
+      for (const ov of (overlayScopes || [])) {
+        const pts = ov.scope.points.filter((p) => p.yr >= minYr && p.yr <= maxYr);
+        if (pts.length >= 2) {
+          const lPts = pts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+          const dAttr = ov.dash ? `stroke-dasharray="${ov.dash}"` : "";
+          bodyLayersSvg += `<polyline fill="none" stroke="${ov.color}" stroke-width="2.0" ${dAttr} opacity="0.92" points="${lPts}"/>`;
+        }
+        bodyLayersSvg += pts.map((p) =>
+          svgMarkerShape(ov.marker, xOf(p.yr), yOf(p.val), 3.2, ov.color)
+        ).join("");
+      }
+
+      // C. Granular Org Dots, Outlier X marks & Observed Consensus Nodes on top
+      bodyLayersSvg += (entityObs || []).filter((o) => o[7] === 0 && o[4] !== null).map((o) =>
+        `<circle cx="${xOf(o[1]).toFixed(1)}" cy="${yOf(o[4]).toFixed(1)}" r="3.1" fill="#4881B1" opacity="0.72"/>`
+      ).join("");
+
+      bodyLayersSvg += (entityObs || []).filter((o) => o[7] === 1 && o[4] !== null).map((o) => {
+        const cx = xOf(o[1]), cy = yOf(o[4]);
+        return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#b42318" stroke-width="2"/><line x1="-4" y1="4" x2="4" y2="-4" stroke="#b42318" stroke-width="2"/></g>`;
+      }).join("");
+
+      if (obsSeriesRows && obsSeriesRows.length) {
+        bodyLayersSvg += obsSeriesRows.map((r) =>
+          svgMarkerShape("circle", xOf(r[0]), yOf(r[1]), 4.5, "#857854")
+        ).join("");
+      }
+
+      const orgsByYr = new Map();
+      for (const o of (entityObs || [])) {
+        if (!orgsByYr.has(o[1])) orgsByYr.set(o[1], []);
+        orgsByYr.get(o[1]).push(o);
+      }
+      const confMeta = (recPts.length && Array.isArray(recPack?.[7])) ? recPack[7] : null;
+
+      ACTIVE_TS_HOVER = {
+        mode: "entity",
+        W, H, padL, padR, padT, padB, plotW, plotH, unit, confMeta, selName, aggLabel,
+        aggPrimaryScope,
+        years: sortedYears.map((yr) => {
+          const obsR = obsByYr.get(yr) || null;
+          const recR = recByYr.get(yr) || null;
+          const aggP = aggPrimaryScope ? (aggPrimaryScope.ptsByYr.get(yr) || null) : null;
+          const bench = (overlayScopes || []).map((ov) => {
+            const p = ov.scope.ptsByYr.get(yr);
+            return p ? { label: ov.label, color: ov.color, val: p.val, yPx: yOf(p.val), n: p.nCountries } : null;
+          }).filter(Boolean);
+          const primaryVal = obsR ? obsR[1] : (recR ? recR.val : (aggP ? aggP.val : null));
+          return {
+            yr,
+            x: xOf(yr),
+            obsY: obsR ? yOf(obsR[1]) : null,
+            recY: (recR && !recR.isObs) ? yOf(recR.val) : (recR && !obsR ? yOf(recR.val) : (aggP ? yOf(aggP.val) : null)),
+            obs: obsR,
+            rec: recR,
+            aggPt: aggP,
+            primaryVal,
+            orgs: orgsByYr.get(yr) || [],
+            bench,
+          };
+        }),
+      };
+    } else {
+      // Multi-Scope Comparison Chart ("regions" or "clusters")
+      const pinnedByYr = new Map();
+      if (pinnedCountry) {
+        const pObsMap = new Map((pinnedCountry.obsRows || []).map((r) => [r[0], r[1]]));
+        for (const yr of sortedYears) {
+          if (pObsMap.has(yr)) {
+            pinnedByYr.set(yr, { val: pObsMap.get(yr), isObs: true });
+          } else if (showRecov && pinnedCountry.recPack && yr >= 2015 && yr <= 2026) {
+            const ti = yr - 2015;
+            pinnedByYr.set(yr, {
+              val: pinnedCountry.recPack[1][ti],
+              isObs: (((pinnedCountry.recPack[0] >> ti) & 1) === 1),
+            });
+          }
+        }
+      }
+
+      for (const sc of (multiScopes || [])) {
+        const pts = sc.points.filter((p) => p.yr >= minYr && p.yr <= maxYr);
+        if (!pts.length) continue;
+        const isHighlighted = sc.isHighlighted;
+        const sw = sc.kind === "global" ? 2.8 : (isHighlighted ? 2.9 : 2.0);
+        const dAttr = sc.dash ? `stroke-dasharray="${sc.dash}"` : "";
+        if (pts.length >= 2) {
+          const lPts = pts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+          bodyLayersSvg += `<polyline fill="none" stroke="${sc.color}" stroke-width="${sw}" ${dAttr} points="${lPts}"/>`;
+        }
+        bodyLayersSvg += pts.map((p) =>
+          svgMarkerShape(sc.marker, xOf(p.yr), yOf(p.val), isHighlighted ? 4.1 : 3.3, sc.color)
+        ).join("");
+      }
+
+      // Optional Pinned Selected Sovereign Line in Graphite Ink (#282b29)
+      if (pinnedCountry && pinnedByYr.size > 0) {
+        const pPts = sortedYears.filter((yr) => pinnedByYr.has(yr)).map((yr) => ({ yr, ...pinnedByYr.get(yr) }));
+        if (pPts.length >= 2) {
+          const pLine = pPts.map((p) => `${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+          bodyLayersSvg += `<polyline fill="none" stroke="#282b29" stroke-width="2.9" points="${pLine}"/>`;
+        }
+        bodyLayersSvg += pPts.map((p) =>
+          svgMarkerShape(p.isObs ? "circle" : "hollow", xOf(p.yr), yOf(p.val), 4.3, "#282b29")
+        ).join("");
+      }
+
+      ACTIVE_TS_HOVER = {
+        mode: chartMode,
+        W, H, padL, padR, padT, padB, plotW, plotH, unit, aggLabel,
+        years: sortedYears.map((yr) => {
+          const items = [];
+          if (pinnedCountry && pinnedByYr.has(yr)) {
+            const pv = pinnedByYr.get(yr);
+            items.push({
+              label: `${pinnedCountry.name} (${pinnedCountry.iso})`,
+              color: "#282b29",
+              val: pv.val,
+              yPx: yOf(pv.val),
+              sub: pv.isObs ? "Measured" : "Recovered",
+              isPinned: true,
+            });
+          }
+          for (const sc of (multiScopes || [])) {
+            const p = sc.ptsByYr.get(yr);
+            if (p) {
+              items.push({
+                label: sc.short,
+                color: sc.color,
+                val: p.val,
+                yPx: yOf(p.val),
+                sub: `n=${p.nCountries}`,
+                isGlobal: sc.kind === "global",
+              });
+            }
+          }
+          items.sort((a, b) => b.val - a.val);
+          return { yr, x: xOf(yr), items };
+        }),
+      };
+    }
 
     return `
       <div class="chart-stage" id="tsChartStage">
         <svg id="tsSvgChart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
           ${gridSvg}
-          ${recPoly}
-          ${obsPoly}
-          ${recLine}
-          ${hasObs && obsSeriesRows.length >= 2 ? `<polyline fill="none" stroke="#6b5e3c" stroke-width="2.6" points="${obsLinePts}"/>` : ""}
-          ${inlierDots}
-          ${outlierMarks}
-          ${recNodes}
-          ${consensusNodes}
-          <line id="tsHoverLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#252826" stroke-width="1.3" stroke-dasharray="3,3" style="display:none;pointer-events:none;"/>
-          <circle id="tsHoverRecDot" cx="0" cy="0" r="6.3" fill="#1f6f50" stroke="#ffffff" stroke-width="2.2" style="display:none;pointer-events:none;"/>
-          <circle id="tsHoverObsDot" cx="0" cy="0" r="6.3" fill="#6b5e3c" stroke="#ffffff" stroke-width="2.2" style="display:none;pointer-events:none;"/>
-          <text id="tsHoverYrPill" x="0" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#14532d" style="display:none;pointer-events:none;"></text>
+          ${bodyLayersSvg}
+          <line id="tsHoverLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#282b29" stroke-width="1.3" stroke-dasharray="3,3" style="display:none;pointer-events:none;"/>
+          <g id="tsHoverDotsGroup" style="pointer-events:none;"></g>
+          <circle id="tsHoverRecDot" cx="0" cy="0" r="6.2" fill="#2C5B4C" stroke="#f3f2ee" stroke-width="2.2" style="display:none;pointer-events:none;"/>
+          <circle id="tsHoverObsDot" cx="0" cy="0" r="6.2" fill="#857854" stroke="#f3f2ee" stroke-width="2.2" style="display:none;pointer-events:none;"/>
+          <text id="tsHoverYrPill" x="0" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#282b29" style="display:none;pointer-events:none;"></text>
           ${xAxisSvg}
           <rect id="tsHitRect" x="${Math.max(0, padL - 12)}" y="${padT}" width="${plotW + 24}" height="${plotH}" fill="transparent" style="cursor:crosshair;"/>
         </svg>
@@ -1845,7 +2395,9 @@
       return;
     }
     backdrop.classList.add("open");
-    const mj = document.getElementById("drawerMapJump"); if (mj) mj.hidden = !(state.drawer && state.drawer.type === "country" && state.drawer.id !== "GLOBAL");
+    const mj = document.getElementById("drawerMapJump");
+    if (mj) mj.hidden = !(state.drawer && state.drawer.type === "country" && state.drawer.id !== "GLOBAL");
+
     const eyebrow = document.getElementById("drawerEyebrow");
     const title = document.getElementById("drawerTitle");
     const body = document.getElementById("drawerBody");
@@ -1855,6 +2407,9 @@
       if (!c) { closeDrawer(); return; }
       if (state.drawer.showRecov === undefined) state.drawer.showRecov = true;
       if (!state.drawer.entFilter) state.drawer.entFilter = "all";
+      if (!state.drawer.chartMode) state.drawer.chartMode = "entity";
+      if (!state.drawer.aggMethod) state.drawer.aggMethod = defaultAggMethod(c);
+      if (!state.drawer.overlays) state.drawer.overlays = { global: true, region: true, cluster: true, pinCountry: true, allClusters: false };
 
       const [, dLabel] = DATA.domains[c.dom] || ["other", "Other"];
       eyebrow.textContent = `${dLabel} • Consolidated Canonical Indicator #${c.id}`;
@@ -1868,7 +2423,6 @@
         const recovMap = recovObj ? (recovObj.c || {}) : {};
         const naMap = recovObj ? (recovObj.na || {}) : {};
 
-        // Build inapplicable ISO lookup
         const naByIso = new Map();
         for (const [rcKey, idxArr] of Object.entries(naMap)) {
           for (const cIdx of idxArr) {
@@ -1877,45 +2431,71 @@
           }
         }
 
-        const obsKeys = Object.keys(rec.series || {});
-        const recKeys = state.drawer.showRecov ? Object.keys(recovMap) : [];
-        const allEntSet = new Set([...obsKeys, ...recKeys]);
-        if (state.drawer.showRecov) {
-          for (const iso of naByIso.keys()) allEntSet.add(iso);
-        }
-        const entKeys = Array.from(allEntSet);
+        // Compute Global, 5 UN Regional, and 10 Manifold Cluster aggregates dynamically!
+        const aggBundle = computeIndicatorAggregates(c, rec, naByIso, Boolean(state.drawer.showRecov), state.drawer.aggMethod);
+        const { globalScope, regionScopes, clusterScopes, scopeByKey } = aggBundle;
 
+        const obsKeys = Object.keys(rec.series || {}).filter((k) => k !== "GLOBAL");
+        const recKeys = state.drawer.showRecov ? Object.keys(recovMap).filter((k) => k !== "GLOBAL") : [];
+        const sovEntSet = new Set([...obsKeys, ...recKeys]);
+        if (state.drawer.showRecov) {
+          for (const iso of naByIso.keys()) sovEntSet.add(iso);
+        }
+        const sovKeys = Array.from(sovEntSet);
+
+        // Determine selected entity (supports ISO3, "GLOBAL", "REG:Europe", "CLUST:G0", etc.)
         let selEnt = state.drawer.entity;
-        if (!selEnt || (!rec.series[selEnt] && !recovMap[selEnt])) {
-          if (c.hEnt && (rec.series[c.hEnt] || recovMap[c.hEnt])) selEnt = c.hEnt;
-          else if (rec.series["GLOBAL"] || recovMap["GLOBAL"]) selEnt = "GLOBAL";
+        const isValidScope = selEnt && scopeByKey.has(selEnt) && scopeByKey.get(selEnt).points.length > 0;
+        const isValidSov = selEnt && (rec.series?.[selEnt] || recovMap?.[selEnt]);
+        if (!selEnt || (!isValidScope && !isValidSov)) {
+          if (c.hEnt && (rec.series?.[c.hEnt] || recovMap?.[c.hEnt])) selEnt = c.hEnt;
+          else if (globalScope.points.length) selEnt = "GLOBAL";
           else if (obsKeys.length) selEnt = obsKeys[0];
           else if (recKeys.length) selEnt = recKeys[0];
           else selEnt = null;
           state.drawer.entity = selEnt;
         }
 
-        const selObsSeries = selEnt ? (rec.series[selEnt] || []) : [];
-        const selRecPack = (selEnt && state.drawer.showRecov) ? (recovMap[selEnt] || null) : null;
+        const isAggSel = Boolean(selEnt && scopeByKey.has(selEnt));
+        const aggPrimaryScope = isAggSel ? scopeByKey.get(selEnt) : null;
+        const selObsSeries = (!isAggSel && selEnt)
+          ? (rec.series?.[selEnt] || [])
+          : (selEnt === "GLOBAL" ? aggPrimaryScope.directGlobalObs : []);
+        const selRecPack = (!isAggSel && selEnt && state.drawer.showRecov) ? (recovMap?.[selEnt] || null) : null;
+
+        // Identify selected country's UN Region & 64D Manifold Cluster (for overlays & benchmark cards!)
+        const selCountryAggInfo = (!isAggSel && selEnt) ? (AGG_META.countries[selEnt] || null) : null;
+        const selRegScope = selCountryAggInfo
+          ? scopeByKey.get(`REG:${selCountryAggInfo.reg}`)
+          : (selEnt?.startsWith("REG:") ? aggPrimaryScope : null);
+        const selClustScope = selCountryAggInfo
+          ? scopeByKey.get(`CLUST:G${selCountryAggInfo.g}`)
+          : (selEnt?.startsWith("CLUST:") ? aggPrimaryScope : null);
 
         let selYr = state.drawer.year;
         if (!selYr) {
           if (selObsSeries.length) selYr = selObsSeries[selObsSeries.length - 1][0];
           else if (selRecPack) selYr = 2025;
+          else if (aggPrimaryScope && aggPrimaryScope.points.length) {
+            selYr = aggPrimaryScope.ptsByYr.has(2025) ? 2025 : aggPrimaryScope.points[aggPrimaryScope.points.length - 1].yr;
+          }
           state.drawer.year = selYr;
         }
 
-        const entObsAll = selEnt ? (rec.obs || []).filter((o) => o[0] === selEnt) : [];
+        const entObsAll = (!isAggSel && selEnt) ? (rec.obs || []).filter((o) => o[0] === selEnt) : (selEnt === "GLOBAL" ? (rec.obs || []).filter((o) => o[0] === "GLOBAL") : []);
         const yrObs = selYr ? entObsAll.filter((o) => o[1] === selYr) : entObsAll;
         const yrRec = selObsSeries.find((s) => s[0] === selYr);
         const yrAiIdx = (selRecPack && selYr >= 2015 && selYr <= 2026) ? (selYr - 2015) : -1;
         const yrAiIsObs = yrAiIdx >= 0 ? (((selRecPack[0] >> yrAiIdx) & 1) === 1) : false;
+        const yrAggPt = aggPrimaryScope && selYr ? (aggPrimaryScope.ptsByYr.get(selYr) || null) : null;
 
-        // Build unified table rows across Observed + Recovered + Structurally Not Applicable
-        const entitySummaryRows = entKeys.map((ek) => {
+        // Sovereign summary rows
+        const sovSummaryRows = sovKeys.map((ek) => {
           const cMeta = COUNTRY_BY_ISO.get(ek);
-          const eName = ek === "GLOBAL" ? "Global" : (cMeta ? cMeta.name : ek);
-          const reg = cMeta?.reg || "Global / Region";
+          const eName = cMeta ? cMeta.name : ek;
+          const gId = AGG_META.countries[ek]?.g;
+          const clShort = gId !== undefined ? `G${gId}` : "";
+          const reg = (cMeta?.reg || "Region") + (clShort ? ` · ${clShort}` : "");
 
           if (naByIso.has(ek)) {
             return {
@@ -1925,8 +2505,8 @@
             };
           }
 
-          const sArr = rec.series[ek] || null;
-          const rPack = state.drawer.showRecov ? (recovMap[ek] || null) : null;
+          const sArr = rec.series?.[ek] || null;
+          const rPack = state.drawer.showRecov ? (recovMap?.[ek] || null) : null;
 
           if (sArr && sArr.length && (!rPack || rPack[0] === 4095)) {
             const latest = sArr[sArr.length - 1];
@@ -1943,7 +2523,7 @@
             const vals = rPack[1], los = rPack[2], his = rPack[3];
             const cCode = rPack[5];
             const hasSomeObs = maskBits > 0 || (sArr && sArr.length > 0);
-            const latIdx = ((maskBits >> 11) & 1) === 1 ? 11 : 10; // 2026 if obs, else 2025
+            const latIdx = ((maskBits >> 11) & 1) === 1 ? 11 : 10;
             const spark = vals.map((v, idx) => [2015 + idx, v]);
             const eCompConf = (Array.isArray(rPack[7]) && rPack[7][1] !== null) ? rPack[7][1] : null;
             return {
@@ -1967,15 +2547,23 @@
         });
 
         const rowRank = { obs: 1, partial: 2, rec: 3, na: 4 };
-        entitySummaryRows.sort((a, b) => {
-          if (a.ek === "GLOBAL") return -1;
-          if (b.ek === "GLOBAL") return 1;
+        sovSummaryRows.sort((a, b) => {
           if (rowRank[a.rowType] !== rowRank[b.rowType]) return rowRank[a.rowType] - rowRank[b.rowType];
           return (b.inCnt - a.inCnt) || ((b.val ?? -1e18) - (a.val ?? -1e18));
         });
 
+        const aggRegionRows = [globalScope, ...regionScopes].map((s) => s.summaryRow).filter(Boolean);
+        const aggClusterRows = clusterScopes.map((s) => s.summaryRow).filter(Boolean);
+
+        // Table filtering across Sovereigns, Global & Regions, and Manifold Clusters
         const dq = state.drawerSearch.trim().toLowerCase();
-        const filteredEntRows = entitySummaryRows.filter((r) => {
+        let baseTableRows;
+        if (state.drawer.entFilter === "regions") baseTableRows = aggRegionRows;
+        else if (state.drawer.entFilter === "clusters") baseTableRows = aggClusterRows;
+        else if (state.drawer.entFilter === "all") baseTableRows = [...(globalScope.summaryRow ? [globalScope.summaryRow] : []), ...sovSummaryRows];
+        else baseTableRows = sovSummaryRows;
+
+        const filteredEntRows = baseTableRows.filter((r) => {
           if (state.drawer.entFilter === "obs" && r.rowType !== "obs" && r.rowType !== "partial") return false;
           if (state.drawer.entFilter === "rec" && r.rowType !== "rec" && r.rowType !== "partial") return false;
           if (state.drawer.entFilter === "na" && r.rowType !== "na") return false;
@@ -1983,31 +2571,126 @@
           return true;
         });
         const shownEntRows = filteredEntRows.slice(0, state.drawerLimit);
-        const selName = selEnt === "GLOBAL" ? "Global" : (COUNTRY_BY_ISO.get(selEnt)?.name || selEnt || "—");
 
-        // Selected entity/year headline display
+        const selName = isAggSel
+          ? aggPrimaryScope.name
+          : (COUNTRY_BY_ISO.get(selEnt)?.name || selEnt || "—");
+
+        let selPrimaryNum = null;
         let selValDisp = "—", selBndDisp = "—";
         if (yrRec) {
-          selValDisp = `${fmtNum(yrRec[1], c.unit)} (Observed)`;
+          selPrimaryNum = yrRec[1];
+          selValDisp = `${fmtNum(yrRec[1], c.unit)} (Measured)`;
           selBndDisp = `[${fmtNum(yrRec[2], "")} – ${fmtNum(yrRec[3], c.unit)}]`;
         } else if (selRecPack && yrAiIdx >= 0) {
-          selValDisp = `${fmtNum(selRecPack[1][yrAiIdx], c.unit)} (${yrAiIsObs ? "Observed" : "Recovered"})`;
+          selPrimaryNum = selRecPack[1][yrAiIdx];
+          selValDisp = `${fmtNum(selRecPack[1][yrAiIdx], c.unit)} (${yrAiIsObs ? "Measured" : "Model-Recovered"})`;
           selBndDisp = `[${fmtNum(selRecPack[2][yrAiIdx], "")} – ${fmtNum(selRecPack[3][yrAiIdx], c.unit)}] (p10–p90)`;
+        } else if (yrAggPt) {
+          selPrimaryNum = yrAggPt.val;
+          selValDisp = `${fmtNum(yrAggPt.val, c.unit)} (${aggMethodLabel(state.drawer.aggMethod, true)})`;
+          selBndDisp = `[${fmtNum(yrAggPt.lo, "")} – ${fmtNum(yrAggPt.hi, c.unit)}] (${yrAggPt.nCountries} countries)`;
         }
 
-        const nObsEnt = entitySummaryRows.filter((r) => r.rowType === "obs" || r.rowType === "partial").length;
-        const nRecOnlyEnt = entitySummaryRows.filter((r) => r.rowType === "rec").length;
-        const nNaEnt = entitySummaryRows.filter((r) => r.rowType === "na").length;
+        const nObsEnt = sovSummaryRows.filter((r) => r.rowType === "obs" || r.rowType === "partial").length;
+        const nRecOnlyEnt = sovSummaryRows.filter((r) => r.rowType === "rec").length;
+        const nNaEnt = sovSummaryRows.filter((r) => r.rowType === "na").length;
+
+        // Build benchmark overlay list for "entity" mode (using guaranteed-distinct Showcase Mineral Expanded hues!)
+        const ovs = state.drawer.overlays;
+        const overlayScopes = [];
+        if (state.drawer.chartMode === "entity") {
+          if (ovs.global && selEnt !== "GLOBAL" && globalScope.points.length) {
+            overlayScopes.push({
+              key: "global",
+              scope: globalScope,
+              color: "#4B4E85", // Indigo
+              dash: "9,3,2.5,3",
+              marker: "diamond",
+              label: `Global (${globalScope.nApp})`,
+            });
+          }
+          if (ovs.region && selRegScope && selEnt !== selRegScope.key && selRegScope.points.length) {
+            overlayScopes.push({
+              key: "region",
+              scope: selRegScope,
+              color: "#4881B1", // Slate blue
+              dash: "6,3",
+              marker: "square",
+              label: `Region: ${selRegScope.short} (${selRegScope.nApp})`,
+            });
+          }
+          if (ovs.cluster && selClustScope && selEnt !== selClustScope.key && selClustScope.points.length) {
+            overlayScopes.push({
+              key: "cluster",
+              scope: selClustScope,
+              color: "#855280", // Heather
+              dash: "2.5,2.5",
+              marker: "triangle",
+              label: `Cluster: ${selClustScope.short} (${selClustScope.nApp})`,
+            });
+          }
+        }
+
+        // Build multiScopes for "regions" or "clusters" mode
+        let multiScopes = [];
+        if (state.drawer.chartMode === "regions") {
+          multiScopes = [
+            ...regionScopes.filter((s) => s.points.length > 0).map((s) => ({
+              ...s,
+              isHighlighted: Boolean(selRegScope && s.key === selRegScope.key),
+            })),
+            ...(globalScope.points.length ? [{ ...globalScope, isHighlighted: selEnt === "GLOBAL" }] : []),
+          ];
+        } else if (state.drawer.chartMode === "clusters") {
+          const baseClust = clusterScopes.filter((s) =>
+            s.points.length > 0 && (ovs.allClusters || s.nTotal >= 10 || (selClustScope && s.key === selClustScope.key))
+          ).map((s) => ({
+            ...s,
+            isHighlighted: Boolean(selClustScope && s.key === selClustScope.key),
+          }));
+          multiScopes = [
+            ...baseClust,
+            ...(globalScope.points.length ? [{ ...globalScope, color: "#282b29", dash: "9,3,2.5,3", marker: "diamond", isHighlighted: selEnt === "GLOBAL" }] : []),
+          ];
+        }
+
+        const pinnedCountry = (!isAggSel && selEnt && ovs.pinCountry && state.drawer.chartMode !== "entity")
+          ? { iso: selEnt, name: selName, obsRows: selObsSeries, recPack: selRecPack }
+          : null;
+
+        const hasChartData = Boolean(
+          selObsSeries.length || selRecPack || (aggPrimaryScope && aggPrimaryScope.points.length) || multiScopes.length
+        );
+
+        // Helper for Selected-Year Benchmark Comparison Cards
+        const fmtDelta = (refVal) => {
+          if (selPrimaryNum === null || refVal === null || refVal === undefined || !Number.isFinite(refVal)) return "";
+          const diff = selPrimaryNum - refVal;
+          if (Math.abs(diff) < 1e-9) return "same";
+          const sign = diff > 0 ? "+" : "";
+          return `${sign}${fmtNum(diff, "")} vs this benchmark`;
+        };
+        const gYrPt = selYr ? globalScope.ptsByYr.get(selYr) : null;
+        const rYrPt = (selRegScope && selYr) ? selRegScope.ptsByYr.get(selYr) : null;
+        const cYrPt = (selClustScope && selYr) ? selClustScope.ptsByYr.get(selYr) : null;
+
+        const yearButtonsSource = selRecPack
+          ? Array.from({ length: 12 }, (_, idx) => 2026 - idx)
+          : (aggPrimaryScope && aggPrimaryScope.points.length
+            ? aggPrimaryScope.points.map((p) => p.yr).slice(-14).reverse()
+            : selObsSeries.map((s) => s[0]).reverse());
 
         body.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;justify-content:space-between;">
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               ${c.tier === "national"
-                ? `<span class="badge badge-nat">&#127757; Observed: ${c.ccnt} sovereigns</span>`
+                ? `<span class="badge badge-nat">Measured: ${c.ccnt} sovereigns</span>`
                 : (c.tier === "global_fallback"
                   ? `<span class="badge badge-glob">Global Fallback Series</span>`
                   : `<span class="badge badge-dom">Metadata Catalog Indicator</span>`)}
-              ${recovObj ? `<span class="badge badge-rec">&#10024; Stage 13 Recovered: ${c.nApp > 0 ? c.nApp + " applicable countries (2015–2026)" : "Temporal trajectory"}</span>` : ""}
+              ${recovObj ? `<span class="badge badge-rec">Stage 13 Recovered: ${c.nApp > 0 ? c.nApp + " applicable countries (2015–2026)" : "Temporal trajectory"}</span>` : ""}
+              ${aggRegionRows.length > 1 ? `<span class="badge badge-glob">Global + 5 UN Regions + ${aggClusterRows.length} Clusters</span>` : ""}
               ${nNaEnt > 0 ? `<span class="badge badge-na">${nNaEnt} Structurally Not Applicable</span>` : ""}
               ${c.hz === 1 ? `<span class="badge badge-dom">Two-Part Hurdle (${(c.zr * 100).toFixed(1)}% zeros)</span>` : ""}
               ${c.out > 0 ? `<span class="badge badge-out">${c.out} outlier${c.out === 1 ? "" : "s"} filtered</span>` : ""}
@@ -2015,17 +2698,17 @@
             ${recovObj ? `
               <div class="toolbar-group">
                 <button class="pill-btn pill-rec ${state.drawer.showRecov ? "active" : ""}" id="toggleShowRecov" type="button">
-                  ${state.drawer.showRecov ? "Showing Observed + AI-Recovered" : "Showing Observed Only"}
+                  ${state.drawer.showRecov ? "Showing Measured + Model-Recovered" : "Showing Measured Only"}
                 </button>
               </div>
             ` : ""}
           </div>
           ${c.def ? `<p style="font-size:13.6px;line-height:1.5;color:var(--ink-soft);margin:6px 0 12px;">${esc(c.def)}</p>` : ""}
           ${c.aRule === "degenerate_constant_or_all_zero_sample" ? `
-            <div class="prov-card" style="background:#fff9eb;border-color:#e6c478;margin-bottom:12px;">
-              <div style="font-weight:700;font-size:12.5px;color:#7c4d0b;">&#9888; Cross-Country Extrapolation Withheld — Constant / All-Zero Anchor Sample</div>
-              <div style="font-size:12px;color:#634312;margin-top:3px;line-height:1.45;">
-                All ${c.ccnt} observed country records for this indicator report an identical constant or zero value (e.g., high-income countries scoring <code>0</code> vulnerability with zero positive examples in the crawl). Cross-country AI imputation is withheld so unmeasured countries are not falsely assigned <code>0</code>; only the observed country series are shown below.
+            <div class="prov-card" style="background:#f5efe0;border-color:#c9b482;margin-bottom:12px;">
+              <div style="font-weight:700;font-size:12.5px;color:#5c4516;">&#9888; Cross-Country Extrapolation Withheld — Constant / All-Zero Anchor Sample</div>
+              <div style="font-size:12px;color:#5c4516;margin-top:3px;line-height:1.45;">
+                All ${c.ccnt} measured country records for this indicator report an identical constant or zero value. Cross-country model imputation is withheld so unmeasured countries are not falsely assigned <code>0</code>; only measured series are shown below.
               </div>
             </div>
           ` : ""}
@@ -2035,7 +2718,7 @@
             <div class="kv-box"><div class="kv-k">${esc(selName)} (${selYr || "—"})</div><div class="kv-v">${esc(selValDisp)}</div></div>
             <div class="kv-box"><div class="kv-k">Bounds / 80% Interval</div><div class="kv-v">${esc(selBndDisp)}</div></div>
             <div class="kv-box"><div class="kv-k">Model Validation</div><div class="kv-v">${c.oos !== null ? `R1 z-MAE: ${c.oos.toFixed(3)}` : (c.yMin ? `${c.yMin}–${c.yMax}` : "—")}</div></div>
-            <div class="kv-box" title="Statistical-Primary Confidence: 100% Statistical Base + Strictly Bounded Source Reliability Delta [-5.0, +3.0] (Hard Statistical Veto Protected)">
+            <div class="kv-box" title="Statistical-Primary Confidence: 100% Statistical Base + Bounded Source Reliability Delta [-5.0, +3.0]">
               <div class="kv-k">Confidence (Stat-Primary)</div>
               <div class="kv-v">${(selRecPack && selRecPack[7] && selRecPack[7][1] !== null) ? `${selRecPack[7][1].toFixed(1)}/100` : (c.cConf !== null && c.rReg <= 3 ? `${c.cConf.toFixed(1)}/100` : `Org Rel ${Math.round(c.sRel || 85)}%`)}</div>
               <div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px;font-family:var(--mono);">
@@ -2046,34 +2729,166 @@
             </div>
           </div>
 
-          ${(selObsSeries.length || selRecPack) ? `
+          ${hasChartData ? `
             <div class="chart-panel">
-              <div class="chart-hdr">
+              <div class="chart-hdr" style="align-items:flex-start;gap:10px;">
                 <div>
-                  <span class="section-label">Trajectory, Bounds &amp; Missing-Value Recovery — ${esc(selName)} (${esc(selEnt)})</span>
-                  <div style="font-size:11.3px;color:var(--ink-muted);margin-top:2px;">
-                    Solid brown = observed consensus; dashed green + green band = AI-recovered 2015–2026 trajectory &amp; [p10, p90] interval; blue dots = orgs; red &times; = outliers
+                  <span class="section-label">
+                    ${state.drawer.chartMode === "regions"
+                      ? `Regional &amp; Global Trajectory Comparison (${esc(aggMethodLabel(state.drawer.aggMethod, true))})`
+                      : (state.drawer.chartMode === "clusters"
+                        ? `Climate &amp; Energy Cluster Comparison (${esc(aggMethodLabel(state.drawer.aggMethod, true))})`
+                        : `Trajectory, Bounds &amp; Benchmarks — ${esc(selName)} (${esc(selEnt)})`)}
+                  </span>
+                  <div style="font-size:11.5px;color:var(--ink-muted);margin-top:3px;line-height:1.4;">
+                    ${state.drawer.chartMode === "entity"
+                      ? `Compare <b>${esc(selName)}</b> directly against <b>Global</b>, <b>UN Regional</b>, and <b>64D Climate &amp; Energy Cluster</b> benchmarks (${esc(aggMethodLabel(state.drawer.aggMethod))}). Hover any year to compare all lines.`
+                      : (state.drawer.chartMode === "regions"
+                        ? `Compares all <b>5 UN World Regions</b> + <b>Global</b> (${esc(aggMethodLabel(state.drawer.aggMethod))})${pinnedCountry ? ` alongside <b>${esc(pinnedCountry.name)} (${esc(pinnedCountry.iso)})</b>` : ""}.`
+                        : `Compares <b>64D Manifold Climate &amp; Energy Groups</b> discovered across 897 indicators (${esc(aggMethodLabel(state.drawer.aggMethod))})${pinnedCountry ? ` alongside <b>${esc(pinnedCountry.name)} (${esc(pinnedCountry.iso)})</b>` : ""}.`)}
                   </div>
                 </div>
                 <div class="toolbar-group">
-                  <select id="drawerEntSel" class="select-sm">
-                    ${entitySummaryRows.filter((er) => er.rowType !== "na").map((er) => {
-                      const tag = er.rowType === "rec" ? " [AI-Recovered]" : (er.rowType === "partial" ? " [Obs + Recovered]" : "");
-                      return `<option value="${esc(er.ek)}" ${er.ek === selEnt ? "selected" : ""}>${esc(er.eName)} (${esc(er.ek)})${tag}</option>`;
-                    }).join("")}
+                  <select id="drawerEntSel" class="select-sm" title="Choose a country, UN region, climate/energy cluster, or Global aggregate">
+                    <optgroup label="Global &amp; UN World Regions">
+                      ${aggRegionRows.map((er) => `<option value="${esc(er.ek)}" ${er.ek === selEnt ? "selected" : ""}>${esc(er.eName)} (${er.nCountries} countries)</option>`).join("")}
+                    </optgroup>
+                    ${aggClusterRows.length ? `
+                      <optgroup label="Climate &amp; Energy Clusters (64D Manifold)">
+                        ${aggClusterRows.map((er) => `<option value="${esc(er.ek)}" ${er.ek === selEnt ? "selected" : ""}>${esc(er.eName)} (${er.nCountries})</option>`).join("")}
+                      </optgroup>
+                    ` : ""}
+                    <optgroup label="Sovereign Countries (${sovSummaryRows.filter((r) => r.rowType !== 'na').length})">
+                      ${sovSummaryRows.filter((er) => er.rowType !== "na").map((er) => {
+                        const tag = er.rowType === "rec" ? " [Model-Recovered]" : (er.rowType === "partial" ? " [Measured + Recovered]" : "");
+                        return `<option value="${esc(er.ek)}" ${er.ek === selEnt ? "selected" : ""}>${esc(er.eName)} (${esc(er.ek)})${tag}</option>`;
+                      }).join("")}
+                    </optgroup>
                   </select>
-                  <button class="pill-btn ${state.drawer.axisOutliers ? "active" : ""}" id="toggleAxisOutliers" type="button">Scale Axis to Outliers</button>
+                  ${state.drawer.chartMode === "entity" ? `<button class="pill-btn ${state.drawer.axisOutliers ? "active" : ""}" id="toggleAxisOutliers" type="button">Scale Axis to Outliers</button>` : ""}
                   <button class="btn-outline" id="exportIndPanelBtn" type="button">Download Full CSV</button>
                 </div>
               </div>
-              ${buildTimeSeriesChartSvg(selObsSeries, selRecPack, entObsAll, c.unit, Boolean(state.drawer.axisOutliers), Boolean(state.drawer.showRecov))}
+
+              <!-- Chart Mode Tabs + Aggregation Method Selector -->
+              <div class="agg-ctrl-bar">
+                <div class="toolbar-group" role="tablist" aria-label="Chart comparison mode">
+                  <span class="agg-ctrl-lbl">Chart View:</span>
+                  <button class="pill-btn ${state.drawer.chartMode === "entity" ? "active" : ""}" data-chart-mode="entity" type="button">Entity + Benchmarks</button>
+                  <button class="pill-btn ${state.drawer.chartMode === "regions" ? "active" : ""}" data-chart-mode="regions" type="button">5 World Regions + Global</button>
+                  <button class="pill-btn ${state.drawer.chartMode === "clusters" ? "active" : ""}" data-chart-mode="clusters" type="button">Climate &amp; Energy Clusters</button>
+                </div>
+                <div class="toolbar-group">
+                  <span class="agg-ctrl-lbl" title="How countries in each region, cluster, or global group are combined: Pop-Weighted weights countries by population; Country Mean gives every country equal weight; Total Sum adds countries together (for totals like emissions or GW).">Group Math &#9432;:</span>
+                  <button class="pill-btn ${state.drawer.aggMethod === "pop_mean" ? "active" : ""}" data-agg-method="pop_mean" type="button" title="Weight each country by its population (recommended for rates, scores, shares, and per-capita metrics)">Pop-Weighted</button>
+                  <button class="pill-btn ${state.drawer.aggMethod === "mean" ? "active" : ""}" data-agg-method="mean" type="button" title="Equal-weighted average across all applicable countries in the region or cluster">Country Mean</button>
+                  <button class="pill-btn ${state.drawer.aggMethod === "sum" ? "active" : ""}" data-agg-method="sum" type="button" title="Add all applicable countries together (recommended for physical totals like MtCO2e, TWh, GW, hectares, or USD)">Total Sum</button>
+                </div>
+              </div>
+
+              <!-- Interactive Legend & Benchmark Overlay Toggles -->
+              <div class="agg-legend-bar">
+                ${state.drawer.chartMode === "entity" ? `
+                  ${!isAggSel ? `
+                    <span class="agg-leg-chip is-static"><span class="agg-swatch" style="background:#857854;"></span>Measured (${esc(selEnt)})</span>
+                    ${selRecPack ? `<span class="agg-leg-chip is-static"><span class="agg-swatch" style="background:#2C5B4C;"></span>Recovered 2015–2026 [p10–p90]</span>` : ""}
+                  ` : `
+                    <span class="agg-leg-chip is-static"><span class="agg-swatch" style="background:${aggPrimaryScope?.color || '#4881B1'};"></span>${esc(selName)} [p10–p90]</span>
+                  `}
+                  ${selEnt !== "GLOBAL" && globalScope.points.length ? `
+                    <button type="button" class="agg-leg-chip ${ovs.global ? "on" : "off"}" data-tog-ov="global" title="Toggle Global benchmark curve on chart">
+                      <span class="agg-swatch" style="background:#4B4E85;"></span>&#9670; ${ovs.global ? "&#10003;" : "+"} Global (${globalScope.nApp})
+                    </button>
+                  ` : ""}
+                  ${selRegScope && selEnt !== selRegScope.key && selRegScope.points.length ? `
+                    <button type="button" class="agg-leg-chip ${ovs.region ? "on" : "off"}" data-tog-ov="region" title="Toggle ${esc(selRegScope.name)} benchmark curve on chart">
+                      <span class="agg-swatch" style="background:#4881B1;"></span>&#9632; ${ovs.region ? "&#10003;" : "+"} Region: ${esc(selRegScope.short)} (${selRegScope.nApp})
+                    </button>
+                  ` : ""}
+                  ${selClustScope && selEnt !== selClustScope.key && selClustScope.points.length ? `
+                    <button type="button" class="agg-leg-chip ${ovs.cluster ? "on" : "off"}" data-tog-ov="cluster" title="Toggle ${esc(selClustScope.name)} benchmark curve on chart">
+                      <span class="agg-swatch" style="background:#855280;"></span>&#9650; ${ovs.cluster ? "&#10003;" : "+"} Cluster: ${esc(selClustScope.code)} (${selClustScope.nApp})
+                    </button>
+                  ` : ""}
+                ` : `
+                  ${!isAggSel && selEnt ? `
+                    <button type="button" class="agg-leg-chip ${ovs.pinCountry ? "on" : "off"}" data-tog-ov="pinCountry" title="Show or hide ${esc(selName)} reference line on this multi-group chart">
+                      <span class="agg-swatch" style="background:#282b29;"></span>${ovs.pinCountry ? "&#10003;" : "+"} Pin ${esc(selName)} (${esc(selEnt)})
+                    </button>
+                  ` : ""}
+                  ${multiScopes.map((sc) => `
+                    <button type="button" class="agg-leg-chip on" data-select-ent="${esc(sc.key)}" title="Click to focus ${esc(sc.name)} (${sc.nApp} applicable countries)">
+                      <span class="agg-swatch" style="background:${sc.color};"></span>${esc(sc.short)} (${sc.nApp})
+                    </button>
+                  `).join("")}
+                  ${state.drawer.chartMode === "clusters" && clusterScopes.length > 7 ? `
+                    <button type="button" class="agg-leg-chip ${ovs.allClusters ? "on" : "off"}" data-tog-ov="allClusters">
+                      ${ovs.allClusters ? "Showing All 10 Clusters" : "+ Show Small Clusters (<10 countries)"}
+                    </button>
+                  ` : ""}
+                `}
+              </div>
+
+              ${buildMultiScopeChartSvg({
+                chartMode: state.drawer.chartMode,
+                selEnt,
+                selName,
+                obsSeriesRows: selObsSeries,
+                recPack: selRecPack,
+                aggPrimaryScope,
+                entityObs: entObsAll,
+                unit: c.unit,
+                includeOutliersOnAxis: Boolean(state.drawer.axisOutliers),
+                showRecov: Boolean(state.drawer.showRecov),
+                overlayScopes,
+                multiScopes,
+                pinnedCountry,
+                aggLabel: aggMethodLabel(state.drawer.aggMethod, true),
+              })}
+
               <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center;">
                 <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">Inspect Year:</span>
-                ${(selRecPack ? Array.from({ length: 12 }, (_, idx) => 2026 - idx) : selObsSeries.map((s) => s[0]).reverse()).map((yr) => {
-                  const isObsY = selObsSeries.some((s) => s[0] === yr);
+                ${yearButtonsSource.map((yr) => {
+                  const isObsY = selObsSeries.some((s) => s[0] === yr) || Boolean(aggPrimaryScope?.ptsByYr.get(yr)?.isAllObs);
                   return `<button class="pill-btn ${yr === selYr ? "active" : ""}" data-pick-yr="${yr}" type="button">${yr}${isObsY ? "" : " (rec)"}</button>`;
                 }).join("")}
               </div>
+
+              <!-- Selected-Year Benchmark Comparison Strip (Entity vs Region vs Cluster vs Global) -->
+              ${(gYrPt || rYrPt || cYrPt) ? `
+                <div class="agg-bench-strip">
+                  <div class="agg-bench-card is-active">
+                    <div class="agg-bench-k">Selected &middot; ${selYr || "—"}</div>
+                    <div class="agg-bench-title">${esc(selName)}</div>
+                    <div class="agg-bench-val">${esc(selPrimaryNum !== null ? fmtNum(selPrimaryNum, c.unit) : "—")}</div>
+                    <div class="agg-bench-sub">${yrRec ? "Direct measured consensus" : (isAggSel ? `${yrAggPt?.nCountries || 0} countries (${aggMethodLabel(state.drawer.aggMethod, true)})` : "Stage 13 model-recovered")}</div>
+                  </div>
+                  ${rYrPt ? `
+                    <div class="agg-bench-card" data-select-ent="${esc(selRegScope.key)}" title="Click to inspect ${esc(selRegScope.name)} trajectory">
+                      <div class="agg-bench-k"><span class="agg-swatch" style="background:#4881B1;"></span>UN Region (${rYrPt.nCountries} countries)</div>
+                      <div class="agg-bench-title">${esc(selRegScope.short)}</div>
+                      <div class="agg-bench-val">${esc(fmtNum(rYrPt.val, c.unit))}</div>
+                      <div class="agg-bench-sub">${esc(selEnt !== selRegScope.key ? fmtDelta(rYrPt.val) : `[${fmtNum(rYrPt.lo, "")} – ${fmtNum(rYrPt.hi, c.unit)}]`)}</div>
+                    </div>
+                  ` : ""}
+                  ${cYrPt ? `
+                    <div class="agg-bench-card" data-select-ent="${esc(selClustScope.key)}" title="Click to inspect ${esc(selClustScope.name)} trajectory">
+                      <div class="agg-bench-k"><span class="agg-swatch" style="background:#855280;"></span>64D Cluster (${cYrPt.nCountries} countries)</div>
+                      <div class="agg-bench-title" title="${esc(selClustScope.name)}">${esc(selClustScope.short)}</div>
+                      <div class="agg-bench-val">${esc(fmtNum(cYrPt.val, c.unit))}</div>
+                      <div class="agg-bench-sub">${esc(selEnt !== selClustScope.key ? fmtDelta(cYrPt.val) : `[${fmtNum(cYrPt.lo, "")} – ${fmtNum(cYrPt.hi, c.unit)}]`)}</div>
+                    </div>
+                  ` : ""}
+                  ${gYrPt ? `
+                    <div class="agg-bench-card" data-select-ent="GLOBAL" title="Click to inspect Global trajectory">
+                      <div class="agg-bench-k"><span class="agg-swatch" style="background:#4B4E85;"></span>Global (${gYrPt.nCountries} countries)</div>
+                      <div class="agg-bench-title">World Benchmark</div>
+                      <div class="agg-bench-val">${esc(fmtNum(gYrPt.val, c.unit))}</div>
+                      <div class="agg-bench-sub">${esc(selEnt !== "GLOBAL" ? fmtDelta(gYrPt.val) : `[${fmtNum(gYrPt.lo, "")} – ${fmtNum(gYrPt.hi, c.unit)}]`)}</div>
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
             </div>
 
             ${yrRec ? `
@@ -2102,41 +2917,60 @@
                 `).join("")}
               </div>
             ` : (selRecPack && yrAiIdx >= 0 ? `
-              <div class="prov-card" style="background:#eef8f3;border-color:#a8dec6;margin-bottom:16px;">
+              <div class="prov-card" style="background:var(--paper-warm);border-color:var(--line-strong);margin-bottom:16px;">
                 <div class="prov-head">
                   <div>
-                    <span class="prov-org" style="color:#14532d;">Stage 13 Regime-Switching Hurdle Recovery (${selYr})</span>
+                    <span class="prov-org" style="color:#2C5B4C;">Stage 13 Regime-Switching Hurdle Recovery (${selYr})</span>
                     <span class="badge ${(CONF_LABELS[selRecPack[5]] || CONF_LABELS[2])[1]}" style="margin-left:6px;">${esc((CONF_LABELS[selRecPack[5]] || CONF_LABELS[2])[0])}</span>
                   </div>
-                  <div class="mono" style="font-weight:700;font-size:13.5px;color:#14532d;">
+                  <div class="mono" style="font-weight:700;font-size:13.5px;color:#2C5B4C;">
                     ${esc(fmtNum(selRecPack[1][yrAiIdx], c.unit))}
-                    <span style="font-weight:500;color:#2c5e47;">[p10–p90: ${esc(fmtNum(selRecPack[2][yrAiIdx], ""))} – ${esc(fmtNum(selRecPack[3][yrAiIdx], c.unit))}]</span>
+                    <span style="font-weight:500;color:var(--ink-muted);">[p10–p90: ${esc(fmtNum(selRecPack[2][yrAiIdx], ""))} – ${esc(fmtNum(selRecPack[3][yrAiIdx], c.unit))}]</span>
                   </div>
                 </div>
-                <div class="prov-meta" style="color:#2d5a45;">
+                <div class="prov-meta" style="color:var(--ink-muted);">
                   <span>Entity: ${esc(selName)} (${esc(selEnt)})</span>
                   <span>Epistemic Disagreement z-SD: ${(selRecPack[4] / 1000).toFixed(3)}</span>
                   ${(selRecPack[7] && selRecPack[7][1] !== null) ? `<span>Confidence: <b>${selRecPack[7][1].toFixed(1)}/100</b> (Stat ${selRecPack[7][0].toFixed(1)}, Org Rel ${Math.round(selRecPack[7][2] ?? c.sRel ?? 85)}%)</span>` : ""}
                   ${selRecPack[6] ? `<span>Occurrence P(Y &gt; 0 | applicable): ${(selRecPack[6][yrAiIdx] * 100).toFixed(1)}%</span>` : ""}
                 </div>
               </div>
-            ` : "")}
+            ` : (yrAggPt ? `
+              <div class="prov-card" style="background:var(--paper-warm);border-color:var(--line-strong);margin-bottom:16px;">
+                <div class="prov-head">
+                  <div>
+                    <span class="prov-org" style="color:var(--ink);">${esc(selName)} — ${esc(aggMethodLabel(state.drawer.aggMethod))} (${selYr})</span>
+                    <span class="badge badge-glob" style="margin-left:6px;">${yrAggPt.nCountries} applicable countries (${yrAggPt.nObsCountries} directly measured in ${selYr})</span>
+                  </div>
+                  <div class="mono" style="font-weight:700;font-size:13.5px;color:var(--ink);">
+                    ${esc(fmtNum(yrAggPt.val, c.unit))}
+                    <span style="font-weight:500;color:var(--ink-muted);">[p10–p90: ${esc(fmtNum(yrAggPt.lo, ""))} – ${esc(fmtNum(yrAggPt.hi, c.unit))}]</span>
+                  </div>
+                </div>
+                <div class="prov-meta" style="color:var(--ink-muted);">
+                  <span>Cross-country 10th–90th percentile spread in ${selYr}: <b>${esc(fmtNum(yrAggPt.p10Cross, ""))} – ${esc(fmtNum(yrAggPt.p90Cross, c.unit))}</b></span>
+                  <span>Aggregation method: <b>${esc(aggMethodLabel(state.drawer.aggMethod))}</b></span>
+                </div>
+              </div>
+            ` : ""))}
 
             <div class="cat-header-row" style="margin-bottom:8px;">
               <div class="toolbar-group">
-                <button class="pill-btn ${state.drawer.entFilter === "all" ? "active" : ""}" data-ent-flt="all" type="button">All (${entitySummaryRows.length})</button>
-                <button class="pill-btn ${state.drawer.entFilter === "obs" ? "active" : ""}" data-ent-flt="obs" type="button">Observed (${nObsEnt})</button>
-                ${nRecOnlyEnt > 0 ? `<button class="pill-btn pill-rec ${state.drawer.entFilter === "rec" ? "active" : ""}" data-ent-flt="rec" type="button">AI-Recovered (${nRecOnlyEnt})</button>` : ""}
+                <button class="pill-btn ${state.drawer.entFilter === "all" ? "active" : ""}" data-ent-flt="all" type="button">Countries (${sovSummaryRows.length})</button>
+                <button class="pill-btn ${state.drawer.entFilter === "regions" ? "active" : ""}" data-ent-flt="regions" type="button">Global &amp; Regions (${aggRegionRows.length})</button>
+                <button class="pill-btn ${state.drawer.entFilter === "clusters" ? "active" : ""}" data-ent-flt="clusters" type="button">Clusters (${aggClusterRows.length})</button>
+                <button class="pill-btn ${state.drawer.entFilter === "obs" ? "active" : ""}" data-ent-flt="obs" type="button">Measured (${nObsEnt})</button>
+                ${nRecOnlyEnt > 0 ? `<button class="pill-btn pill-rec ${state.drawer.entFilter === "rec" ? "active" : ""}" data-ent-flt="rec" type="button">Model-Recovered (${nRecOnlyEnt})</button>` : ""}
                 ${nNaEnt > 0 ? `<button class="pill-btn ${state.drawer.entFilter === "na" ? "active" : ""}" data-ent-flt="na" type="button">Not Applicable (${nNaEnt})</button>` : ""}
               </div>
-              <input id="drawerCountrySearch" class="select-sm" style="min-width:210px;" value="${esc(state.drawerSearch)}" placeholder="Filter country or ISO3...">
+              <input id="drawerCountrySearch" class="select-sm" style="min-width:210px;" value="${esc(state.drawerSearch)}" placeholder="Filter country, region, or cluster...">
             </div>
             <div class="data-table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
                     <th>Country / Scope</th>
-                    <th>Status / Confidence</th>
+                    <th>Status / Coverage</th>
                     <th>Latest Yr</th>
                     <th>Value</th>
                     <th>Bounds / [p10 – p90]</th>
@@ -2157,14 +2991,36 @@
                         </tr>
                       `;
                     }
+                    if (r.rowType === "agg") {
+                      return `
+                        <tr class="clickable-row ${r.ek === selEnt ? "selected-row" : ""}" data-select-ent="${esc(r.ek)}">
+                          <td>
+                            <span class="agg-swatch" style="background:${r.strokeColor};margin-right:6px;"></span>
+                            <b>${esc(r.eName)}</b>
+                            <span class="mono" style="color:var(--ink-faint);font-size:11px;margin-left:4px;">${esc(r.reg)}</span>
+                          </td>
+                          <td>
+                            <span class="badge badge-glob">${r.nCountries} countries &middot; ${esc(aggMethodLabel(state.drawer.aggMethod, true))}</span>
+                          </td>
+                          <td class="mono">${r.latestYr}</td>
+                          <td class="mono"><b>${esc(fmtNum(r.val, c.unit))}</b></td>
+                          <td class="mono">${r.lo !== r.hi ? `[${esc(fmtNum(r.lo, ""))} – ${esc(fmtNum(r.hi, c.unit))}]` : `<span style="color:var(--ink-faint);">exact</span>`}</td>
+                          <td>${buildSparklineSvg(r.sparkPts, r.isRecSpark, r.strokeColor)}</td>
+                        </tr>
+                      `;
+                    }
                     const [cTxt, cCls] = r.rowType === "obs"
-                      ? [`Observed (${r.inCnt} org${r.inCnt === 1 ? "" : "s"})`, "badge-nat"]
+                      ? [`Measured (${r.inCnt} org${r.inCnt === 1 ? "" : "s"})`, "badge-nat"]
                       : (r.rowType === "partial"
-                        ? ["Obs + Recovered Tail", "badge-rec"]
-                        : (CONF_LABELS[r.confCode] || ["AI-Recovered", "badge-rec"]));
+                        ? ["Measured + Recovered Tail", "badge-rec"]
+                        : (CONF_LABELS[r.confCode] || ["Model-Recovered", "badge-rec"]));
                     return `
                       <tr class="clickable-row ${r.ek === selEnt ? "selected-row" : ""}" data-select-ent="${esc(r.ek)}">
-                        <td><b>${esc(r.eName)}</b> <span class="mono" style="color:var(--ink-faint);font-size:11px;">${esc(r.ek)}</span></td>
+                        <td>
+                          <b>${esc(r.eName)}</b>
+                          <span class="mono" style="color:var(--ink-faint);font-size:11px;">${esc(r.ek)}</span>
+                          <span style="color:var(--ink-faint);font-size:10.5px;margin-left:4px;">${esc(r.reg)}</span>
+                        </td>
                         <td>
                           <span class="badge ${cCls}">${esc(cTxt)}</span>
                           ${(r.cConf !== null && r.cConf !== undefined && r.rowType !== "obs") ? `<span class="mono" style="font-size:10.5px;color:var(--ink-muted);margin-left:4px;">${Number(r.cConf).toFixed(0)}/100</span>` : ""}
@@ -2200,12 +3056,13 @@
           `}
         `;
 
-        bindDrawerInteractive(c, rec);
+        bindDrawerInteractive(c, rec, aggBundle);
       } catch (err) {
         body.innerHTML = `<div class="empty-box">Error loading shard: ${esc(err.message)}</div>`;
       }
       return;
     }
+
 
     if (state.drawer.type === "country") {
       const iso = String(state.drawer.id).toUpperCase();
@@ -2238,7 +3095,7 @@
         body.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
             <span class="badge badge-nat">${nObsRows.toLocaleString()} directly observed indicators</span>
-            ${nRecRows > 0 ? `<span class="badge badge-rec">+${nRecRows.toLocaleString()} AI-recovered national indicators (2015–2026)</span>` : ""}
+            ${nRecRows > 0 ? `<span class="badge badge-rec">+${nRecRows.toLocaleString()} model-recovered national indicators (2015–2026)</span>` : ""}
             ${cMeta?.sub ? `<span class="badge badge-dom">${esc(cMeta.sub)}</span>` : ""}
             ${cMeta?.inc ? `<span class="badge badge-dom">${esc(cMeta.inc)}</span>` : ""}
           </div>
@@ -2246,7 +3103,7 @@
             <div class="toolbar-group">
               <button class="pill-btn ${state.drawer.entFilter === "all" ? "active" : ""}" data-c-flt="all" type="button">All (${rows.length.toLocaleString()})</button>
               <button class="pill-btn ${state.drawer.entFilter === "obs" ? "active" : ""}" data-c-flt="obs" type="button">Observed (${nObsRows.toLocaleString()})</button>
-              ${nRecRows > 0 ? `<button class="pill-btn pill-rec ${state.drawer.entFilter === "rec" ? "active" : ""}" data-c-flt="rec" type="button">AI-Recovered Gaps (${nRecRows.toLocaleString()})</button>` : ""}
+              ${nRecRows > 0 ? `<button class="pill-btn pill-rec ${state.drawer.entFilter === "rec" ? "active" : ""}" data-c-flt="rec" type="button">Model-Recovered Gaps (${nRecRows.toLocaleString()})</button>` : ""}
             </div>
             <input id="drawerCountrySearch" class="select-sm" style="min-width:230px;" value="${esc(state.drawerSearch)}" placeholder="Filter indicators for ${esc(iso)}...">
           </div>
@@ -2428,6 +3285,7 @@
     const hit = document.getElementById("tsHitRect");
     const tip = document.getElementById("tsHoverTip");
     const hLine = document.getElementById("tsHoverLine");
+    const dotsGrp = document.getElementById("tsHoverDotsGroup");
     const obsDot = document.getElementById("tsHoverObsDot");
     const recDot = document.getElementById("tsHoverRecDot");
     const yrPill = document.getElementById("tsHoverYrPill");
@@ -2467,68 +3325,120 @@
       yrPill.textContent = String(entry.yr);
       yrPill.style.display = "block";
 
-      if (entry.obs && entry.obsY !== null) {
-        obsDot.setAttribute("cx", entry.x.toFixed(1));
-        obsDot.setAttribute("cy", entry.obsY.toFixed(1));
-        obsDot.style.display = "block";
+      if (ACTIVE_TS_HOVER.mode === "entity") {
+        if (entry.obs && entry.obsY !== null) {
+          obsDot.setAttribute("cx", entry.x.toFixed(1));
+          obsDot.setAttribute("cy", entry.obsY.toFixed(1));
+          obsDot.style.display = "block";
+        } else {
+          obsDot.style.display = "none";
+        }
+
+        if (entry.recY !== null) {
+          recDot.setAttribute("cx", entry.x.toFixed(1));
+          recDot.setAttribute("cy", entry.recY.toFixed(1));
+          recDot.setAttribute("fill", ACTIVE_TS_HOVER.aggPrimaryScope ? ACTIVE_TS_HOVER.aggPrimaryScope.color : "#2C5B4C");
+          recDot.style.display = "block";
+        } else {
+          recDot.style.display = "none";
+        }
+
+        if (dotsGrp) {
+          dotsGrp.innerHTML = (entry.bench || []).map((b) =>
+            `<circle cx="${entry.x.toFixed(1)}" cy="${b.yPx.toFixed(1)}" r="5.0" fill="${b.color}" stroke="#f3f2ee" stroke-width="1.8"/>`
+          ).join("");
+        }
+
+        const isObs = Boolean(entry.obs);
+        const isRec = Boolean(entry.rec && !entry.rec.isObs);
+        const isAgg = Boolean(entry.aggPt);
+        const badgeBg = isObs ? "#857854" : (isAgg ? (ACTIVE_TS_HOVER.aggPrimaryScope?.color || "#4881B1") : "#2C5B4C");
+        const badgeTxt = isObs
+          ? (entry.obs[4] > 1 ? `Measured (${entry.obs[4]} orgs)` : "Measured")
+          : (isAgg ? `${ACTIVE_TS_HOVER.aggLabel} (${entry.aggPt.nCountries})` : "Model-Recovered");
+
+        let rowsHtml = "";
+        if (entry.obs) {
+          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Consensus:</span><span class="ts-tip-v">${esc(fmtNum(entry.obs[1], u))}</span></div>`;
+          if (entry.obs[2] !== entry.obs[3]) {
+            rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Org Bounds:</span><span class="ts-tip-v">[${esc(fmtNum(entry.obs[2], ""))} – ${esc(fmtNum(entry.obs[3], u))}]</span></div>`;
+          }
+          if (entry.obs[5] > 0) {
+            rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k" style="color:#f5a39b;">Outliers Dropped:</span><span class="ts-tip-v" style="color:#f5a39b;">${entry.obs[5]}</span></div>`;
+          }
+        }
+        if (isRec || (!entry.obs && entry.rec)) {
+          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Recovered:</span><span class="ts-tip-v" style="color:#b8dec9;">${esc(fmtNum(entry.rec.val, u))}</span></div>`;
+          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">80% [p10–p90]:</span><span class="ts-tip-v">[${esc(fmtNum(entry.rec.lo, ""))} – ${esc(fmtNum(entry.rec.hi, u))}]</span></div>`;
+          if (ACTIVE_TS_HOVER.confMeta && ACTIVE_TS_HOVER.confMeta[1] !== null) {
+            const [sC, cC, sR] = ACTIVE_TS_HOVER.confMeta;
+            rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Confidence:</span><span class="ts-tip-v">${cC.toFixed(1)}/100 <span style="opacity:0.8;font-weight:400;">(Stat ${sC.toFixed(0)}, Org ${Math.round(sR ?? 85)}%)</span></span></div>`;
+          }
+        }
+        if (isAgg && !entry.obs) {
+          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">${esc(ACTIVE_TS_HOVER.aggLabel)}:</span><span class="ts-tip-v">${esc(fmtNum(entry.aggPt.val, u))}</span></div>`;
+          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">80% [p10–p90]:</span><span class="ts-tip-v">[${esc(fmtNum(entry.aggPt.lo, ""))} – ${esc(fmtNum(entry.aggPt.hi, u))}]</span></div>`;
+          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Country Spread:</span><span class="ts-tip-v">[${esc(fmtNum(entry.aggPt.p10Cross, ""))} – ${esc(fmtNum(entry.aggPt.p90Cross, u))}]</span></div>`;
+        }
+
+        if (entry.bench && entry.bench.length > 0) {
+          rowsHtml += `<div class="ts-tip-orgs" style="border-top:1px solid rgba(255,255,255,0.16);margin-top:5px;padding-top:5px;">
+            <div style="font-size:10px;opacity:0.75;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">Benchmarks (${esc(ACTIVE_TS_HOVER.aggLabel)})</div>
+            ${entry.bench.map((b) => `
+              <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:2px;">
+                <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:${b.color};display:inline-block;"></span>${esc(b.label)}</span>
+                <span class="mono" style="font-weight:700;">${esc(fmtNum(b.val, u))}</span>
+              </div>
+            `).join("")}
+          </div>`;
+        }
+
+        const inlierOrgs = (entry.orgs || []).filter((o) => o[7] === 0 && o[4] !== null);
+        if (inlierOrgs.length > 0) {
+          const top3 = inlierOrgs.slice(0, 3).map((o) => `<div>&bull; ${esc(o[2])}: <span class="mono">${esc(fmtNum(o[4], u))}</span></div>`).join("");
+          const more = inlierOrgs.length > 3 ? `<div style="opacity:0.75;">+${inlierOrgs.length - 3} more orgs (click point to inspect)</div>` : "";
+          rowsHtml += `<div class="ts-tip-orgs">${top3}${more}</div>`;
+        }
+
+        tip.innerHTML = `
+          <div class="ts-tip-hdr">
+            <span>Year ${entry.yr}</span>
+            <span class="ts-tip-tag" style="background:${badgeBg};color:#fff;">${esc(badgeTxt)}</span>
+          </div>
+          ${rowsHtml}
+        `;
       } else {
         obsDot.style.display = "none";
-      }
-
-      if (entry.recY !== null) {
-        recDot.setAttribute("cx", entry.x.toFixed(1));
-        recDot.setAttribute("cy", entry.recY.toFixed(1));
-        recDot.style.display = "block";
-      } else {
         recDot.style.display = "none";
+        const items = entry.items || [];
+        if (dotsGrp) {
+          dotsGrp.innerHTML = items.map((it) =>
+            `<circle cx="${entry.x.toFixed(1)}" cy="${it.yPx.toFixed(1)}" r="4.7" fill="${it.color}" stroke="#f3f2ee" stroke-width="1.6"/>`
+          ).join("");
+        }
+        const rowsHtml = items.slice(0, 12).map((it) => `
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:2.5px;${it.isPinned ? 'font-weight:700;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:3px;margin-bottom:3px;' : ''}">
+            <span style="display:inline-flex;align-items:center;gap:5px;max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <span style="width:8px;height:8px;border-radius:50%;background:${it.color};border:1px solid rgba(255,255,255,0.5);flex-shrink:0;"></span>
+              ${esc(it.label)} <span style="opacity:0.68;font-size:10px;">(${esc(it.sub)})</span>
+            </span>
+            <span class="mono" style="font-weight:700;">${esc(fmtNum(it.val, u))}</span>
+          </div>
+        `).join("");
+
+        tip.innerHTML = `
+          <div class="ts-tip-hdr">
+            <span>Year ${entry.yr}</span>
+            <span class="ts-tip-tag" style="background:#4881B1;color:#fff;">${esc(ACTIVE_TS_HOVER.aggLabel)}</span>
+          </div>
+          ${rowsHtml}
+        `;
       }
 
-      const isObs = Boolean(entry.obs);
-      const isRec = Boolean(entry.rec && !entry.rec.isObs);
-      const badgeBg = isObs ? "#6b5e3c" : "#1f6f50";
-      const badgeTxt = isObs ? (entry.obs[4] > 1 ? `Observed (${entry.obs[4]} orgs)` : "Observed") : "AI-Recovered";
-
-      let rowsHtml = "";
-      if (entry.obs) {
-        rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Consensus:</span><span class="ts-tip-v">${esc(fmtNum(entry.obs[1], u))}</span></div>`;
-        if (entry.obs[2] !== entry.obs[3]) {
-          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Org Bounds:</span><span class="ts-tip-v">[${esc(fmtNum(entry.obs[2], ""))} – ${esc(fmtNum(entry.obs[3], u))}]</span></div>`;
-        }
-        if (entry.obs[5] > 0) {
-          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k" style="color:#f5a39b;">Outliers Dropped:</span><span class="ts-tip-v" style="color:#f5a39b;">${entry.obs[5]}</span></div>`;
-        }
-      }
-      if (isRec || (!entry.obs && entry.rec)) {
-        rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Recovered:</span><span class="ts-tip-v" style="color:#9fe3c4;">${esc(fmtNum(entry.rec.val, u))}</span></div>`;
-        rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">80% [p10–p90]:</span><span class="ts-tip-v">[${esc(fmtNum(entry.rec.lo, ""))} – ${esc(fmtNum(entry.rec.hi, u))}]</span></div>`;
-        if (ACTIVE_TS_HOVER.confMeta && ACTIVE_TS_HOVER.confMeta[1] !== null) {
-          const [sC, cC, sR] = ACTIVE_TS_HOVER.confMeta;
-          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">Confidence:</span><span class="ts-tip-v">${cC.toFixed(1)}/100 <span style="opacity:0.8;font-weight:400;">(Stat ${sC.toFixed(0)}, Org ${Math.round(sR ?? 85)}%)</span></span></div>`;
-        }
-        if (entry.rec.ppos !== null && entry.rec.ppos !== undefined) {
-          rowsHtml += `<div class="ts-tip-row"><span class="ts-tip-k">P(Y &gt; 0):</span><span class="ts-tip-v">${(entry.rec.ppos * 100).toFixed(1)}%</span></div>`;
-        }
-      }
-
-      const inlierOrgs = (entry.orgs || []).filter((o) => o[7] === 0 && o[4] !== null);
-      if (inlierOrgs.length > 0) {
-        const top3 = inlierOrgs.slice(0, 3).map((o) => `<div>&bull; ${esc(o[2])}: <span class="mono">${esc(fmtNum(o[4], u))}</span></div>`).join("");
-        const more = inlierOrgs.length > 3 ? `<div style="opacity:0.75;">+${inlierOrgs.length - 3} more orgs (click point to inspect)</div>` : "";
-        rowsHtml += `<div class="ts-tip-orgs">${top3}${more}</div>`;
-      }
-
-      tip.innerHTML = `
-        <div class="ts-tip-hdr">
-          <span>Year ${entry.yr}</span>
-          <span class="ts-tip-tag" style="background:${badgeBg};color:#fff;">${esc(badgeTxt)}</span>
-        </div>
-        ${rowsHtml}
-      `;
       tip.style.display = "block";
-
       const xPx = (entry.x / ACTIVE_TS_HOVER.W) * rect.width;
-      const tipW = tip.offsetWidth || 240;
-      const leftPx = (entry.x > ACTIVE_TS_HOVER.W * 0.60)
+      const tipW = tip.offsetWidth || 260;
+      const leftPx = (entry.x > ACTIVE_TS_HOVER.W * 0.56)
         ? Math.max(8, xPx - tipW - 14)
         : Math.min(rect.width - tipW - 8, xPx + 14);
       tip.style.left = `${leftPx.toFixed(0)}px`;
@@ -2541,6 +3451,7 @@
       obsDot.style.display = "none";
       recDot.style.display = "none";
       yrPill.style.display = "none";
+      if (dotsGrp) dotsGrp.innerHTML = "";
     }
 
     hit.addEventListener("mousemove", onMove);
@@ -2554,9 +3465,10 @@
     });
   }
 
-  function bindDrawerInteractive(c, rec) {
+  function bindDrawerInteractive(c, rec, aggBundle) {
     bindDrawerCommon();
     bindChartHover();
+
     const entSel = document.getElementById("drawerEntSel");
     if (entSel) {
       entSel.addEventListener("change", (e) => {
@@ -2574,6 +3486,28 @@
         renderDrawer();
       });
     }
+    document.querySelectorAll("#drawerBody [data-chart-mode]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.drawer.chartMode = el.dataset.chartMode;
+        writeHash();
+        renderDrawer();
+      });
+    });
+    document.querySelectorAll("#drawerBody [data-agg-method]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.drawer.aggMethod = el.dataset.aggMethod;
+        writeHash();
+        renderDrawer();
+      });
+    });
+    document.querySelectorAll("#drawerBody [data-tog-ov]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const k = el.dataset.togOv;
+        if (!state.drawer.overlays) state.drawer.overlays = { global: true, region: true, cluster: true, pinCountry: true, allClusters: false };
+        state.drawer.overlays[k] = !state.drawer.overlays[k];
+        renderDrawer();
+      });
+    });
     document.querySelectorAll("#drawerBody [data-ent-flt]").forEach((el) => {
       el.addEventListener("click", () => {
         state.drawer.entFilter = el.dataset.entFlt;
@@ -2584,6 +3518,7 @@
     document.querySelectorAll("#drawerBody [data-select-ent]").forEach((el) => {
       el.addEventListener("click", () => {
         state.drawer.entity = el.dataset.selectEnt;
+        if (state.drawer.chartMode !== "entity") state.drawer.chartMode = "entity";
         state.drawer.year = null;
         writeHash();
         renderDrawer();
@@ -2606,17 +3541,33 @@
     const expIndBtn = document.getElementById("exportIndPanelBtn");
     if (expIndBtn) {
       expIndBtn.addEventListener("click", () => {
-        const lines = ["consolidated_id,indicator_name,unit,entity_code,year,value_source,value,lower_bound_or_p10,upper_bound_or_p90,prob_positive,confidence_tier,epistemic_z_sd"];
+        const lines = ["consolidated_id,indicator_name,unit,entity_code,entity_scope,year,value_source,value,lower_bound_or_p10,upper_bound_or_p90,prob_positive,confidence_tier,epistemic_z_sd"];
         const csvEsc = (v) => { const s = v === null || v === undefined ? "" : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
         const recovObj = rec.recov || null;
         const recMap = recovObj ? (recovObj.c || {}) : {};
         const naMap = recovObj ? (recovObj.na || {}) : {};
         const writtenPairs = new Set();
 
+        // 1. Export Global, 5 UN Regions, and 10 Manifold Cluster Aggregate Series!
+        if (aggBundle) {
+          const allScopes = [aggBundle.globalScope, ...aggBundle.regionScopes, ...aggBundle.clusterScopes];
+          const aggM = state.drawer.aggMethod || defaultAggMethod(c);
+          for (const sc of allScopes) {
+            for (const p of sc.points) {
+              lines.push([
+                c.id, c.name, c.unit || "", sc.key, sc.name, p.yr,
+                `aggregate_${aggM}_n${p.nCountries}`, p.val, p.lo, p.hi, "",
+                `${p.nObsCountries}_measured_of_${p.nCountries}`, ""
+              ].map(csvEsc).join(","));
+            }
+          }
+        }
+
+        // 2. Export Sovereign Observed & Recovered Series
         for (const [ek, sArr] of Object.entries(rec.series || {})) {
           for (const s of sArr) {
             writtenPairs.add(`${ek}_${s[0]}`);
-            lines.push([c.id, c.name, c.unit || "", ek, s[0], "observed_reconciled", s[1], s[2], s[3], "", "observed", "0"].map(csvEsc).join(","));
+            lines.push([c.id, c.name, c.unit || "", ek, COUNTRY_BY_ISO.get(ek)?.name || ek, s[0], "observed_reconciled", s[1], s[2], s[3], "", "observed", "0"].map(csvEsc).join(","));
           }
         }
         for (const [ek, rPack] of Object.entries(recMap)) {
@@ -2627,25 +3578,26 @@
             const yr = 2015 + ti;
             if (writtenPairs.has(`${ek}_${yr}`)) continue;
             const isObs = ((maskBits >> ti) & 1) === 1;
-            lines.push([c.id, c.name, c.unit || "", ek, yr, isObs ? "observed_reconciled" : "recovered_ensemble", vals[ti], los[ti], his[ti], ppos ? ppos[ti] : "", confName, zsd].map(csvEsc).join(","));
+            lines.push([c.id, c.name, c.unit || "", ek, COUNTRY_BY_ISO.get(ek)?.name || ek, yr, isObs ? "observed_reconciled" : "recovered_ensemble", vals[ti], los[ti], his[ti], ppos ? ppos[ti] : "", confName, zsd].map(csvEsc).join(","));
           }
         }
         for (const [rcKey, idxArr] of Object.entries(naMap)) {
           const reason = NA_REASON_LABELS[rcKey] || "not_applicable";
           for (const idx of idxArr) {
             const iso = DATA.isoOrder[idx];
-            lines.push([c.id, c.name, c.unit || "", iso, "2015-2026", "not_applicable", "", "", "", "", reason, ""].map(csvEsc).join(","));
+            lines.push([c.id, c.name, c.unit || "", iso, COUNTRY_BY_ISO.get(iso)?.name || iso, "2015-2026", "not_applicable", "", "", "", "", reason, ""].map(csvEsc).join(","));
           }
         }
         const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `indicator_${c.id}_observed_and_recovered.csv`;
+        a.download = `indicator_${c.id}_global_regional_clustered_and_national.csv`;
         a.click();
         URL.revokeObjectURL(a.href);
       });
     }
   }
+
 
   function bindDrawerCommon() {
     document.querySelectorAll("#drawerBody [data-open-org]").forEach((el) => {
@@ -2860,6 +3812,8 @@
     if (recSortSel) recSortSel.addEventListener("change", (e) => { state.recSort = e.target.value; state.page = 1; renderMain(); });
     const cSort = document.getElementById("countrySort");
     if (cSort) cSort.addEventListener("change", (e) => { state.countrySort = e.target.value; renderMain(); });
+    const cClust = document.getElementById("countryClusterFilter");
+    if (cClust) cClust.addEventListener("change", (e) => { state.clusterFilter = e.target.value; renderMain(); });
     const orgSort = document.getElementById("orgSort");
     if (orgSort) orgSort.addEventListener("change", (e) => {
       state.orgSort = e.target.value;
