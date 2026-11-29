@@ -1,0 +1,21 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild app.js --bundle --minify --format=iife --target=es2022 --outfile=../static/bundle.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/geo-layers": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
+    "apache-arrow": "^21.2.0",
+    "esbuild": "^0.28.2",
+    "@deck.gl/mesh-layers": "^9.4.2",
+    "@luma.gl/engine": "^9.4.2"
+  }
+}

@@ -731,15 +731,30 @@
     font-family: var(--mono);
   }
 
+  body[data-view="manifold"] .search-box { display: none; }
   #manifoldHost {
+    width: 100%;
     max-width: 1440px;
-    margin: 14px auto 24px;
-    padding: 0 24px;
-    height: calc(100vh - 156px);
-    min-height: 690px;
+    margin: 8px auto 12px;
+    padding: 0 16px;
+    min-width: 0;
+  }
+  #manifoldHost:not([hidden]) { display: grid; }
+  @media (min-width: 981px) {
+    body[data-view="manifold"] {
+      display: grid;
+      grid-template-rows: auto auto minmax(min-content, 1fr);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
   }
   @media (max-width: 720px) {
-    #manifoldHost { padding: 0 12px; height: auto; }
+    #manifoldHost { padding: 0 8px; }
+    body[data-view="manifold"] .topbar { padding: 10px 12px !important; }
+    body[data-view="manifold"] .bit-header-left { gap: 8px; }
+    body[data-view="manifold"] .bit-brand-svg { width: 126px; height: 48px; }
+    body[data-view="manifold"] .search-bar-wrap { padding: 6px 8px; }
+    body[data-view="manifold"] .view-tab .cnt { display: none; }
   }
 
 </style>
@@ -3705,7 +3720,7 @@
       mountNow();
     } else {
       const sc = document.createElement("script");
-      sc.src = "./manifold/static/bundle.js";
+      sc.src = "./manifold/static/bundle.js?v=8c3107e0c5e6";
       sc.onload = mountNow;
       document.body.appendChild(sc);
     }
@@ -3721,18 +3736,18 @@
     const isMf = state.view === "manifold";
     const mfHost = document.getElementById("manifoldHost");
     const catWrap = document.getElementById("catalogMainWrap");
-    const sBox = document.querySelector(".search-box");
+    document.body.dataset.view = state.view;
     if (isMf) {
-      catWrap.setAttribute("hidden", "");
-      mfHost.removeAttribute("hidden");
-      if (sBox) sBox.style.visibility = "hidden";
+      const enteringMap = mfHost.hidden;
+      catWrap.hidden = true;
+      mfHost.hidden = false;
+      if (enteringMap) window.scrollTo(0, 0);
       ensureManifoldMounted();
       writeHash();
       return;
     } else {
-      mfHost.setAttribute("hidden", "");
-      catWrap.removeAttribute("hidden");
-      if (sBox) sBox.style.visibility = "visible";
+      mfHost.hidden = true;
+      catWrap.hidden = false;
     }
 
     const root = document.getElementById("appRoot");
