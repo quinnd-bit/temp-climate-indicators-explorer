@@ -7,8 +7,9 @@ import { tableFromIPC } from 'apache-arrow';
 
 const SPHERE_SEGMENTS = { nlat: 16, nlong: 24 };
 const MARKER_SPHERE = new SphereGeometry(SPHERE_SEGMENTS);
-const BAND_COLORS = Float32Array.from(MARKER_SPHERE.attributes.POSITION.value, (_, i, positions) =>
-  Math.abs(positions[i - i % 3 + 2]) < 0.01 ? 0.38 : 1
+const SPHERE_POSITIONS = MARKER_SPHERE.attributes.POSITION.value;
+const BAND_COLORS = Float32Array.from(SPHERE_POSITIONS, (_, i) =>
+  Math.abs(SPHERE_POSITIONS[i - i % 3 + 2]) < 0.01 ? 0.38 : 1
 );
 const BANDED_SPHERE = new SphereGeometry({
   ...SPHERE_SEGMENTS,
@@ -1419,6 +1420,7 @@ export async function mountBITManifoldExplorer(container, opts = {}) {
         pickable: true,
         getPosition: d => d.pos,
         getText: d => d.agg.shortLabel,
+        characterSet: 'auto',
         getSize: d => d.agg.iso3 === state.selectedIso ? 11.5 : 10.5,
         getColor: d => d.agg.iso3 === state.selectedIso ? [243, 242, 238, 255] : [40, 43, 41, 255],
         getBackgroundColor: d => d.agg.iso3 === state.selectedIso ? [40, 43, 41, 240] : [243, 242, 238, 232],
@@ -1462,6 +1464,7 @@ export async function mountBITManifoldExplorer(container, opts = {}) {
         data: [{ pos: oosPos, txt: `★ ${iso3} What-If (G${oosRegime})` }],
         getPosition: d => d.pos,
         getText: d => d.txt,
+        characterSet: 'auto',
         getSize: 12,
         getColor: [40, 43, 41, 255],
         getBackgroundColor: [229, 220, 191, 235], // BIT Leaf #E5DCBF pill background
