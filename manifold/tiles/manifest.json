@@ -6,7 +6,7 @@
   "n_indicators": 897,
   "points_all_arrow_bytes": 1666048,
   "trajectories_arrow_bytes": 1185680,
-  "hnsw_edges_arrow_bytes": 9580792,
+  "hnsw_edges_arrow_bytes": 9629968,
   "era_tiles": [
     {
       "era": "1970_1989",
@@ -40,439 +40,196 @@
   "quadrant_tiles": [
     {
       "quadrant": "q00",
-      "rows": 1619,
-      "arrow_bytes": 252496
+      "rows": 2040,
+      "arrow_bytes": 315288
     },
     {
       "quadrant": "q01",
-      "rows": 4009,
-      "arrow_bytes": 607824
+      "rows": 3804,
+      "arrow_bytes": 578416
     },
     {
       "quadrant": "q10",
       "rows": 2828,
-      "arrow_bytes": 425528
+      "arrow_bytes": 425520
     },
     {
       "quadrant": "q11",
-      "rows": 2659,
-      "arrow_bytes": 402832
+      "rows": 2443,
+      "arrow_bytes": 369256
     }
   ],
   "regimes_primary": [
     {
       "regime_id": 0,
       "label": "R0: Net-Zero Policy & Clean-Grid Leaders",
-      "era_type": "persistent_structural_regime",
-      "share_1975_pct": 10.26,
-      "share_1990_pct": 14.87,
-      "share_2025_pct": 22.56,
+      "era_type": "emerging_regime",
+      "share_1975_pct": 9.74,
+      "share_1990_pct": 10.77,
+      "share_2025_pct": 25.64,
       "dominant_regions": [
         "Europe",
         "Asia"
       ],
       "exemplar_isos_2025": [
-        "FIN",
-        "GRC",
-        "AND",
+        "SRB",
         "CZE",
         "POL",
-        "BGR"
+        "SVK",
+        "ROU",
+        "FIN"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.001,
+        "adaptation_resilience_climate_risk_impacts": 0.003,
         "buildings_cities_urban_infrastructure": 0.004,
-        "climate_finance_carbon_markets_economics": 0.055,
-        "energy_power_transition": 0.017,
-        "ghg_emissions_carbon_budget": 0.008,
-        "industry_materials_circularity": -0.026,
-        "land_use_forests_agriculture_biodiversity": 0.014,
-        "physical_climate_atmosphere_oceans_cryosphere": -0.053,
-        "policy_commitments_governance_netzero": 0.056,
-        "transport_mobility": 0.017
+        "climate_finance_carbon_markets_economics": 0.026,
+        "energy_power_transition": 0.015,
+        "ghg_emissions_carbon_budget": 0.014,
+        "industry_materials_circularity": -0.014,
+        "land_use_forests_agriculture_biodiversity": 0.005,
+        "physical_climate_atmosphere_oceans_cryosphere": -0.036,
+        "policy_commitments_governance_netzero": 0.051,
+        "transport_mobility": 0.012
       },
       "top_positive_indicators": [
         {
           "ind_key": "DB:2577",
           "name": "Heating degree days",
-          "z_loading": 0.361
-        },
-        {
-          "ind_key": "DB:1233",
-          "name": "ND-GAIN Country Index score",
-          "z_loading": 0.341
-        },
-        {
-          "ind_key": "DB:372",
-          "name": "Electricity generation",
-          "z_loading": 0.337
+          "z_loading": 0.342
         },
         {
           "ind_key": "FORGE:2.3",
           "name": "Building energy end use demand (heating, cooling, lighting, other)",
-          "z_loading": 0.331
+          "z_loading": 0.34
         },
         {
           "ind_key": "FORGE:1.5",
           "name": "Floorspace area renovated based on local improvement level",
-          "z_loading": 0.313
+          "z_loading": 0.291
+        },
+        {
+          "ind_key": "DB:4069",
+          "name": "Largest reported wildfire affected area",
+          "z_loading": 0.287
+        },
+        {
+          "ind_key": "DB:1233",
+          "name": "ND-GAIN Country Index score",
+          "z_loading": 0.253
         }
       ],
       "top_negative_indicators": [
         {
           "ind_key": "DB:2591",
           "name": "Tropical nights",
-          "z_loading": -0.475
+          "z_loading": -0.403
         },
         {
           "ind_key": "DB:2562",
           "name": "Cooling degree days",
-          "z_loading": -0.419
-        },
-        {
-          "ind_key": "FORGE:3.3",
-          "name": "Virgin materials consumed in new buildings construction",
-          "z_loading": -0.331
-        },
-        {
-          "ind_key": "FORGE:1.4",
-          "name": "Age of existing building stock",
-          "z_loading": -0.326
-        }
-      ],
-      "n_entity_years": 1958
-    },
-    {
-      "regime_id": 1,
-      "label": "R1: Emerging Rapidly Urbanizing Low-Grid (Africa)",
-      "era_type": "emerging_regime",
-      "share_1975_pct": 1.54,
-      "share_1990_pct": 1.54,
-      "share_2025_pct": 27.69,
-      "dominant_regions": [
-        "Africa",
-        "Asia"
-      ],
-      "exemplar_isos_2025": [
-        "TZA",
-        "BDI",
-        "MWI",
-        "MDG",
-        "CAF",
-        "SSD"
-      ],
-      "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.005,
-        "buildings_cities_urban_infrastructure": 0.02,
-        "climate_finance_carbon_markets_economics": -0.052,
-        "energy_power_transition": -0.058,
-        "ghg_emissions_carbon_budget": -0.069,
-        "industry_materials_circularity": 0.006,
-        "land_use_forests_agriculture_biodiversity": -0.014,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.024,
-        "policy_commitments_governance_netzero": -0.103,
-        "transport_mobility": -0.024
-      },
-      "top_positive_indicators": [
-        {
-          "ind_key": "FORGE:1.7",
-          "name": "Net-zero emission aligned buildings of new stock",
-          "z_loading": 0.531
-        },
-        {
-          "ind_key": "DB:1735",
-          "name": "Population growth",
-          "z_loading": 0.525
-        },
-        {
-          "ind_key": "DB:2572",
-          "name": "Frost days",
-          "z_loading": 0.481
-        },
-        {
-          "ind_key": "DB:1234",
-          "name": "Climate vulnerability index (ND-GAIN)",
-          "z_loading": 0.472
-        },
-        {
-          "ind_key": "FORGE:1.2",
-          "name": "Added building stock floorspace",
-          "z_loading": 0.469
-        }
-      ],
-      "top_negative_indicators": [
-        {
-          "ind_key": "DB:2614",
-          "name": "Fossil electricity generation",
-          "z_loading": -0.725
-        },
-        {
-          "ind_key": "FORGE:7.4",
-          "name": "National policies coverage and intensity to address mitigation of buildings sector",
-          "z_loading": -0.724
-        },
-        {
-          "ind_key": "DB:1736",
-          "name": "Urban population share",
-          "z_loading": -0.712
-        },
-        {
-          "ind_key": "DB:1489",
-          "name": "Domestic maritime fuel combustion CO2e emissions",
-          "z_loading": -0.666
-        }
-      ],
-      "n_entity_years": 1374
-    },
-    {
-      "regime_id": 2,
-      "label": "R2: Continental Fossil & Resource-Intensive",
-      "era_type": "receding_historical_regime",
-      "share_1975_pct": 17.44,
-      "share_1990_pct": 14.36,
-      "share_2025_pct": 3.59,
-      "dominant_regions": [
-        "Europe",
-        "Asia"
-      ],
-      "exemplar_isos_2025": [
-        "AUS",
-        "MNG",
-        "USA",
-        "ZAF",
-        "BWA",
-        "RUS"
-      ],
-      "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.004,
-        "buildings_cities_urban_infrastructure": 0.015,
-        "climate_finance_carbon_markets_economics": 0.006,
-        "energy_power_transition": 0.018,
-        "ghg_emissions_carbon_budget": 0.062,
-        "industry_materials_circularity": 0.011,
-        "land_use_forests_agriculture_biodiversity": 0.022,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.01,
-        "policy_commitments_governance_netzero": -0.001,
-        "transport_mobility": 0.02
-      },
-      "top_positive_indicators": [
-        {
-          "ind_key": "DB:2946",
-          "name": "Carbon intensity of the economy",
-          "z_loading": 0.377
-        },
-        {
-          "ind_key": "DB:32",
-          "name": "Per-capita greenhouse gas emissions",
-          "z_loading": 0.339
-        },
-        {
-          "ind_key": "DB:2614",
-          "name": "Fossil electricity generation",
-          "z_loading": 0.293
-        },
-        {
-          "ind_key": "DB:3909",
-          "name": "Fossil CO2 emissions",
-          "z_loading": 0.289
-        },
-        {
-          "ind_key": "DB:284",
-          "name": "Greenhouse gas emissions \u2014 Total excluding LULUCF (N2O)",
-          "z_loading": 0.277
-        }
-      ],
-      "top_negative_indicators": [
-        {
-          "ind_key": "DB:1074",
-          "name": "Electrification rate",
-          "z_loading": -0.267
-        },
-        {
-          "ind_key": "DB:573",
-          "name": "Renewable share of total final energy consumption",
-          "z_loading": -0.266
+          "z_loading": -0.325
         },
         {
           "ind_key": "DB:2473",
           "name": "Utility solar share of electricity generation",
-          "z_loading": -0.24
+          "z_loading": -0.291
         },
         {
-          "ind_key": "DB:322",
-          "name": "Solar share of electricity generation",
-          "z_loading": -0.208
+          "ind_key": "DB:3864",
+          "name": "Annual mean daily mean temperature",
+          "z_loading": -0.279
         }
       ],
-      "n_entity_years": 1099
+      "n_entity_years": 2116
     },
     {
-      "regime_id": 3,
-      "label": "R3: Historical Agrarian Pre-Grid Baseline",
-      "era_type": "receding_historical_regime",
-      "share_1975_pct": 16.92,
-      "share_1990_pct": 18.46,
-      "share_2025_pct": 1.54,
+      "regime_id": 1,
+      "label": "R1: Emerging Rapidly Urbanizing Low-Grid",
+      "era_type": "emerging_regime",
+      "share_1975_pct": 0.51,
+      "share_1990_pct": 0.51,
+      "share_2025_pct": 24.1,
       "dominant_regions": [
         "Africa",
-        "Americas"
+        "Asia"
       ],
       "exemplar_isos_2025": [
-        "SDN",
-        "GTM",
-        "NPL"
+        "MWI",
+        "BDI",
+        "UGA",
+        "SSD",
+        "CAF",
+        "MDG"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.004,
-        "buildings_cities_urban_infrastructure": -0.0,
-        "climate_finance_carbon_markets_economics": -0.01,
-        "energy_power_transition": -0.013,
-        "ghg_emissions_carbon_budget": -0.014,
-        "industry_materials_circularity": -0.002,
-        "land_use_forests_agriculture_biodiversity": -0.002,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.002,
-        "policy_commitments_governance_netzero": -0.013,
-        "transport_mobility": -0.008
+        "adaptation_resilience_climate_risk_impacts": 0.009,
+        "buildings_cities_urban_infrastructure": 0.016,
+        "climate_finance_carbon_markets_economics": -0.038,
+        "energy_power_transition": -0.059,
+        "ghg_emissions_carbon_budget": -0.063,
+        "industry_materials_circularity": 0.001,
+        "land_use_forests_agriculture_biodiversity": -0.015,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.01,
+        "policy_commitments_governance_netzero": -0.082,
+        "transport_mobility": -0.023
       },
       "top_positive_indicators": [
         {
           "ind_key": "DB:573",
           "name": "Renewable share of total final energy consumption",
-          "z_loading": 0.138
+          "z_loading": 0.545
         },
         {
-          "ind_key": "DB:1735",
-          "name": "Population growth",
-          "z_loading": 0.085
+          "ind_key": "FORGE:1.2",
+          "name": "Added building stock floorspace",
+          "z_loading": 0.514
         },
         {
-          "ind_key": "FORGE:p-401fcce8c62bf98479a2",
-          "name": "Population-weighted annual ambient PM2.5 exposure",
-          "z_loading": 0.082
+          "ind_key": "FORGE:1.7",
+          "name": "Net-zero emission aligned buildings of new stock",
+          "z_loading": 0.488
         },
         {
-          "ind_key": "DB:2712",
-          "name": "Electricity generation share by energy source",
-          "z_loading": 0.08
+          "ind_key": "DB:1234",
+          "name": "Climate vulnerability index (ND-GAIN)",
+          "z_loading": 0.458
         },
         {
-          "ind_key": "DB:5370",
-          "name": "Electric bus fleet",
-          "z_loading": 0.079
+          "ind_key": "FORGE:5.1",
+          "name": "Population living in informal settlements",
+          "z_loading": 0.451
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "DB:2614",
-          "name": "Fossil electricity generation",
-          "z_loading": -0.196
+          "ind_key": "FORGE:2.1",
+          "name": "Households with access to electricity",
+          "z_loading": -0.69
         },
         {
-          "ind_key": "DB:1091",
-          "name": "Consumption-based CO\u2082 emissions by country",
-          "z_loading": -0.185
+          "ind_key": "DB:2777",
+          "name": "Electricity access",
+          "z_loading": -0.657
         },
         {
-          "ind_key": "DB:1092",
-          "name": "Consumption-based CO\u2082 emissions per capita",
-          "z_loading": -0.183
+          "ind_key": "DB:372",
+          "name": "Electricity generation",
+          "z_loading": -0.649
         },
         {
-          "ind_key": "DB:572",
-          "name": "Primary energy consumption",
-          "z_loading": -0.157
+          "ind_key": "FORGE:2.5",
+          "name": "Direct and Indirect (Scope 1, 2) CO2e emissions from building operation",
+          "z_loading": -0.644
         }
       ],
-      "n_entity_years": 1078
+      "n_entity_years": 1253
     },
     {
-      "regime_id": 4,
-      "label": "R4: Arid Petro-Cooling & Desalination States",
-      "era_type": "persistent_structural_regime",
-      "share_1975_pct": 5.13,
-      "share_1990_pct": 6.67,
-      "share_2025_pct": 8.21,
-      "dominant_regions": [
-        "Asia",
-        "Africa"
-      ],
-      "exemplar_isos_2025": [
-        "BHR",
-        "LBY",
-        "QAT",
-        "SAU",
-        "DZA",
-        "KWT"
-      ],
-      "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.014,
-        "buildings_cities_urban_infrastructure": -0.004,
-        "climate_finance_carbon_markets_economics": 0.01,
-        "energy_power_transition": -0.035,
-        "ghg_emissions_carbon_budget": 0.005,
-        "industry_materials_circularity": 0.017,
-        "land_use_forests_agriculture_biodiversity": -0.068,
-        "physical_climate_atmosphere_oceans_cryosphere": -0.018,
-        "policy_commitments_governance_netzero": -0.038,
-        "transport_mobility": -0.02
-      },
-      "top_positive_indicators": [
-        {
-          "ind_key": "DB:341",
-          "name": "Fossil fuel share of primary energy supply",
-          "z_loading": 0.434
-        },
-        {
-          "ind_key": "DB:4779",
-          "name": "Fossil fuel subsidies",
-          "z_loading": 0.429
-        },
-        {
-          "ind_key": "FORGE:4.4",
-          "name": "Jobs in the buildings construction sector",
-          "z_loading": 0.37
-        },
-        {
-          "ind_key": "DB:675",
-          "name": "Annual mean temperature at New York",
-          "z_loading": 0.37
-        },
-        {
-          "ind_key": "FORGE:1.3",
-          "name": "Population in urban and rural settlements",
-          "z_loading": 0.351
-        }
-      ],
-      "top_negative_indicators": [
-        {
-          "ind_key": "DB:580",
-          "name": "Bioenergy electricity generation",
-          "z_loading": -0.682
-        },
-        {
-          "ind_key": "DB:116",
-          "name": "Coal-fired electricity generation",
-          "z_loading": -0.676
-        },
-        {
-          "ind_key": "DB:713",
-          "name": "Share of passenger cars in total passenger transport activity",
-          "z_loading": -0.551
-        },
-        {
-          "ind_key": "DB:325",
-          "name": "Nuclear share of electricity generation",
-          "z_loading": -0.508
-        }
-      ],
-      "n_entity_years": 948
-    },
-    {
-      "regime_id": 5,
-      "label": "R5: Historical Low-Stock Sahel & Coastal",
+      "regime_id": 2,
+      "label": "R2: Historical Low-Stock Sahel & Coastal",
       "era_type": "receding_historical_regime",
-      "share_1975_pct": 14.36,
-      "share_1990_pct": 14.87,
+      "share_1975_pct": 21.54,
+      "share_1990_pct": 22.56,
       "share_2025_pct": 0.0,
       "dominant_regions": [
         "Africa",
@@ -480,408 +237,567 @@
       ],
       "exemplar_isos_2025": [
         "ERI",
-        "MNE",
+        "SSD",
         "GNQ",
-        "MLI",
         "TUV",
-        "GNB"
+        "GNB",
+        "HTI"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.0,
-        "buildings_cities_urban_infrastructure": -0.003,
-        "climate_finance_carbon_markets_economics": -0.003,
-        "energy_power_transition": -0.006,
-        "ghg_emissions_carbon_budget": -0.006,
-        "industry_materials_circularity": -0.0,
-        "land_use_forests_agriculture_biodiversity": -0.001,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.0,
-        "policy_commitments_governance_netzero": -0.006,
+        "adaptation_resilience_climate_risk_impacts": 0.002,
+        "buildings_cities_urban_infrastructure": -0.002,
+        "climate_finance_carbon_markets_economics": -0.002,
+        "energy_power_transition": -0.007,
+        "ghg_emissions_carbon_budget": -0.009,
+        "industry_materials_circularity": -0.002,
+        "land_use_forests_agriculture_biodiversity": -0.002,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.001,
+        "policy_commitments_governance_netzero": -0.008,
         "transport_mobility": -0.004
       },
       "top_positive_indicators": [
         {
           "ind_key": "DB:573",
           "name": "Renewable share of total final energy consumption",
-          "z_loading": 0.057
-        },
-        {
-          "ind_key": "DB:1093",
-          "name": "Share of CO\u2082 emissions embedded in trade by country",
-          "z_loading": 0.036
-        },
-        {
-          "ind_key": "DB:3285",
-          "name": "Ice days",
-          "z_loading": 0.031
-        },
-        {
-          "ind_key": "FORGE:3.3",
-          "name": "Virgin materials consumed in new buildings construction",
-          "z_loading": 0.031
+          "z_loading": 0.066
         },
         {
           "ind_key": "FORGE:3.2",
           "name": "Direct and Indirect (Scope 1, 2) CO2e emissions from materials used for new buildings construction (embodied emissions)",
-          "z_loading": 0.03
+          "z_loading": 0.05
+        },
+        {
+          "ind_key": "DB:1624",
+          "name": "Annual CO\u2082 emissions including land-use change",
+          "z_loading": 0.044
+        },
+        {
+          "ind_key": "DB:2765",
+          "name": "Human habitat vulnerability score",
+          "z_loading": 0.041
+        },
+        {
+          "ind_key": "DB:1234",
+          "name": "Climate vulnerability index (ND-GAIN)",
+          "z_loading": 0.039
         }
       ],
       "top_negative_indicators": [
         {
           "ind_key": "DB:305",
           "name": "Transport sector CO2 emissions",
-          "z_loading": -0.085
-        },
-        {
-          "ind_key": "DB:1091",
-          "name": "Consumption-based CO\u2082 emissions by country",
-          "z_loading": -0.084
+          "z_loading": -0.156
         },
         {
           "ind_key": "DB:1092",
           "name": "Consumption-based CO\u2082 emissions per capita",
-          "z_loading": -0.076
+          "z_loading": -0.14
         },
         {
-          "ind_key": "DB:2614",
-          "name": "Fossil electricity generation",
-          "z_loading": -0.075
+          "ind_key": "DB:1091",
+          "name": "Consumption-based CO\u2082 emissions by country",
+          "z_loading": -0.133
+        },
+        {
+          "ind_key": "DB:32",
+          "name": "Per-capita greenhouse gas emissions",
+          "z_loading": -0.12
         }
       ],
-      "n_entity_years": 760
+      "n_entity_years": 1162
     },
     {
-      "regime_id": 6,
-      "label": "R6: Caribbean & Atlantic Small-Island States",
-      "era_type": "persistent_structural_regime",
-      "share_1975_pct": 4.62,
-      "share_1990_pct": 4.62,
-      "share_2025_pct": 8.21,
+      "regime_id": 3,
+      "label": "R3: Historical Agrarian Pre-Grid Baseline",
+      "era_type": "receding_historical_regime",
+      "share_1975_pct": 14.87,
+      "share_1990_pct": 17.95,
+      "share_2025_pct": 1.03,
       "dominant_regions": [
-        "Americas",
-        "Oceania"
+        "Asia",
+        "Europe"
       ],
       "exemplar_isos_2025": [
-        "BRB",
-        "ATG",
-        "LCA",
-        "GRD",
-        "SYC",
-        "KNA"
+        "PLW",
+        "NPL"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.017,
-        "buildings_cities_urban_infrastructure": 0.018,
-        "climate_finance_carbon_markets_economics": 0.017,
-        "energy_power_transition": 0.0,
-        "ghg_emissions_carbon_budget": -0.03,
-        "industry_materials_circularity": -0.001,
-        "land_use_forests_agriculture_biodiversity": 0.004,
-        "physical_climate_atmosphere_oceans_cryosphere": -0.023,
-        "policy_commitments_governance_netzero": 0.038,
-        "transport_mobility": 0.024
+        "adaptation_resilience_climate_risk_impacts": -0.003,
+        "buildings_cities_urban_infrastructure": 0.001,
+        "climate_finance_carbon_markets_economics": -0.001,
+        "energy_power_transition": -0.006,
+        "ghg_emissions_carbon_budget": -0.001,
+        "industry_materials_circularity": -0.0,
+        "land_use_forests_agriculture_biodiversity": -0.003,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.003,
+        "policy_commitments_governance_netzero": -0.007,
+        "transport_mobility": 0.002
       },
       "top_positive_indicators": [
         {
-          "ind_key": "DB:1355",
-          "name": "Other fossil fuels electricity generation",
-          "z_loading": 0.36
+          "ind_key": "DB:1092",
+          "name": "Consumption-based CO\u2082 emissions per capita",
+          "z_loading": 0.076
         },
         {
-          "ind_key": "DB:7564",
-          "name": "Annual precipitation",
-          "z_loading": 0.341
+          "ind_key": "DB:4041",
+          "name": "Carbon intensity of GDP",
+          "z_loading": 0.073
         },
         {
-          "ind_key": "FORGE:6.1.2",
-          "name": "Buildings located in areas impacted by recorded historical flood events",
-          "z_loading": 0.337
+          "ind_key": "DB:341",
+          "name": "Fossil fuel share of primary energy supply",
+          "z_loading": 0.072
         },
         {
-          "ind_key": "FORGE:1.7",
-          "name": "Net-zero emission aligned buildings of new stock",
-          "z_loading": 0.336
+          "ind_key": "DB:6289",
+          "name": "Share of jurisdiction emissions covered by carbon pricing initiatives",
+          "z_loading": 0.072
         },
         {
-          "ind_key": "FORGE:2.2",
-          "name": "Building energy consumption by fuel types",
-          "z_loading": 0.333
+          "ind_key": "DB:305",
+          "name": "Transport sector CO2 emissions",
+          "z_loading": 0.063
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "DB:17",
-          "name": "Methane (CH4) emissions from the building sector",
-          "z_loading": -0.473
+          "ind_key": "DB:578",
+          "name": "Wind electricity generation",
+          "z_loading": -0.177
         },
         {
-          "ind_key": "DB:405",
-          "name": "Share of global greenhouse gas emissions",
-          "z_loading": -0.469
+          "ind_key": "DB:1359",
+          "name": "Installed wind power capacity",
+          "z_loading": -0.16
         },
         {
-          "ind_key": "FORGE:6.1.3",
-          "name": "Buildings located in areas exposed to modelled flood risk",
-          "z_loading": -0.456
+          "ind_key": "DB:321",
+          "name": "Wind share of electricity generation",
+          "z_loading": -0.127
         },
         {
-          "ind_key": "DB:153",
-          "name": "CO2 emissions from coal combustion",
-          "z_loading": -0.399
+          "ind_key": "DB:570",
+          "name": "Share of wind and solar in global electricity generation",
+          "z_loading": -0.111
         }
       ],
-      "n_entity_years": 759
+      "n_entity_years": 1058
     },
     {
-      "regime_id": 7,
-      "label": "R7: Emerging Solar & Electrifying Growth",
+      "regime_id": 4,
+      "label": "R4: Resource & Hydropower Continental States",
+      "era_type": "receding_historical_regime",
+      "share_1975_pct": 11.79,
+      "share_1990_pct": 10.77,
+      "share_2025_pct": 2.05,
+      "dominant_regions": [
+        "Europe",
+        "Asia"
+      ],
+      "exemplar_isos_2025": [
+        "DZA",
+        "ALB",
+        "AUS",
+        "ISL"
+      ],
+      "domain_profile": {
+        "adaptation_resilience_climate_risk_impacts": 0.002,
+        "buildings_cities_urban_infrastructure": 0.014,
+        "climate_finance_carbon_markets_economics": 0.008,
+        "energy_power_transition": -0.003,
+        "ghg_emissions_carbon_budget": 0.029,
+        "industry_materials_circularity": 0.017,
+        "land_use_forests_agriculture_biodiversity": -0.002,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.002,
+        "policy_commitments_governance_netzero": 0.0,
+        "transport_mobility": 0.008
+      },
+      "top_positive_indicators": [
+        {
+          "ind_key": "DB:32",
+          "name": "Per-capita greenhouse gas emissions",
+          "z_loading": 0.345
+        },
+        {
+          "ind_key": "DB:35",
+          "name": "Nitrous oxide emissions",
+          "z_loading": 0.274
+        },
+        {
+          "ind_key": "DB:305",
+          "name": "Transport sector CO2 emissions",
+          "z_loading": 0.266
+        },
+        {
+          "ind_key": "DB:284",
+          "name": "Greenhouse gas emissions \u2014 Total excluding LULUCF (N2O)",
+          "z_loading": 0.265
+        },
+        {
+          "ind_key": "DB:1624",
+          "name": "Annual CO\u2082 emissions including land-use change",
+          "z_loading": 0.256
+        }
+      ],
+      "top_negative_indicators": [
+        {
+          "ind_key": "DB:325",
+          "name": "Nuclear share of electricity generation",
+          "z_loading": -0.368
+        },
+        {
+          "ind_key": "DB:573",
+          "name": "Renewable share of total final energy consumption",
+          "z_loading": -0.362
+        },
+        {
+          "ind_key": "DB:570",
+          "name": "Share of wind and solar in global electricity generation",
+          "z_loading": -0.35
+        },
+        {
+          "ind_key": "DB:2473",
+          "name": "Utility solar share of electricity generation",
+          "z_loading": -0.318
+        }
+      ],
+      "n_entity_years": 949
+    },
+    {
+      "regime_id": 5,
+      "label": "R5: Emerging Solar & Electrifying Growth",
       "era_type": "emerging_regime",
-      "share_1975_pct": 2.05,
-      "share_1990_pct": 0.51,
-      "share_2025_pct": 15.9,
+      "share_1975_pct": 4.1,
+      "share_1990_pct": 3.59,
+      "share_2025_pct": 17.95,
       "dominant_regions": [
         "Americas",
         "Asia"
       ],
       "exemplar_isos_2025": [
-        "ECU",
-        "PAN",
         "PHL",
-        "MMR",
-        "CRI",
-        "IND"
+        "PAN",
+        "IDN",
+        "IND",
+        "ECU",
+        "THA"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.022,
-        "buildings_cities_urban_infrastructure": -0.004,
-        "climate_finance_carbon_markets_economics": -0.046,
-        "energy_power_transition": -0.032,
-        "ghg_emissions_carbon_budget": 0.014,
-        "industry_materials_circularity": -0.006,
-        "land_use_forests_agriculture_biodiversity": 0.001,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.039,
-        "policy_commitments_governance_netzero": -0.082,
-        "transport_mobility": -0.036
+        "adaptation_resilience_climate_risk_impacts": 0.019,
+        "buildings_cities_urban_infrastructure": 0.011,
+        "climate_finance_carbon_markets_economics": -0.03,
+        "energy_power_transition": -0.014,
+        "ghg_emissions_carbon_budget": 0.018,
+        "industry_materials_circularity": -0.001,
+        "land_use_forests_agriculture_biodiversity": 0.008,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.033,
+        "policy_commitments_governance_netzero": -0.057,
+        "transport_mobility": -0.017
       },
       "top_positive_indicators": [
         {
           "ind_key": "DB:2590",
           "name": "Total precipitation",
-          "z_loading": 0.346
-        },
-        {
-          "ind_key": "DB:1623",
-          "name": "Annual total CO\u2082 emissions excluding land-use change",
-          "z_loading": 0.34
-        },
-        {
-          "ind_key": "DB:1626",
-          "name": "Population",
-          "z_loading": 0.337
+          "z_loading": 0.278
         },
         {
           "ind_key": "DB:7564",
           "name": "Annual precipitation",
-          "z_loading": 0.33
+          "z_loading": 0.252
         },
         {
-          "ind_key": "DB:2027",
-          "name": "Share of world population",
-          "z_loading": 0.317
+          "ind_key": "DB:1623",
+          "name": "Annual total CO\u2082 emissions excluding land-use change",
+          "z_loading": 0.248
+        },
+        {
+          "ind_key": "DB:2211",
+          "name": "Fluorinated gas emissions (GWP_100_AR5)",
+          "z_loading": 0.237
+        },
+        {
+          "ind_key": "DB:1626",
+          "name": "Population",
+          "z_loading": 0.226
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "DB:1494",
-          "name": "Road transport passenger car fuel combustion CO2e emissions",
-          "z_loading": -0.456
-        },
-        {
           "ind_key": "FORGE:7.1",
           "name": "Building mitigation efforts in NDCs (low, medium, high, extensive)",
-          "z_loading": -0.399
+          "z_loading": -0.316
+        },
+        {
+          "ind_key": "DB:1494",
+          "name": "Road transport passenger car fuel combustion CO2e emissions",
+          "z_loading": -0.283
         },
         {
           "ind_key": "DB:572",
           "name": "Primary energy consumption",
-          "z_loading": -0.39
+          "z_loading": -0.268
         },
         {
           "ind_key": "FORGE:1.7",
           "name": "Net-zero emission aligned buildings of new stock",
-          "z_loading": -0.348
+          "z_loading": -0.247
         }
       ],
-      "n_entity_years": 637
+      "n_entity_years": 845
     },
     {
-      "regime_id": 8,
-      "label": "R8: Pacific Maritime Small-Island States",
+      "regime_id": 6,
+      "label": "R6: Historical Rural Developing Baseline",
+      "era_type": "receding_historical_regime",
+      "share_1975_pct": 12.31,
+      "share_1990_pct": 14.36,
+      "share_2025_pct": 0.0,
+      "dominant_regions": [
+        "Africa",
+        "Americas"
+      ],
+      "exemplar_isos_2025": [
+        "NIC",
+        "UGA",
+        "GHA",
+        "GTM",
+        "MDG",
+        "MWI"
+      ],
+      "domain_profile": {
+        "adaptation_resilience_climate_risk_impacts": 0.003,
+        "buildings_cities_urban_infrastructure": 0.0,
+        "climate_finance_carbon_markets_economics": -0.003,
+        "energy_power_transition": -0.008,
+        "ghg_emissions_carbon_budget": -0.01,
+        "industry_materials_circularity": -0.003,
+        "land_use_forests_agriculture_biodiversity": 0.001,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.001,
+        "policy_commitments_governance_netzero": -0.01,
+        "transport_mobility": -0.004
+      },
+      "top_positive_indicators": [
+        {
+          "ind_key": "DB:573",
+          "name": "Renewable share of total final energy consumption",
+          "z_loading": 0.098
+        },
+        {
+          "ind_key": "DB:2765",
+          "name": "Human habitat vulnerability score",
+          "z_loading": 0.054
+        },
+        {
+          "ind_key": "FORGE:3.2",
+          "name": "Direct and Indirect (Scope 1, 2) CO2e emissions from materials used for new buildings construction (embodied emissions)",
+          "z_loading": 0.053
+        },
+        {
+          "ind_key": "DB:1723",
+          "name": "Coal production",
+          "z_loading": 0.051
+        },
+        {
+          "ind_key": "FORGE:6.1.1",
+          "name": "Buildings in areas impacted by wildfire",
+          "z_loading": 0.05
+        }
+      ],
+      "top_negative_indicators": [
+        {
+          "ind_key": "DB:1092",
+          "name": "Consumption-based CO\u2082 emissions per capita",
+          "z_loading": -0.186
+        },
+        {
+          "ind_key": "DB:1091",
+          "name": "Consumption-based CO\u2082 emissions by country",
+          "z_loading": -0.175
+        },
+        {
+          "ind_key": "DB:305",
+          "name": "Transport sector CO2 emissions",
+          "z_loading": -0.166
+        },
+        {
+          "ind_key": "DB:32",
+          "name": "Per-capita greenhouse gas emissions",
+          "z_loading": -0.148
+        }
+      ],
+      "n_entity_years": 804
+    },
+    {
+      "regime_id": 7,
+      "label": "R7: Pacific Maritime Small-Island States",
       "era_type": "persistent_structural_regime",
-      "share_1975_pct": 5.13,
-      "share_1990_pct": 4.1,
-      "share_2025_pct": 6.15,
+      "share_1975_pct": 5.64,
+      "share_1990_pct": 4.62,
+      "share_2025_pct": 8.21,
       "dominant_regions": [
         "Oceania",
         "Americas"
       ],
       "exemplar_isos_2025": [
-        "VUT",
+        "FSM",
+        "MHL",
         "SLB",
         "TON",
-        "TLS",
-        "MHL",
-        "FSM"
+        "VUT",
+        "TUV"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.016,
-        "buildings_cities_urban_infrastructure": -0.016,
-        "climate_finance_carbon_markets_economics": -0.02,
-        "energy_power_transition": -0.023,
-        "ghg_emissions_carbon_budget": -0.063,
-        "industry_materials_circularity": -0.044,
-        "land_use_forests_agriculture_biodiversity": 0.023,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.005,
-        "policy_commitments_governance_netzero": -0.026,
-        "transport_mobility": 0.005
+        "adaptation_resilience_climate_risk_impacts": -0.02,
+        "buildings_cities_urban_infrastructure": -0.012,
+        "climate_finance_carbon_markets_economics": -0.006,
+        "energy_power_transition": -0.018,
+        "ghg_emissions_carbon_budget": -0.062,
+        "industry_materials_circularity": -0.027,
+        "land_use_forests_agriculture_biodiversity": 0.008,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.017,
+        "policy_commitments_governance_netzero": -0.017,
+        "transport_mobility": 0.004
       },
       "top_positive_indicators": [
         {
-          "ind_key": "DB:1723",
-          "name": "Coal production",
-          "z_loading": 0.535
-        },
-        {
-          "ind_key": "DB:1718",
-          "name": "Imported gas price",
-          "z_loading": 0.467
-        },
-        {
           "ind_key": "DB:2776",
           "name": "Population living under 5m above sea level",
-          "z_loading": 0.418
-        },
-        {
-          "ind_key": "DB:7564",
-          "name": "Annual precipitation",
-          "z_loading": 0.4
+          "z_loading": 0.443
         },
         {
           "ind_key": "FORGE:1.7",
           "name": "Net-zero emission aligned buildings of new stock",
-          "z_loading": 0.381
+          "z_loading": 0.354
+        },
+        {
+          "ind_key": "DB:7564",
+          "name": "Annual precipitation",
+          "z_loading": 0.346
+        },
+        {
+          "ind_key": "DB:2591",
+          "name": "Tropical nights",
+          "z_loading": 0.303
+        },
+        {
+          "ind_key": "DB:714",
+          "name": "Share of buses in EU passenger transport",
+          "z_loading": 0.286
         }
       ],
       "top_negative_indicators": [
         {
           "ind_key": "DB:153",
           "name": "CO2 emissions from coal combustion",
-          "z_loading": -0.672
+          "z_loading": -0.587
         },
         {
           "ind_key": "DB:405",
           "name": "Share of global greenhouse gas emissions",
-          "z_loading": -0.533
+          "z_loading": -0.501
         },
         {
-          "ind_key": "DB:477",
-          "name": "Share of global fossil CO\u2082 emissions",
-          "z_loading": -0.474
+          "ind_key": "DB:739",
+          "name": "Share of global CO2 emissions",
+          "z_loading": -0.412
         },
         {
           "ind_key": "FORGE:2.3",
           "name": "Building energy end use demand (heating, cooling, lighting, other)",
-          "z_loading": -0.455
+          "z_loading": -0.404
         }
       ],
-      "n_entity_years": 623
+      "n_entity_years": 800
     },
     {
-      "regime_id": 9,
-      "label": "R9: Alpine Hydropower Transitional States",
+      "regime_id": 8,
+      "label": "R8: Arid Petro-Cooling & High-Density Hubs",
       "era_type": "persistent_structural_regime",
       "share_1975_pct": 3.59,
-      "share_1990_pct": 5.13,
-      "share_2025_pct": 2.56,
+      "share_1990_pct": 3.59,
+      "share_2025_pct": 7.69,
       "dominant_regions": [
         "Asia",
-        "Americas"
+        "Europe"
       ],
       "exemplar_isos_2025": [
-        "LSO",
-        "ALB",
-        "TJK",
-        "KGZ",
-        "TTO"
+        "QAT",
+        "BHR",
+        "KWT",
+        "SGP",
+        "SMR",
+        "OMN"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.004,
-        "buildings_cities_urban_infrastructure": 0.007,
-        "climate_finance_carbon_markets_economics": -0.02,
-        "energy_power_transition": -0.03,
-        "ghg_emissions_carbon_budget": -0.022,
-        "industry_materials_circularity": 0.007,
-        "land_use_forests_agriculture_biodiversity": -0.001,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.002,
-        "policy_commitments_governance_netzero": -0.042,
-        "transport_mobility": -0.006
+        "adaptation_resilience_climate_risk_impacts": -0.011,
+        "buildings_cities_urban_infrastructure": -0.026,
+        "climate_finance_carbon_markets_economics": 0.011,
+        "energy_power_transition": 0.002,
+        "ghg_emissions_carbon_budget": 0.011,
+        "industry_materials_circularity": 0.003,
+        "land_use_forests_agriculture_biodiversity": -0.033,
+        "physical_climate_atmosphere_oceans_cryosphere": -0.016,
+        "policy_commitments_governance_netzero": 0.002,
+        "transport_mobility": -0.004
       },
       "top_positive_indicators": [
         {
-          "ind_key": "DB:3600",
-          "name": "Year-on-year change in European gas use for power generation",
-          "z_loading": 0.216
+          "ind_key": "FORGE:1.3",
+          "name": "Population in urban and rural settlements",
+          "z_loading": 0.489
         },
         {
-          "ind_key": "DB:320",
-          "name": "Hydro share of electricity generation",
-          "z_loading": 0.186
+          "ind_key": "FORGE:2.5",
+          "name": "Direct and Indirect (Scope 1, 2) CO2e emissions from building operation",
+          "z_loading": 0.471
         },
         {
-          "ind_key": "DB:1610",
-          "name": "Total cost of U.S. billion-dollar weather and climate disasters",
-          "z_loading": 0.159
+          "ind_key": "DB:575",
+          "name": "Natural gas electricity generation",
+          "z_loading": 0.47
         },
         {
-          "ind_key": "DB:4810",
-          "name": "Heat-related mortality",
-          "z_loading": 0.156
+          "ind_key": "DB:1092",
+          "name": "Consumption-based CO\u2082 emissions per capita",
+          "z_loading": 0.456
         },
         {
-          "ind_key": "DB:2171",
-          "name": "Electricity consumption in EU27 transportation final energy",
-          "z_loading": 0.152
+          "ind_key": "DB:42",
+          "name": "Annual CO2 emissions from fossil fuel combustion and cement production",
+          "z_loading": 0.417
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "DB:570",
-          "name": "Share of wind and solar in global electricity generation",
-          "z_loading": -0.379
+          "ind_key": "FORGE:5.1",
+          "name": "Population living in informal settlements",
+          "z_loading": -0.473
         },
         {
-          "ind_key": "DB:578",
-          "name": "Wind electricity generation",
-          "z_loading": -0.373
+          "ind_key": "DB:360",
+          "name": "Tree cover loss",
+          "z_loading": -0.454
         },
         {
-          "ind_key": "DB:1359",
-          "name": "Installed wind power capacity",
-          "z_loading": -0.331
+          "ind_key": "DB:17",
+          "name": "Methane (CH4) emissions from the building sector",
+          "z_loading": -0.426
         },
         {
-          "ind_key": "DB:5133",
-          "name": "Share of natural gas in total electricity generation",
-          "z_loading": -0.299
+          "ind_key": "DB:3358",
+          "name": "Coal as a share of total energy supply",
+          "z_loading": -0.389
         }
       ],
-      "n_entity_years": 607
+      "n_entity_years": 593
     },
     {
-      "regime_id": 10,
-      "label": "R10: Historical Tropical Forest Baseline",
+      "regime_id": 9,
+      "label": "R9: Historical Tropical Forest Baseline",
       "era_type": "receding_historical_regime",
       "share_1975_pct": 10.77,
-      "share_1990_pct": 7.69,
+      "share_1990_pct": 8.21,
       "share_2025_pct": 0.0,
       "dominant_regions": [
         "Africa",
@@ -889,502 +805,426 @@
       ],
       "exemplar_isos_2025": [
         "COM",
+        "TZA",
         "BDI",
         "COD",
-        "TZA",
-        "CRI",
-        "DJI"
+        "CIV",
+        "CRI"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.002,
-        "buildings_cities_urban_infrastructure": -0.01,
-        "climate_finance_carbon_markets_economics": -0.015,
+        "adaptation_resilience_climate_risk_impacts": -0.001,
+        "buildings_cities_urban_infrastructure": -0.002,
+        "climate_finance_carbon_markets_economics": -0.004,
         "energy_power_transition": -0.024,
-        "ghg_emissions_carbon_budget": -0.045,
-        "industry_materials_circularity": -0.009,
+        "ghg_emissions_carbon_budget": -0.042,
+        "industry_materials_circularity": -0.011,
         "land_use_forests_agriculture_biodiversity": -0.01,
-        "physical_climate_atmosphere_oceans_cryosphere": -0.0,
-        "policy_commitments_governance_netzero": -0.007,
-        "transport_mobility": -0.011
+        "physical_climate_atmosphere_oceans_cryosphere": -0.001,
+        "policy_commitments_governance_netzero": -0.01,
+        "transport_mobility": -0.007
       },
       "top_positive_indicators": [
         {
-          "ind_key": "FORGE:6.1.5",
-          "name": "Buildings in areas impacted by extreme heat",
-          "z_loading": 0.178
-        },
-        {
           "ind_key": "DB:573",
           "name": "Renewable share of total final energy consumption",
-          "z_loading": 0.175
+          "z_loading": 0.205
         },
         {
-          "ind_key": "DB:3518",
-          "name": "Day-ahead electricity price",
-          "z_loading": 0.156
-        },
-        {
-          "ind_key": "DB:2591",
-          "name": "Tropical nights",
-          "z_loading": 0.14
+          "ind_key": "DB:1624",
+          "name": "Annual CO\u2082 emissions including land-use change",
+          "z_loading": 0.117
         },
         {
           "ind_key": "DB:1234",
           "name": "Climate vulnerability index (ND-GAIN)",
-          "z_loading": 0.131
+          "z_loading": 0.115
+        },
+        {
+          "ind_key": "DB:332",
+          "name": "Annual percentage change in greenhouse gas emissions",
+          "z_loading": 0.112
+        },
+        {
+          "ind_key": "DB:7004",
+          "name": "Electricity and Renewable Electricity Shares of Total Final Energy Consumption, by End-Use Sector",
+          "z_loading": 0.109
         }
       ],
       "top_negative_indicators": [
         {
           "ind_key": "DB:32",
           "name": "Per-capita greenhouse gas emissions",
-          "z_loading": -0.376
+          "z_loading": -0.42
+        },
+        {
+          "ind_key": "DB:1092",
+          "name": "Consumption-based CO\u2082 emissions per capita",
+          "z_loading": -0.379
         },
         {
           "ind_key": "DB:1091",
           "name": "Consumption-based CO\u2082 emissions by country",
-          "z_loading": -0.339
+          "z_loading": -0.378
         },
         {
-          "ind_key": "DB:2614",
-          "name": "Fossil electricity generation",
-          "z_loading": -0.319
-        },
-        {
-          "ind_key": "DB:42",
-          "name": "Annual CO2 emissions from fossil fuel combustion and cement production",
-          "z_loading": -0.308
+          "ind_key": "DB:305",
+          "name": "Transport sector CO2 emissions",
+          "z_loading": -0.37
         }
       ],
-      "n_entity_years": 569
+      "n_entity_years": 582
     },
     {
-      "regime_id": 11,
-      "label": "R11: Insular Hydro-Climatic Shift",
-      "era_type": "persistent_structural_regime",
-      "share_1975_pct": 3.59,
-      "share_1990_pct": 1.54,
-      "share_2025_pct": 0.51,
+      "regime_id": 10,
+      "label": "R10: Caribbean & Atlantic Small-Island States",
+      "era_type": "emerging_regime",
+      "share_1975_pct": 0.51,
+      "share_1990_pct": 0.51,
+      "share_2025_pct": 6.15,
       "dominant_regions": [
-        "Africa",
-        "Europe"
+        "Americas",
+        "Oceania"
       ],
       "exemplar_isos_2025": [
-        "DOM"
+        "LCA",
+        "BRB",
+        "ATG",
+        "KNA",
+        "GRD",
+        "VCT"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.004,
-        "buildings_cities_urban_infrastructure": -0.005,
-        "climate_finance_carbon_markets_economics": -0.01,
+        "adaptation_resilience_climate_risk_impacts": -0.024,
+        "buildings_cities_urban_infrastructure": 0.054,
+        "climate_finance_carbon_markets_economics": 0.014,
         "energy_power_transition": -0.009,
-        "ghg_emissions_carbon_budget": -0.015,
+        "ghg_emissions_carbon_budget": -0.051,
         "industry_materials_circularity": -0.018,
-        "land_use_forests_agriculture_biodiversity": 0.001,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.014,
-        "policy_commitments_governance_netzero": -0.002,
-        "transport_mobility": -0.001
+        "land_use_forests_agriculture_biodiversity": 0.004,
+        "physical_climate_atmosphere_oceans_cryosphere": -0.025,
+        "policy_commitments_governance_netzero": 0.027,
+        "transport_mobility": 0.031
       },
       "top_positive_indicators": [
         {
-          "ind_key": "DB:3864",
-          "name": "Annual mean daily mean temperature",
-          "z_loading": 0.262
+          "ind_key": "FORGE:1.7",
+          "name": "Net-zero emission aligned buildings of new stock",
+          "z_loading": 0.63
         },
         {
-          "ind_key": "DB:2562",
-          "name": "Cooling degree days",
-          "z_loading": 0.262
+          "ind_key": "FORGE:6.1.2",
+          "name": "Buildings located in areas impacted by recorded historical flood events",
+          "z_loading": 0.501
         },
         {
-          "ind_key": "DB:2591",
-          "name": "Tropical nights",
-          "z_loading": 0.241
+          "ind_key": "FORGE:2.2",
+          "name": "Building energy consumption by fuel types",
+          "z_loading": 0.488
         },
         {
-          "ind_key": "DB:7470",
-          "name": "Global horizontal irradiance",
-          "z_loading": 0.16
+          "ind_key": "DB:7564",
+          "name": "Annual precipitation",
+          "z_loading": 0.455
         },
         {
-          "ind_key": "DB:3518",
-          "name": "Day-ahead electricity price",
-          "z_loading": 0.155
+          "ind_key": "DB:1718",
+          "name": "Imported gas price",
+          "z_loading": 0.441
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "DB:2577",
-          "name": "Heating degree days",
-          "z_loading": -0.396
+          "ind_key": "DB:405",
+          "name": "Share of global greenhouse gas emissions",
+          "z_loading": -0.878
         },
         {
-          "ind_key": "FORGE:2.3",
-          "name": "Building energy end use demand (heating, cooling, lighting, other)",
-          "z_loading": -0.294
+          "ind_key": "FORGE:6.1.3",
+          "name": "Buildings located in areas exposed to modelled flood risk",
+          "z_loading": -0.802
         },
         {
-          "ind_key": "DB:3285",
-          "name": "Ice days",
-          "z_loading": -0.156
+          "ind_key": "DB:17",
+          "name": "Methane (CH4) emissions from the building sector",
+          "z_loading": -0.748
         },
         {
-          "ind_key": "DB:4069",
-          "name": "Largest reported wildfire affected area",
-          "z_loading": -0.155
+          "ind_key": "DB:739",
+          "name": "Share of global CO2 emissions",
+          "z_loading": -0.668
         }
       ],
-      "n_entity_years": 186
+      "n_entity_years": 348
     },
     {
-      "regime_id": 12,
-      "label": "R12: Continental Land-Sink & Hydrocarbon",
-      "era_type": "persistent_structural_regime",
-      "share_1975_pct": 0.0,
-      "share_1990_pct": 0.0,
-      "share_2025_pct": 2.05,
+      "regime_id": 11,
+      "label": "R11: Arid Hydrocarbon & Water-Stress States",
+      "era_type": "emerging_regime",
+      "share_1975_pct": 0.51,
+      "share_1990_pct": 0.51,
+      "share_2025_pct": 6.15,
       "dominant_regions": [
         "Asia",
         "Africa"
       ],
       "exemplar_isos_2025": [
         "TKM",
-        "BRA",
+        "IRQ",
+        "JOR",
         "ETH",
-        "UZB"
+        "PSE",
+        "SYR"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.078,
-        "buildings_cities_urban_infrastructure": -0.004,
-        "climate_finance_carbon_markets_economics": -0.027,
-        "energy_power_transition": -0.033,
-        "ghg_emissions_carbon_budget": -0.022,
-        "industry_materials_circularity": 0.058,
-        "land_use_forests_agriculture_biodiversity": 0.073,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.069,
-        "policy_commitments_governance_netzero": -0.166,
-        "transport_mobility": -0.033
+        "adaptation_resilience_climate_risk_impacts": -0.037,
+        "buildings_cities_urban_infrastructure": 0.024,
+        "climate_finance_carbon_markets_economics": -0.022,
+        "energy_power_transition": -0.035,
+        "ghg_emissions_carbon_budget": -0.01,
+        "industry_materials_circularity": 0.03,
+        "land_use_forests_agriculture_biodiversity": 0.003,
+        "physical_climate_atmosphere_oceans_cryosphere": -0.006,
+        "policy_commitments_governance_netzero": -0.12,
+        "transport_mobility": -0.022
       },
       "top_positive_indicators": [
         {
-          "ind_key": "DB:3282",
-          "name": "Diurnal temperature range",
-          "z_loading": 1.048
+          "ind_key": "FORGE:1.4",
+          "name": "Age of existing building stock",
+          "z_loading": 0.508
         },
         {
           "ind_key": "DB:5477",
           "name": "Annual carbon sequestration potential from reforestation and coastal wetlands restoration",
-          "z_loading": 0.954
+          "z_loading": 0.472
         },
         {
-          "ind_key": "DB:3600",
-          "name": "Year-on-year change in European gas use for power generation",
-          "z_loading": 0.844
+          "ind_key": "DB:8",
+          "name": "Fluorinated Gases Sector GHG Emissions",
+          "z_loading": 0.385
         },
         {
-          "ind_key": "DB:3575",
-          "name": "Number of days with maximum temperature above 35\u00b0C",
-          "z_loading": 0.812
+          "ind_key": "DB:1343",
+          "name": "Methane plumes tracked",
+          "z_loading": 0.336
         },
         {
-          "ind_key": "DB:1024",
-          "name": "Electricity demand growth rate",
-          "z_loading": 0.722
+          "ind_key": "DB:3601",
+          "name": "Year-on-year growth in European electricity demand",
+          "z_loading": 0.311
         }
       ],
       "top_negative_indicators": [
         {
           "ind_key": "FORGE:8.1",
           "name": "Countries efforts to regulate energy use through national building energy codes",
-          "z_loading": -1.931
+          "z_loading": -1.004
         },
         {
           "ind_key": "DB:6003",
           "name": "Human Development Index",
-          "z_loading": -1.237
+          "z_loading": -0.7
         },
         {
-          "ind_key": "DB:1718",
-          "name": "Imported gas price",
-          "z_loading": -0.959
+          "ind_key": "DB:1568",
+          "name": "Coal consumption",
+          "z_loading": -0.554
         },
         {
-          "ind_key": "DB:7004",
-          "name": "Electricity and Renewable Electricity Shares of Total Final Energy Consumption, by End-Use Sector",
-          "z_loading": -0.9
+          "ind_key": "DB:2970",
+          "name": "Electricity prices for household consumers",
+          "z_loading": -0.54
         }
       ],
-      "n_entity_years": 180
+      "n_entity_years": 333
     },
     {
-      "regime_id": 13,
-      "label": "R13: Historical High-Income Pre-Policy",
-      "era_type": "receding_historical_regime",
-      "share_1975_pct": 3.08,
-      "share_1990_pct": 4.1,
-      "share_2025_pct": 0.0,
-      "dominant_regions": [
-        "Europe",
-        "Asia"
-      ],
-      "exemplar_isos_2025": [
-        "CHE",
-        "ARE",
-        "LUX",
-        "QAT",
-        "KWT",
-        "VEN"
-      ],
-      "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.004,
-        "buildings_cities_urban_infrastructure": 0.003,
-        "climate_finance_carbon_markets_economics": 0.005,
-        "energy_power_transition": 0.006,
-        "ghg_emissions_carbon_budget": 0.007,
-        "industry_materials_circularity": 0.005,
-        "land_use_forests_agriculture_biodiversity": 0.001,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.001,
-        "policy_commitments_governance_netzero": 0.007,
-        "transport_mobility": 0.011
-      },
-      "top_positive_indicators": [
-        {
-          "ind_key": "DB:572",
-          "name": "Primary energy consumption",
-          "z_loading": 0.167
-        },
-        {
-          "ind_key": "DB:1091",
-          "name": "Consumption-based CO\u2082 emissions by country",
-          "z_loading": 0.164
-        },
-        {
-          "ind_key": "DB:1092",
-          "name": "Consumption-based CO\u2082 emissions per capita",
-          "z_loading": 0.151
-        },
-        {
-          "ind_key": "DB:2614",
-          "name": "Fossil electricity generation",
-          "z_loading": 0.139
-        },
-        {
-          "ind_key": "DB:305",
-          "name": "Transport sector CO2 emissions",
-          "z_loading": 0.137
-        }
-      ],
-      "top_negative_indicators": [
-        {
-          "ind_key": "DB:573",
-          "name": "Renewable share of total final energy consumption",
-          "z_loading": -0.137
-        },
-        {
-          "ind_key": "DB:1024",
-          "name": "Electricity demand growth rate",
-          "z_loading": -0.117
-        },
-        {
-          "ind_key": "DB:2712",
-          "name": "Electricity generation share by energy source",
-          "z_loading": -0.092
-        },
-        {
-          "ind_key": "DB:6995",
-          "name": "Weighted Average Cost of Capital for Onshore Wind Power and Solar PV",
-          "z_loading": -0.09
-        }
-      ],
-      "n_entity_years": 176
-    },
-    {
-      "regime_id": 14,
-      "label": "R14: Historical Finance-Constrained States",
+      "regime_id": 12,
+      "label": "R12: Tropical Forest & Coastal Transition",
       "era_type": "persistent_structural_regime",
-      "share_1975_pct": 1.54,
+      "share_1975_pct": 3.59,
       "share_1990_pct": 1.54,
-      "share_2025_pct": 0.0,
+      "share_2025_pct": 1.03,
       "dominant_regions": [
-        "Americas",
-        "Oceania"
+        "Africa",
+        "Europe"
       ],
       "exemplar_isos_2025": [
-        "BLZ",
-        "NRU",
-        "SGP",
-        "AGO"
+        "KHM",
+        "BLZ"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": 0.004,
-        "buildings_cities_urban_infrastructure": -0.006,
-        "climate_finance_carbon_markets_economics": -0.036,
-        "energy_power_transition": -0.021,
-        "ghg_emissions_carbon_budget": -0.005,
-        "industry_materials_circularity": 0.028,
-        "land_use_forests_agriculture_biodiversity": -0.002,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.042,
-        "policy_commitments_governance_netzero": -0.017,
-        "transport_mobility": 0.033
+        "adaptation_resilience_climate_risk_impacts": 0.006,
+        "buildings_cities_urban_infrastructure": 0.001,
+        "climate_finance_carbon_markets_economics": -0.003,
+        "energy_power_transition": -0.009,
+        "ghg_emissions_carbon_budget": -0.015,
+        "industry_materials_circularity": -0.011,
+        "land_use_forests_agriculture_biodiversity": 0.005,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.012,
+        "policy_commitments_governance_netzero": -0.011,
+        "transport_mobility": 0.003
       },
       "top_positive_indicators": [
         {
-          "ind_key": "FORGE:3.3",
-          "name": "Virgin materials consumed in new buildings construction",
-          "z_loading": 0.444
+          "ind_key": "DB:2562",
+          "name": "Cooling degree days",
+          "z_loading": 0.251
         },
         {
-          "ind_key": "DB:1624",
-          "name": "Annual CO\u2082 emissions including land-use change",
-          "z_loading": 0.43
+          "ind_key": "DB:3864",
+          "name": "Annual mean daily mean temperature",
+          "z_loading": 0.248
         },
         {
-          "ind_key": "DB:3369",
-          "name": "Monthly precipitation",
-          "z_loading": 0.318
+          "ind_key": "DB:1705",
+          "name": "Annual average temperature anomaly",
+          "z_loading": 0.2
         },
         {
-          "ind_key": "DB:3852",
-          "name": "Oil consumption",
-          "z_loading": 0.302
+          "ind_key": "DB:3601",
+          "name": "Year-on-year growth in European electricity demand",
+          "z_loading": 0.199
         },
         {
-          "ind_key": "DB:7564",
-          "name": "Annual precipitation",
-          "z_loading": 0.3
+          "ind_key": "DB:2591",
+          "name": "Tropical nights",
+          "z_loading": 0.183
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "DB:2937",
-          "name": "Surface temperature-change anomalies on land per country",
-          "z_loading": -0.71
-        },
-        {
-          "ind_key": "DB:468",
-          "name": "Share of gas in global fossil CO\u2082 emissions",
-          "z_loading": -0.412
-        },
-        {
-          "ind_key": "DB:1038",
-          "name": "Annual renewable energy investment",
-          "z_loading": -0.408
+          "ind_key": "DB:2577",
+          "name": "Heating degree days",
+          "z_loading": -0.545
         },
         {
           "ind_key": "FORGE:2.3",
           "name": "Building energy end use demand (heating, cooling, lighting, other)",
-          "z_loading": -0.401
+          "z_loading": -0.334
+        },
+        {
+          "ind_key": "DB:4069",
+          "name": "Largest reported wildfire affected area",
+          "z_loading": -0.185
+        },
+        {
+          "ind_key": "DB:468",
+          "name": "Share of gas in global fossil CO\u2082 emissions",
+          "z_loading": -0.178
         }
       ],
-      "n_entity_years": 101
+      "n_entity_years": 195
     },
     {
-      "regime_id": 15,
-      "label": "R15: Coral-Atoll Sea-Level Frontline",
+      "regime_id": 13,
+      "label": "R13: Historical Arid Fossil Baseline",
       "era_type": "persistent_structural_regime",
-      "share_1975_pct": 0.0,
-      "share_1990_pct": 0.0,
-      "share_2025_pct": 1.03,
+      "share_1975_pct": 0.51,
+      "share_1990_pct": 0.51,
+      "share_2025_pct": 0.0,
       "dominant_regions": [
         "Asia",
-        "Oceania"
+        "Africa"
       ],
       "exemplar_isos_2025": [
-        "TUV",
-        "MDV"
+        "IRQ",
+        "KWT",
+        "TUN"
       ],
       "domain_profile": {
-        "adaptation_resilience_climate_risk_impacts": -0.081,
-        "buildings_cities_urban_infrastructure": 0.015,
-        "climate_finance_carbon_markets_economics": -0.041,
-        "energy_power_transition": -0.016,
-        "ghg_emissions_carbon_budget": -0.146,
-        "industry_materials_circularity": 0.05,
-        "land_use_forests_agriculture_biodiversity": -0.04,
-        "physical_climate_atmosphere_oceans_cryosphere": 0.099,
-        "policy_commitments_governance_netzero": 0.013,
-        "transport_mobility": 0.005
+        "adaptation_resilience_climate_risk_impacts": 0.002,
+        "buildings_cities_urban_infrastructure": -0.004,
+        "climate_finance_carbon_markets_economics": -0.002,
+        "energy_power_transition": -0.005,
+        "ghg_emissions_carbon_budget": 0.01,
+        "industry_materials_circularity": 0.007,
+        "land_use_forests_agriculture_biodiversity": -0.012,
+        "physical_climate_atmosphere_oceans_cryosphere": 0.022,
+        "policy_commitments_governance_netzero": -0.013,
+        "transport_mobility": 0.0
       },
       "top_positive_indicators": [
         {
-          "ind_key": "FORGE:2.4",
-          "name": "Intensity of energy consumed in the building sector",
-          "z_loading": 1.213
+          "ind_key": "DB:7037",
+          "name": "Max TX",
+          "z_loading": 0.533
         },
         {
-          "ind_key": "DB:1489",
-          "name": "Domestic maritime fuel combustion CO2e emissions",
-          "z_loading": 1.07
+          "ind_key": "DB:3575",
+          "name": "Number of days with maximum temperature above 35\u00b0C",
+          "z_loading": 0.273
         },
         {
-          "ind_key": "DB:5420",
-          "name": "Coal capacity factor",
-          "z_loading": 0.88
+          "ind_key": "DB:341",
+          "name": "Fossil fuel share of primary energy supply",
+          "z_loading": 0.262
         },
         {
-          "ind_key": "FORGE:8.3",
-          "name": "Countries efforts to regulate energy use through national building energy codes and their features",
-          "z_loading": 0.79
+          "ind_key": "FORGE:p-401fcce8c62bf98479a2",
+          "name": "Population-weighted annual ambient PM2.5 exposure",
+          "z_loading": 0.259
         },
         {
-          "ind_key": "DB:1074",
-          "name": "Electrification rate",
-          "z_loading": 0.766
+          "ind_key": "DB:2562",
+          "name": "Cooling degree days",
+          "z_loading": 0.236
         }
       ],
       "top_negative_indicators": [
         {
-          "ind_key": "FORGE:1.1",
-          "name": "Existing building stock floorspace",
-          "z_loading": -1.279
+          "ind_key": "DB:466",
+          "name": "Share of coal in global fossil CO\u2082 emissions",
+          "z_loading": -0.283
         },
         {
-          "ind_key": "DB:3600",
-          "name": "Year-on-year change in European gas use for power generation",
-          "z_loading": -1.226
+          "ind_key": "DB:2712",
+          "name": "Electricity generation share by energy source",
+          "z_loading": -0.204
         },
         {
-          "ind_key": "FORGE:6.1.3",
-          "name": "Buildings located in areas exposed to modelled flood risk",
-          "z_loading": -1.203
+          "ind_key": "DB:7564",
+          "name": "Annual precipitation",
+          "z_loading": -0.203
         },
         {
-          "ind_key": "DB:262",
-          "name": "Methane (CH4) emissions from fugitive sources",
-          "z_loading": -1.109
+          "ind_key": "DB:153",
+          "name": "CO2 emissions from coal combustion",
+          "z_loading": -0.198
         }
       ],
-      "n_entity_years": 60
+      "n_entity_years": 77
     }
   ],
   "leiden_resolutions": {
     "coarse": {
       "n_clusters": 8,
-      "modularity": 0.7619,
+      "modularity": 0.7369,
       "gamma": 0.18
     },
     "primary": {
-      "n_clusters": 16,
-      "modularity": 0.8122,
+      "n_clusters": 14,
+      "modularity": 0.8076,
       "gamma": 0.36
     },
     "fine": {
-      "n_clusters": 28,
-      "modularity": 0.828,
+      "n_clusters": 25,
+      "modularity": 0.8284,
       "gamma": 0.85
     }
   },
   "hdbscan": {
     "n_core_clusters": 8,
-    "boundary_bridge_fraction": 0.7738,
-    "ari_vs_primary_leiden_on_cores": 0.8669
+    "boundary_bridge_fraction": 0.7736,
+    "ari_vs_primary_leiden_on_cores": 0.7557
   },
   "hnsw_benchmark": {
     "n_nodes": 11115,
-    "dim": 32,
-    "hnsw_build_ms": 102.59,
-    "hnsw_all_knn_query_ms": 28.3,
-    "exact_knn_est_ms": 3798.55,
-    "recall_at_25": 0.95632
+    "dim": 64,
+    "hnsw_build_ms": 111.76,
+    "hnsw_all_knn_query_ms": 33.7,
+    "exact_knn_est_ms": 3767.65,
+    "recall_at_25": 0.95272
   },
   "latent_benchmarks": [
     {
@@ -1450,27 +1290,27 @@
   ],
   "umap_and_attribution": {
     "parametric_umap_2d": {
-      "knn20_preservation": 0.437,
-      "mean_rel_step_span": 0.0124,
-      "p99_rel_step_span": 0.1073,
-      "max_rel_step_span": 0.30258
+      "knn20_preservation": 0.4441,
+      "mean_rel_step_span": 0.0126,
+      "p99_rel_step_span": 0.11452,
+      "max_rel_step_span": 0.27971
     },
     "parametric_umap_3d": {
-      "knn20_preservation": 0.5194
+      "knn20_preservation": 0.5116
     },
     "streaming_oos_2025_2026_benchmark": {
       "n_streamed_points": 390,
-      "batch_projection_ms": 27.63,
-      "per_point_us": 70.85,
-      "pairwise_distance_spearman_vs_full_fit": 0.9392
+      "batch_projection_ms": 1.777,
+      "per_point_us": 4.56,
+      "pairwise_distance_spearman_vs_full_fit": 0.9378
     },
-    "aligned_umap_7_slices_fit_sec": 7.97,
+    "aligned_umap_7_slices_fit_sec": 7.61,
     "attribution_ig_vs_bilinear": {
       "n_regime_switches_audited": 76,
-      "median_spearman_agreement": 0.7962,
-      "mean_spearman_agreement": 0.7832
+      "median_spearman_agreement": 0.8296,
+      "mean_spearman_agreement": 0.8089
     },
-    "elapsed_sec": 48.57
+    "elapsed_sec": 46.14
   },
   "domains": [
     "adaptation_resilience_climate_risk_impacts",
@@ -1484,5 +1324,5 @@
     "policy_commitments_governance_netzero",
     "transport_mobility"
   ],
-  "elapsed_sec": 0.49
+  "elapsed_sec": 0.51
 }

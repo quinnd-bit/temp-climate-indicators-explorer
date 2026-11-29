@@ -700,6 +700,7 @@
         <h2 id="drawerTitle" class="drawer-title"></h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
+        <button id="drawerMapJump" class="drawer-close" type="button" hidden>View on 1970–2026 Map &rarr;</button>
         <button id="drawerShare" class="drawer-close" type="button">Share</button>
         <button id="drawerClose" class="drawer-close" type="button">&times; Close</button>
       </div>
@@ -940,6 +941,7 @@
     const p = new URLSearchParams(h);
     if (h === "manifold") { state.view = "manifold"; return; }
     if (["indicators", "manifold", "recovery", "countries", "orgs"].includes(p.get("view"))) state.view = p.get("view");
+    if (p.get("iso")) pendingManifoldIso = p.get("iso").toUpperCase();
     if (p.has("cat")) state.cat = p.get("cat") || "all";
     if (p.has("slice")) state.recSlice = p.get("slice") || "all_panel";
     if (p.has("odisp")) state.orgDisp = p.get("odisp") || "all";
@@ -1843,6 +1845,7 @@
       return;
     }
     backdrop.classList.add("open");
+    const mj = document.getElementById("drawerMapJump"); if (mj) mj.hidden = !(state.drawer && state.drawer.type === "country" && state.drawer.id !== "GLOBAL");
     const eyebrow = document.getElementById("drawerEyebrow");
     const title = document.getElementById("drawerTitle");
     const body = document.getElementById("drawerBody");
@@ -2704,15 +2707,43 @@
 
   let manifoldMounted = false;
   let manifoldLoading = false;
+  let manifoldApi = null;
+  let pendingManifoldIso = null;
+
+  window.openBITIndicatorDrawer = function(cid, iso, yr) {
+    openDrawer({ type: "ind", id: Number(cid), entity: iso || null, year: yr ? Number(yr) : null, showRecov: true, entFilter: "all" });
+  };
+
+  window.jumpToBITCountryMap = function(iso) {
+    pendingManifoldIso = iso || "CAN";
+    closeDrawer();
+    state.view = "manifold";
+    renderMain();
+    if (manifoldApi && pendingManifoldIso) {
+      manifoldApi.selectCountry(pendingManifoldIso);
+      pendingManifoldIso = null;
+    }
+  };
+
   function ensureManifoldMounted() {
     const host = document.getElementById("manifoldHost");
-    if (manifoldMounted || manifoldLoading) return;
+    if (manifoldMounted) {
+      if (manifoldApi && pendingManifoldIso) {
+        manifoldApi.selectCountry(pendingManifoldIso);
+        pendingManifoldIso = null;
+      }
+      return;
+    }
+    if (manifoldLoading) return;
     manifoldLoading = true;
-    host.innerHTML = '<div class="loading-box">Loading interactive 2D/3D Country Map &amp; Apache Arrow tiles...</div>';
+    host.innerHTML = '<div class="loading-box">Loading interactive 64D Country Map &amp; Apache Arrow tiles...</div>';
     window.MANIFOLD_BASE_URL = "./manifold";
     const mountNow = () => {
       if (window.mountBITManifoldExplorer) {
-        window.mountBITManifoldExplorer(host, { baseUrl: "./manifold", initialIso: "CAN" }).then(() => {
+        const initIso = pendingManifoldIso || "CAN";
+        pendingManifoldIso = null;
+        window.mountBITManifoldExplorer(host, { baseUrl: "./manifold", initialIso: initIso }).then((api) => {
+          manifoldApi = api;
           manifoldMounted = true;
           manifoldLoading = false;
         });
@@ -2984,6 +3015,7 @@
     document.getElementById("tabCountries").addEventListener("click", () => { state.view = "countries"; state.page = 1; renderMain(); });
     document.getElementById("tabOrgs").addEventListener("click", () => { state.view = "orgs"; state.page = 1; renderMain(); });
     document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+    document.getElementById("drawerMapJump").addEventListener("click", () => { if (state.drawer && state.drawer.type === "country") window.jumpToBITCountryMap(state.drawer.id); });
     document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
       if (e.target.id === "drawerBackdrop") closeDrawer();
     });
