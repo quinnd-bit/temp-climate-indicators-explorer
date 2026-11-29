@@ -189,10 +189,11 @@ const STYLES_CSS = `
   grid-template:
     "toolbar toolbar toolbar" auto
     "filters filters filters" auto
-    "left map right" minmax(320px, 1fr)
+    "left map right" minmax(0, 1fr)
     "guide guide guide" auto
     / clamp(215px, 21vw, 290px) minmax(0, 1fr) clamp(250px, 25vw, 360px);
   min-width: 0;
+  min-height: 0;
   border: 1px solid var(--color-line);
   border-radius: 8px;
   overflow: hidden;
@@ -222,6 +223,9 @@ const STYLES_CSS = `
 }
 .mf-guide-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 400; letter-spacing: -0.02em; color: var(--color-ink); }
 .mf-guide-card p { margin: 0; font-size: 12.5px; color: var(--color-muted); line-height: 1.45; }
+@media (min-width: 981px) {
+  .mf-guide-cards { max-height: 20vh; overflow-y: auto; }
+}
 
 .mf-toolbar, .mf-filters {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;

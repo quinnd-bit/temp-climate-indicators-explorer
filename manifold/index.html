@@ -20,10 +20,16 @@
     }
     .bit-shell {
       display: grid;
-      grid-template-rows: auto minmax(min-content, 1fr);
+      grid-template-rows: auto auto;
     }
     @media (min-width: 981px) {
-      .bit-shell { height: 100vh; height: 100dvh; }
+      .bit-shell {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 580px;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      #manifold-standalone-root { min-height: 0; grid-template-rows: minmax(0, 1fr); }
     }
     .bit-header {
       background: var(--color-paper);
@@ -85,6 +91,6 @@
     </header>
     <main id="manifold-standalone-root"></main>
   </div>
-  <script src="./static/bundle.js?v=c64c0c8f018d"></script>
+  <script src="./static/bundle.js?v=97a6942ed26a"></script>
 </body>
 </html>

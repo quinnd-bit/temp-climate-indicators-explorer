@@ -743,10 +743,12 @@
   @media (min-width: 981px) {
     body[data-view="manifold"] {
       display: grid;
-      grid-template-rows: auto auto minmax(min-content, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
       height: 100vh;
       height: 100dvh;
+      min-height: 690px;
     }
+    #manifoldHost { min-height: 0; grid-template-rows: minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
     #manifoldHost { padding: 0 8px; }
@@ -3720,7 +3722,7 @@
       mountNow();
     } else {
       const sc = document.createElement("script");
-      sc.src = "./manifold/static/bundle.js?v=c64c0c8f018d";
+      sc.src = "./manifold/static/bundle.js?v=97a6942ed26a";
       sc.onload = mountNow;
       document.body.appendChild(sc);
     }
