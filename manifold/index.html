@@ -21,8 +21,9 @@
     .bit-shell {
       display: grid;
       grid-template-rows: auto minmax(min-content, 1fr);
-      min-height: 100vh;
-      min-height: 100dvh;
+    }
+    @media (min-width: 981px) {
+      .bit-shell { height: 100vh; height: 100dvh; }
     }
     .bit-header {
       background: var(--color-paper);
