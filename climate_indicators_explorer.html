@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global &amp; National Climate Indicators Explorer — Multi-Org Bounds &amp; Missing-Value Recovery</title>
+<title>Building Insights Together — Global &amp; National Climate Indicators &amp; Country Map</title>
 <style>
   :root {
     --deep: #222624;
@@ -501,24 +501,166 @@
     .cat-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
     .bench-grid { grid-template-columns: 1fr; }
   }
+
+  /* === BIT Interface Design Guidelines v3 (Graphite & Showcase Mineral Expanded) === */
+  :root {
+    --deep: #282b29;
+    --deep-soft: #3c403b;
+    --accent: #857854;
+    --accent-deep: #74633b;
+    --accent-tint: #e9e8e0;
+    --accent-red: #b42318;
+    --accent-green: #2C5B4C;
+    --accent-teal: #2D838D;
+    --accent-blue: #4881B1;
+    --accent-amber: #B56B35;
+    --ink: #2b2e2c;
+    --ink-soft: #3c403b;
+    --ink-muted: #5d6059;
+    --ink-faint: #6e726a;
+    --paper: #f3f2ee;
+    --paper-warm: #e9e8e0;
+    --card: #f3f2ee;
+    --line: #d4d4ca;
+    --line-strong: #b6b6aa;
+    --focus: #7b6a3f;
+    --sans: Arial, Helvetica, sans-serif;
+    --serif: Arial, Helvetica, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+  h1, h2, h3, .brand-title, .drawer-title { font-weight: 400 !important; letter-spacing: -0.025em; }
+
+  .topbar {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border-bottom: 1px solid var(--line) !important;
+    padding: 14px 24px !important;
+  }
+  .bit-header-left {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .bit-brand-link {
+    display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; flex-shrink: 0;
+  }
+  .bit-brand-svg { width: 156px; height: 60px; display: block; color: var(--ink); }
+  .bit-hdr-rule { width: 1px; height: 42px; background: var(--line); }
+  @media (max-width: 720px) { .bit-hdr-rule { display: none; } }
+  .brand-eyebrow { color: var(--ink-muted) !important; font-family: var(--mono); font-weight: 400 !important; font-size: 11px; letter-spacing: 0.08em; }
+  .brand-title { color: var(--ink) !important; font-size: 21px !important; }
+  .brand-sub { color: var(--ink-muted) !important; font-size: 12.5px !important; }
+
+  .stat-chip {
+    background: var(--paper-warm) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink-muted) !important;
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+  }
+  .stat-chip b { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .stat-chip.stat-rec {
+    background: #dfeae4 !important;
+    border-color: #9ab9ac !important;
+    color: #204539 !important;
+  }
+  .stat-chip.stat-rec b { color: #204539 !important; }
+  .share-btn {
+    background: var(--deep) !important;
+    color: var(--paper) !important;
+    border-radius: 6px !important;
+    font-weight: 400 !important;
+  }
+  .share-btn:hover { background: #4c514a !important; }
+
+  /* Flat tonal surfaces per BIT Interface Design Guidelines (no decorative gradients) */
+  .rec-hero, .conf-strip {
+    background: var(--paper-warm) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+  }
+  .rec-hero h2 { color: var(--ink) !important; }
+  .rec-hero p { color: var(--ink-muted) !important; }
+  .rec-kpi { background: var(--paper) !important; border: 1px solid var(--line) !important; }
+  .rec-kpi-k { color: var(--ink-muted) !important; }
+  .rec-kpi-v { color: var(--ink) !important; }
+  .rec-kpi-s { color: var(--ink-muted) !important; }
+  .ind-card, .org-card, .disp-card {
+    background: var(--paper) !important;
+    box-shadow: none !important;
+  }
+  .ind-card:hover, .org-card:hover {
+    background: var(--paper-warm) !important;
+    border-color: var(--line-strong) !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .view-tab.active {
+    background: var(--deep) !important;
+    color: var(--paper) !important;
+    border-color: var(--deep) !important;
+  }
+  .view-tab.tab-manifold-special {
+    border-color: #4881B1;
+    color: #2b2e2c;
+    background: #e9eef3;
+  }
+  .view-tab.tab-manifold-special.active {
+    background: var(--deep) !important;
+    color: var(--paper) !important;
+    border-color: var(--deep) !important;
+  }
+  .drawer-hdr {
+    background: var(--paper-warm) !important;
+    color: var(--ink) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+  }
+  .drawer-title { color: var(--ink) !important; }
+  .drawer-close {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line-strong) !important;
+  }
+  #manifoldHost {
+    max-width: 1440px;
+    margin: 14px auto 24px;
+    padding: 0 24px;
+    height: calc(100vh - 156px);
+    min-height: 690px;
+  }
+  @media (max-width: 720px) {
+    #manifoldHost { padding: 0 12px; height: auto; }
+  }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div>
-      <div class="brand-eyebrow">High-Resolution National &amp; Global Climate Intelligence Panel</div>
-      <h1 class="brand-title">Climate Indicators, Multi-Org Bounds &amp; Missing-Value Recovery Explorer</h1>
-      <p class="brand-sub" id="heroSub">Loading high-resolution consolidated corpus &amp; recovered trajectories...</p>
+    <div class="bit-header-left">
+      <a class="bit-brand-link" href="https://building-insights.org" target="_blank" rel="noopener" aria-label="Building Insights Together">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 80" class="bit-brand-svg" role="img" aria-label="Building Insights Together — neighbourhood">
+<g transform="translate(0 2) scale(1.18)"><rect x="10" y="10" width="19" height="19" rx="3.5" fill="currentColor"/><rect x="11.8" y="37.8" width="15.4" height="14.4" rx="2" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M40 17H50.5C52.43 17 54 18.57 54 20.5V50.5C54 52.43 52.43 54 50.5 54H43.5C41.57 54 40 52.43 40 50.5V17Z" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></g><path fill="currentColor" d="M84.064 6.008L89.92 6.008Q90.88 6.008 91.84 6.224Q92.8 6.44 93.556 6.944Q94.312 7.448 94.78 8.264Q95.248 9.08 95.248 10.304Q95.248 11.72 94.432 12.68Q93.616 13.64 92.272 14L92.272 14.048Q93.088 14.144 93.784 14.468Q94.48 14.792 94.984 15.32Q95.488 15.848 95.764 16.568Q96.04 17.288 96.04 18.176Q96.04 19.4 95.536 20.312Q95.032 21.224 94.168 21.812Q93.304 22.4 92.14 22.7Q90.976 23 89.656 23L84.064 23ZM86.44 13.184L89.536 13.184Q90.208 13.184 90.82 13.028Q91.432 12.872 91.888 12.548Q92.344 12.224 92.608 11.732Q92.872 11.24 92.872 10.544Q92.872 9.176 91.864 8.588Q90.856 8 89.152 8L86.44 8ZM86.44 20.984L89.416 20.984Q90.16 20.984 90.916 20.852Q91.672 20.72 92.284 20.384Q92.896 20.048 93.268 19.484Q93.64 18.92 93.64 18.056Q93.64 16.544 92.608 15.872Q91.576 15.2 89.632 15.2L86.44 15.2ZM107.368 23Q107.32 22.568 107.296 22.028Q107.272 21.488 107.272 21.128L107.224 21.128Q106.792 22.04 105.772 22.676Q104.752 23.312 103.504 23.312Q102.4 23.312 101.596 22.952Q100.792 22.592 100.276 21.956Q99.76 21.32 99.508 20.48Q99.256 19.64 99.256 18.68L99.256 11.624L101.512 11.624L101.512 17.912Q101.512 18.608 101.62 19.244Q101.728 19.88 102.016 20.36Q102.304 20.84 102.808 21.128Q103.312 21.416 104.104 21.416Q105.472 21.416 106.312 20.396Q107.152 19.376 107.152 17.672L107.152 11.624L109.408 11.624L109.408 20.552Q109.408 21.008 109.432 21.728Q109.456 22.448 109.504 23ZM115.6 23L113.344 23L113.344 11.624L115.6 11.624ZM115.984 7.52Q115.984 8.144 115.54 8.552Q115.096 8.96 114.472 8.96Q113.848 8.96 113.416 8.54Q112.984 8.12 112.984 7.52Q112.984 6.896 113.416 6.476Q113.848 6.056 114.472 6.056Q115.096 6.056 115.54 6.476Q115.984 6.896 115.984 7.52ZM121.84 23L119.584 23L119.584 4.856L121.84 4.856ZM134.848 21.2Q134.2 22.232 133.084 22.772Q131.968 23.312 130.744 23.312Q129.424 23.312 128.368 22.844Q127.312 22.376 126.568 21.56Q125.824 20.744 125.416 19.64Q125.008 18.536 125.008 17.288Q125.008 16.04 125.416 14.948Q125.824 13.856 126.58 13.04Q127.336 12.224 128.392 11.768Q129.448 11.312 130.72 11.312Q132.112 11.312 133.144 11.9Q134.176 12.488 134.776 13.328L134.824 13.328L134.824 4.856L137.08 4.856L137.08 23L134.896 23L134.896 21.2ZM127.36 17.288Q127.36 18.08 127.6 18.824Q127.84 19.568 128.32 20.144Q128.8 20.72 129.496 21.068Q130.192 21.416 131.128 21.416Q131.992 21.416 132.7 21.08Q133.408 20.744 133.912 20.18Q134.416 19.616 134.692 18.872Q134.968 18.128 134.968 17.312Q134.968 16.496 134.692 15.752Q134.416 15.008 133.912 14.432Q133.408 13.856 132.7 13.52Q131.992 13.184 131.128 13.184Q130.192 13.184 129.496 13.52Q128.8 13.856 128.32 14.432Q127.84 15.008 127.6 15.752Q127.36 16.496 127.36 17.288ZM143.296 23L141.04 23L141.04 11.624L143.296 11.624ZM143.68 7.52Q143.68 8.144 143.236 8.552Q142.792 8.96 142.168 8.96Q141.544 8.96 141.112 8.54Q140.68 8.12 140.68 7.52Q140.68 6.896 141.112 6.476Q141.544 6.056 142.168 6.056Q142.792 6.056 143.236 6.476Q143.68 6.896 143.68 7.52ZM149.272 11.624Q149.32 12.056 149.344 12.596Q149.368 13.136 149.368 13.496L149.44 13.496Q149.656 13.04 150.028 12.644Q150.4 12.248 150.88 11.948Q151.36 11.648 151.936 11.48Q152.512 11.312 153.136 11.312Q154.24 11.312 155.032 11.684Q155.824 12.056 156.352 12.68Q156.88 13.304 157.132 14.144Q157.384 14.984 157.384 15.944L157.384 23L155.128 23L155.128 16.688Q155.128 15.992 155.02 15.368Q154.912 14.744 154.624 14.264Q154.336 13.784 153.832 13.496Q153.328 13.208 152.536 13.208Q151.192 13.208 150.34 14.228Q149.488 15.248 149.488 16.952L149.488 23L147.232 23L147.232 14.072Q147.232 13.616 147.208 12.896Q147.184 12.176 147.136 11.624ZM162.088 24.944Q162.832 25.784 163.948 26.288Q165.064 26.792 166.24 26.792Q167.368 26.792 168.136 26.468Q168.904 26.144 169.372 25.58Q169.84 25.016 170.044 24.248Q170.248 23.48 170.248 22.592L170.248 21.128L170.2 21.128Q169.576 22.088 168.496 22.592Q167.416 23.096 166.192 23.096Q164.896 23.096 163.828 22.64Q162.76 22.184 162.016 21.392Q161.272 20.6 160.864 19.532Q160.456 18.464 160.456 17.24Q160.456 16.016 160.864 14.936Q161.272 13.856 162.016 13.052Q162.76 12.248 163.816 11.78Q164.872 11.312 166.168 11.312Q167.392 11.312 168.508 11.84Q169.624 12.368 170.272 13.448L170.32 13.448L170.32 11.624L172.504 11.624L172.504 22.424Q172.504 23.672 172.192 24.812Q171.88 25.952 171.136 26.828Q170.392 27.704 169.192 28.232Q167.992 28.76 166.216 28.76Q164.728 28.76 163.228 28.22Q161.728 27.68 160.648 26.696ZM162.784 17.192Q162.784 17.984 163.036 18.704Q163.288 19.424 163.78 19.976Q164.272 20.528 164.968 20.864Q165.664 21.2 166.552 21.2Q167.416 21.2 168.136 20.888Q168.856 20.576 169.36 20.036Q169.864 19.496 170.14 18.764Q170.416 18.032 170.416 17.192Q170.416 16.376 170.14 15.656Q169.864 14.936 169.348 14.384Q168.832 13.832 168.124 13.508Q167.416 13.184 166.552 13.184Q165.664 13.184 164.968 13.508Q164.272 13.832 163.78 14.372Q163.288 14.912 163.036 15.644Q162.784 16.376 162.784 17.192Z"/>
+<path fill="currentColor" d="M86.44 47L84.064 47L84.064 30.008L86.44 30.008ZM92.488 35.624Q92.536 36.056 92.56 36.596Q92.584 37.136 92.584 37.496L92.656 37.496Q92.872 37.04 93.244 36.644Q93.616 36.248 94.096 35.948Q94.576 35.648 95.152 35.48Q95.728 35.312 96.352 35.312Q97.456 35.312 98.248 35.684Q99.04 36.056 99.568 36.68Q100.096 37.304 100.348 38.144Q100.6 38.984 100.6 39.944L100.6 47L98.344 47L98.344 40.688Q98.344 39.992 98.236 39.368Q98.128 38.744 97.84 38.264Q97.552 37.784 97.048 37.496Q96.544 37.208 95.752 37.208Q94.408 37.208 93.556 38.228Q92.704 39.248 92.704 40.952L92.704 47L90.448 47L90.448 38.072Q90.448 37.616 90.424 36.896Q90.4 36.176 90.352 35.624ZM110.56 38.504Q110.176 37.88 109.48 37.484Q108.784 37.088 107.92 37.088Q107.536 37.088 107.152 37.172Q106.768 37.256 106.468 37.436Q106.168 37.616 105.988 37.892Q105.808 38.168 105.808 38.576Q105.808 39.296 106.456 39.644Q107.104 39.992 108.4 40.28Q109.216 40.472 109.912 40.736Q110.608 41 111.124 41.396Q111.64 41.792 111.928 42.344Q112.216 42.896 112.216 43.64Q112.216 44.648 111.832 45.344Q111.448 46.04 110.812 46.484Q110.176 46.928 109.36 47.12Q108.544 47.312 107.68 47.312Q106.384 47.312 105.148 46.808Q103.912 46.304 103.096 45.272L104.704 43.904Q105.16 44.576 105.964 45.032Q106.768 45.488 107.728 45.488Q108.16 45.488 108.556 45.404Q108.952 45.32 109.276 45.128Q109.6 44.936 109.792 44.624Q109.984 44.312 109.984 43.832Q109.984 43.04 109.228 42.656Q108.472 42.272 107.008 41.936Q106.432 41.792 105.844 41.588Q105.256 41.384 104.776 41.024Q104.296 40.664 103.996 40.124Q103.696 39.584 103.696 38.792Q103.696 37.88 104.068 37.22Q104.44 36.56 105.04 36.14Q105.64 35.72 106.408 35.516Q107.176 35.312 107.992 35.312Q109.216 35.312 110.356 35.792Q111.496 36.272 112.12 37.184ZM117.352 47L115.096 47L115.096 35.624L117.352 35.624ZM117.736 31.52Q117.736 32.144 117.292 32.552Q116.848 32.96 116.224 32.96Q115.6 32.96 115.168 32.54Q114.736 32.12 114.736 31.52Q114.736 30.896 115.168 30.476Q115.6 30.056 116.224 30.056Q116.848 30.056 117.292 30.476Q117.736 30.896 117.736 31.52ZM122.176 48.944Q122.92 49.784 124.036 50.288Q125.152 50.792 126.328 50.792Q127.456 50.792 128.224 50.468Q128.992 50.144 129.46 49.58Q129.928 49.016 130.132 48.248Q130.336 47.48 130.336 46.592L130.336 45.128L130.288 45.128Q129.664 46.088 128.584 46.592Q127.504 47.096 126.28 47.096Q124.984 47.096 123.916 46.64Q122.848 46.184 122.104 45.392Q121.36 44.6 120.952 43.532Q120.544 42.464 120.544 41.24Q120.544 40.016 120.952 38.936Q121.36 37.856 122.104 37.052Q122.848 36.248 123.904 35.78Q124.96 35.312 126.256 35.312Q127.48 35.312 128.596 35.84Q129.712 36.368 130.36 37.448L130.408 37.448L130.408 35.624L132.592 35.624L132.592 46.424Q132.592 47.672 132.28 48.812Q131.968 49.952 131.224 50.828Q130.48 51.704 129.28 52.232Q128.08 52.76 126.304 52.76Q124.816 52.76 123.316 52.22Q121.816 51.68 120.736 50.696ZM122.872 41.192Q122.872 41.984 123.124 42.704Q123.376 43.424 123.868 43.976Q124.36 44.528 125.056 44.864Q125.752 45.2 126.64 45.2Q127.504 45.2 128.224 44.888Q128.944 44.576 129.448 44.036Q129.952 43.496 130.228 42.764Q130.504 42.032 130.504 41.192Q130.504 40.376 130.228 39.656Q129.952 38.936 129.436 38.384Q128.92 37.832 128.212 37.508Q127.504 37.184 126.64 37.184Q125.752 37.184 125.056 37.508Q124.36 37.832 123.868 38.372Q123.376 38.912 123.124 39.644Q122.872 40.376 122.872 41.192ZM138.808 37.352Q139.216 36.512 140.2 35.912Q141.184 35.312 142.408 35.312Q143.512 35.312 144.304 35.684Q145.096 36.056 145.624 36.68Q146.152 37.304 146.404 38.144Q146.656 38.984 146.656 39.944L146.656 47L144.4 47L144.4 40.712Q144.4 40.016 144.292 39.392Q144.184 38.768 143.896 38.288Q143.608 37.808 143.116 37.52Q142.624 37.232 141.832 37.232Q140.488 37.232 139.624 38.252Q138.76 39.272 138.76 40.976L138.76 47L136.504 47L136.504 28.856L138.76 28.856L138.76 37.352ZM156.04 37.472L153.016 37.472L153.016 43.4Q153.016 44.432 153.4 44.876Q153.784 45.32 154.624 45.32Q154.936 45.32 155.296 45.248Q155.656 45.176 155.944 45.032L156.016 46.88Q155.608 47.024 155.116 47.108Q154.624 47.192 154.096 47.192Q152.488 47.192 151.636 46.304Q150.784 45.416 150.784 43.64L150.784 37.472L148.6 37.472L148.6 35.624L150.784 35.624L150.784 32.36L153.016 32.36L153.016 35.624L156.04 35.624ZM164.512 38.504Q164.128 37.88 163.432 37.484Q162.736 37.088 161.872 37.088Q161.488 37.088 161.104 37.172Q160.72 37.256 160.42 37.436Q160.12 37.616 159.94 37.892Q159.76 38.168 159.76 38.576Q159.76 39.296 160.408 39.644Q161.056 39.992 162.352 40.28Q163.168 40.472 163.864 40.736Q164.56 41 165.076 41.396Q165.592 41.792 165.88 42.344Q166.168 42.896 166.168 43.64Q166.168 44.648 165.784 45.344Q165.4 46.04 164.764 46.484Q164.128 46.928 163.312 47.12Q162.496 47.312 161.632 47.312Q160.336 47.312 159.1 46.808Q157.864 46.304 157.048 45.272L158.656 43.904Q159.112 44.576 159.916 45.032Q160.72 45.488 161.68 45.488Q162.112 45.488 162.508 45.404Q162.904 45.32 163.228 45.128Q163.552 44.936 163.744 44.624Q163.936 44.312 163.936 43.832Q163.936 43.04 163.18 42.656Q162.424 42.272 160.96 41.936Q160.384 41.792 159.796 41.588Q159.208 41.384 158.728 41.024Q158.248 40.664 157.948 40.124Q157.648 39.584 157.648 38.792Q157.648 37.88 158.02 37.22Q158.392 36.56 158.992 36.14Q159.592 35.72 160.36 35.516Q161.128 35.312 161.944 35.312Q163.168 35.312 164.308 35.792Q165.448 36.272 166.072 37.184Z"/>
+<path fill="currentColor" d="M90.016 71L87.64 71L87.64 56.096L82.192 56.096L82.192 54.008L95.464 54.008L95.464 56.096L90.016 56.096ZM106.816 65.288Q106.816 66.608 106.348 67.712Q105.88 68.816 105.052 69.62Q104.224 70.424 103.096 70.868Q101.968 71.312 100.672 71.312Q99.376 71.312 98.248 70.868Q97.12 70.424 96.304 69.62Q95.488 68.816 95.02 67.712Q94.552 66.608 94.552 65.288Q94.552 63.968 95.02 62.876Q95.488 61.784 96.304 60.992Q97.12 60.2 98.248 59.756Q99.376 59.312 100.672 59.312Q101.968 59.312 103.096 59.756Q104.224 60.2 105.052 60.992Q105.88 61.784 106.348 62.876Q106.816 63.968 106.816 65.288ZM104.464 65.288Q104.464 64.472 104.212 63.728Q103.96 62.984 103.48 62.42Q103 61.856 102.292 61.52Q101.584 61.184 100.672 61.184Q99.76 61.184 99.052 61.52Q98.344 61.856 97.864 62.42Q97.384 62.984 97.132 63.728Q96.88 64.472 96.88 65.288Q96.88 66.104 97.132 66.848Q97.384 67.592 97.864 68.168Q98.344 68.744 99.052 69.08Q99.76 69.416 100.672 69.416Q101.584 69.416 102.292 69.08Q103 68.744 103.48 68.168Q103.96 67.592 104.212 66.848Q104.464 66.104 104.464 65.288ZM110.824 72.944Q111.568 73.784 112.684 74.288Q113.8 74.792 114.976 74.792Q116.104 74.792 116.872 74.468Q117.64 74.144 118.108 73.58Q118.576 73.016 118.78 72.248Q118.984 71.48 118.984 70.592L118.984 69.128L118.936 69.128Q118.312 70.088 117.232 70.592Q116.152 71.096 114.928 71.096Q113.632 71.096 112.564 70.64Q111.496 70.184 110.752 69.392Q110.008 68.6 109.6 67.532Q109.192 66.464 109.192 65.24Q109.192 64.016 109.6 62.936Q110.008 61.856 110.752 61.052Q111.496 60.248 112.552 59.78Q113.608 59.312 114.904 59.312Q116.128 59.312 117.244 59.84Q118.36 60.368 119.008 61.448L119.056 61.448L119.056 59.624L121.24 59.624L121.24 70.424Q121.24 71.672 120.928 72.812Q120.616 73.952 119.872 74.828Q119.128 75.704 117.928 76.232Q116.728 76.76 114.952 76.76Q113.464 76.76 111.964 76.22Q110.464 75.68 109.384 74.696ZM111.52 65.192Q111.52 65.984 111.772 66.704Q112.024 67.424 112.516 67.976Q113.008 68.528 113.704 68.864Q114.4 69.2 115.288 69.2Q116.152 69.2 116.872 68.888Q117.592 68.576 118.096 68.036Q118.6 67.496 118.876 66.764Q119.152 66.032 119.152 65.192Q119.152 64.376 118.876 63.656Q118.6 62.936 118.084 62.384Q117.568 61.832 116.86 61.508Q116.152 61.184 115.288 61.184Q114.4 61.184 113.704 61.508Q113.008 61.832 112.516 62.372Q112.024 62.912 111.772 63.644Q111.52 64.376 111.52 65.192ZM133.432 64.304Q133.408 63.632 133.204 63.044Q133 62.456 132.604 62.024Q132.208 61.592 131.62 61.34Q131.032 61.088 130.24 61.088Q129.52 61.088 128.884 61.34Q128.248 61.592 127.78 62.024Q127.312 62.456 127.012 63.044Q126.712 63.632 126.664 64.304ZM135.712 65.216Q135.712 65.408 135.712 65.6Q135.712 65.792 135.688 65.984L126.664 65.984Q126.688 66.704 126.988 67.34Q127.288 67.976 127.792 68.444Q128.296 68.912 128.956 69.176Q129.616 69.44 130.36 69.44Q131.512 69.44 132.352 68.936Q133.192 68.432 133.672 67.712L135.256 68.984Q134.344 70.184 133.108 70.748Q131.872 71.312 130.36 71.312Q129.064 71.312 127.96 70.88Q126.856 70.448 126.064 69.668Q125.272 68.888 124.816 67.784Q124.36 66.68 124.36 65.336Q124.36 64.016 124.804 62.9Q125.248 61.784 126.04 60.992Q126.832 60.2 127.912 59.756Q128.992 59.312 130.24 59.312Q131.488 59.312 132.508 59.72Q133.528 60.128 134.236 60.896Q134.944 61.664 135.328 62.756Q135.712 63.848 135.712 65.216ZM144.424 61.472L141.4 61.472L141.4 67.4Q141.4 68.432 141.784 68.876Q142.168 69.32 143.008 69.32Q143.32 69.32 143.68 69.248Q144.04 69.176 144.328 69.032L144.4 70.88Q143.992 71.024 143.5 71.108Q143.008 71.192 142.48 71.192Q140.872 71.192 140.02 70.304Q139.168 69.416 139.168 67.64L139.168 61.472L136.984 61.472L136.984 59.624L139.168 59.624L139.168 56.36L141.4 56.36L141.4 59.624L144.424 59.624ZM149.104 61.352Q149.512 60.512 150.496 59.912Q151.48 59.312 152.704 59.312Q153.808 59.312 154.6 59.684Q155.392 60.056 155.92 60.68Q156.448 61.304 156.7 62.144Q156.952 62.984 156.952 63.944L156.952 71L154.696 71L154.696 64.712Q154.696 64.016 154.588 63.392Q154.48 62.768 154.192 62.288Q153.904 61.808 153.412 61.52Q152.92 61.232 152.128 61.232Q150.784 61.232 149.92 62.252Q149.056 63.272 149.056 64.976L149.056 71L146.8 71L146.8 52.856L149.056 52.856L149.056 61.352ZM169.096 64.304Q169.072 63.632 168.868 63.044Q168.664 62.456 168.268 62.024Q167.872 61.592 167.284 61.34Q166.696 61.088 165.904 61.088Q165.184 61.088 164.548 61.34Q163.912 61.592 163.444 62.024Q162.976 62.456 162.676 63.044Q162.376 63.632 162.328 64.304ZM171.376 65.216Q171.376 65.408 171.376 65.6Q171.376 65.792 171.352 65.984L162.328 65.984Q162.352 66.704 162.652 67.34Q162.952 67.976 163.456 68.444Q163.96 68.912 164.62 69.176Q165.28 69.44 166.024 69.44Q167.176 69.44 168.016 68.936Q168.856 68.432 169.336 67.712L170.92 68.984Q170.008 70.184 168.772 70.748Q167.536 71.312 166.024 71.312Q164.728 71.312 163.624 70.88Q162.52 70.448 161.728 69.668Q160.936 68.888 160.48 67.784Q160.024 66.68 160.024 65.336Q160.024 64.016 160.468 62.9Q160.912 61.784 161.704 60.992Q162.496 60.2 163.576 59.756Q164.656 59.312 165.904 59.312Q167.152 59.312 168.172 59.72Q169.192 60.128 169.9 60.896Q170.608 61.664 170.992 62.756Q171.376 63.848 171.376 65.216ZM174.52 62.072Q174.52 61.616 174.496 60.896Q174.472 60.176 174.424 59.624L176.56 59.624Q176.608 60.056 176.632 60.62Q176.656 61.184 176.656 61.544L176.728 61.544Q177.208 60.536 178.132 59.924Q179.056 59.312 180.208 59.312Q180.736 59.312 181.096 59.408L181 61.496Q180.52 61.376 179.968 61.376Q179.152 61.376 178.552 61.676Q177.952 61.976 177.556 62.48Q177.16 62.984 176.968 63.644Q176.776 64.304 176.776 65.024L176.776 71L174.52 71Z"/>
+
+</svg>
+      </a>
+      <div class="bit-hdr-rule" aria-hidden="true"></div>
+      <div>
+        <div class="brand-eyebrow">Global &amp; National Climate Intelligence Workbench</div>
+        <h1 class="brand-title">Climate Indicators, Country Map &amp; Missing-Value Recovery</h1>
+        <p class="brand-sub" id="heroSub">Loading consolidated indicator catalog &amp; 1970–2026 trajectories...</p>
+      </div>
     </div>
     <div class="topbar-stats">
-      <div class="stat-chip"><b id="statCanon">—</b> consolidated indicators</div>
+      <div class="stat-chip"><b id="statCanon">—</b> indicators</div>
       <div class="stat-chip"><b id="statCountries">—</b> countries</div>
       <div class="stat-chip"><b id="statOrgs">—</b> organizations</div>
-      <div class="stat-chip"><b id="statObs">—</b> observed pts</div>
-      <div class="stat-chip stat-rec"><b id="statRecovered">—</b> missing cells recovered</div>
-      <button class="share-btn" id="copyShareBtn" type="button">Copy Share Link</button>
+      <div class="stat-chip"><b id="statObs">—</b> measured pts</div>
+      <div class="stat-chip stat-rec"><b id="statRecovered">—</b> cells recovered</div>
+      <button class="share-btn" id="copyShareBtn" type="button">Copy Link</button>
     </div>
   </div>
 </header>
@@ -535,6 +677,7 @@
     </div>
     <div class="view-tabs" role="tablist">
       <button class="view-tab active" id="tabIndicators" type="button">Indicators <span class="cnt" id="tabIndCnt"></span></button>
+      <button class="view-tab tab-manifold-special" id="tabManifold" type="button" title="Interactive 2D/3D map of how 195 countries moved across 897 indicators from 1970 to 2026">Country Map (1970–2026) <span class="cnt">195×57y</span></button>
       <button class="view-tab tab-rec-special" id="tabRecovery" type="button">Recovery Lab <span class="cnt" id="tabRecCnt"></span></button>
       <button class="view-tab" id="tabCountries" type="button">Countries <span class="cnt" id="tabCountryCnt"></span></button>
       <button class="view-tab" id="tabOrgs" type="button">Organizations <span class="cnt" id="tabOrgCnt"></span></button>
@@ -542,7 +685,8 @@
   </div>
 </div>
 
-<main class="main">
+<div id="manifoldHost" hidden></div>
+<main class="main" id="catalogMainWrap">
   <div id="appRoot">
     <div class="loading-box">Decompressing high-resolution index...</div>
   </div>
@@ -794,7 +938,8 @@
     const h = window.location.hash.replace(/^#/, "");
     if (!h) return;
     const p = new URLSearchParams(h);
-    if (["indicators", "recovery", "countries", "orgs"].includes(p.get("view"))) state.view = p.get("view");
+    if (h === "manifold") { state.view = "manifold"; return; }
+    if (["indicators", "manifold", "recovery", "countries", "orgs"].includes(p.get("view"))) state.view = p.get("view");
     if (p.has("cat")) state.cat = p.get("cat") || "all";
     if (p.has("slice")) state.recSlice = p.get("slice") || "all_panel";
     if (p.has("odisp")) state.orgDisp = p.get("odisp") || "all";
@@ -2557,11 +2702,55 @@
     URL.revokeObjectURL(a.href);
   }
 
+  let manifoldMounted = false;
+  let manifoldLoading = false;
+  function ensureManifoldMounted() {
+    const host = document.getElementById("manifoldHost");
+    if (manifoldMounted || manifoldLoading) return;
+    manifoldLoading = true;
+    host.innerHTML = '<div class="loading-box">Loading interactive 2D/3D Country Map &amp; Apache Arrow tiles...</div>';
+    window.MANIFOLD_BASE_URL = "./manifold";
+    const mountNow = () => {
+      if (window.mountBITManifoldExplorer) {
+        window.mountBITManifoldExplorer(host, { baseUrl: "./manifold", initialIso: "CAN" }).then(() => {
+          manifoldMounted = true;
+          manifoldLoading = false;
+        });
+      }
+    };
+    if (window.mountBITManifoldExplorer) {
+      mountNow();
+    } else {
+      const sc = document.createElement("script");
+      sc.src = "./manifold/static/bundle.js";
+      sc.onload = mountNow;
+      document.body.appendChild(sc);
+    }
+  }
+
   function renderMain() {
     document.getElementById("tabIndicators").classList.toggle("active", state.view === "indicators");
+    document.getElementById("tabManifold").classList.toggle("active", state.view === "manifold");
     document.getElementById("tabRecovery").classList.toggle("active", state.view === "recovery");
     document.getElementById("tabCountries").classList.toggle("active", state.view === "countries");
     document.getElementById("tabOrgs").classList.toggle("active", state.view === "orgs");
+
+    const isMf = state.view === "manifold";
+    const mfHost = document.getElementById("manifoldHost");
+    const catWrap = document.getElementById("catalogMainWrap");
+    const sBox = document.querySelector(".search-box");
+    if (isMf) {
+      catWrap.setAttribute("hidden", "");
+      mfHost.removeAttribute("hidden");
+      if (sBox) sBox.style.visibility = "hidden";
+      ensureManifoldMounted();
+      writeHash();
+      return;
+    } else {
+      mfHost.setAttribute("hidden", "");
+      catWrap.removeAttribute("hidden");
+      if (sBox) sBox.style.visibility = "visible";
+    }
 
     const root = document.getElementById("appRoot");
     if (state.view === "indicators") root.innerHTML = renderIndicatorsView();
@@ -2790,6 +2979,7 @@
     });
 
     document.getElementById("tabIndicators").addEventListener("click", () => { state.view = "indicators"; state.page = 1; renderMain(); });
+    document.getElementById("tabManifold").addEventListener("click", () => { state.view = "manifold"; renderMain(); });
     document.getElementById("tabRecovery").addEventListener("click", () => { state.view = "recovery"; state.page = 1; renderMain(); });
     document.getElementById("tabCountries").addEventListener("click", () => { state.view = "countries"; state.page = 1; renderMain(); });
     document.getElementById("tabOrgs").addEventListener("click", () => { state.view = "orgs"; state.page = 1; renderMain(); });
@@ -2829,7 +3019,7 @@
       document.getElementById("tabCountryCnt").textContent = data.meta.countryCount.toLocaleString();
       document.getElementById("tabOrgCnt").textContent = data.meta.websiteCount.toLocaleString();
       document.getElementById("heroSub").textContent =
-        `${data.meta.consolidatedCount.toLocaleString()} country-agnostic indicators • ${data.meta.reconciledCells.toLocaleString()} observed cells + ${(data.meta.totalRecoveredCells || 0).toLocaleString()} AI-recovered missing cells (2015–2026, 0 bound violations) • Updated ${data.meta.generatedAt}`;
+        `${data.meta.consolidatedCount.toLocaleString()} country-agnostic indicators • ${data.meta.reconciledCells.toLocaleString()} observed cells + ${(data.meta.totalRecoveredCells || 0).toLocaleString()} model-recovered missing cells (2015–2026, 0 bound violations) • Updated ${data.meta.generatedAt}`;
 
       readHash();
       const input = document.getElementById("globalSearch");
