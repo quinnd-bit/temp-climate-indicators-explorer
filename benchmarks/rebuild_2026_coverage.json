@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-01T20:04:31.839711+00:00",
+  "elapsed_sec": 163.55,
+  "exa_enrichment": {
+    "merged_count": 25,
+    "indicators_updated": 16
+  },
+  "total_indicators": 8026,
+  "indicators_empirical_2026_plus": 1137,
+  "indicators_covered_through_2026_total": 6441,
+  "indicators_unanchored_metadata_only": 1585,
+  "extended_r234_indicators": 3798,
+  "extended_r234_cells": 47067,
+  "total_recovered_cells_all_tiers": 1548366
+}

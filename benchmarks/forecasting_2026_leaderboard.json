@@ -1,0 +1,230 @@
+{
+  "benchmark": "R2_TemporalTail_2023_2026",
+  "prior_repo_baselines": {
+    "MedianCarry": {
+      "cell_z_MAE": 0.3539,
+      "cell_z_RMSE": 0.7349,
+      "macro_ind_z_MAE": 0.353,
+      "mean_Spearman_rho": 0.7931
+    },
+    "BilinearDynFactor": {
+      "cell_z_MAE": 0.3251,
+      "cell_z_RMSE": 0.5837,
+      "macro_ind_z_MAE": 0.3712,
+      "mean_Spearman_rho": 0.7485
+    },
+    "RegimeSwitchingEnsemble": {
+      "cell_z_MAE": 0.3305,
+      "cell_z_RMSE": 0.5642,
+      "macro_ind_z_MAE": 0.3801,
+      "mean_Spearman_rho": 0.7938
+    }
+  },
+  "n_train_cells": 10332,
+  "n_test_cells": 5845,
+  "best_model": {
+    "model": "PureCausal_CatBoost_Shrink",
+    "cell_z_MAE": 0.3404,
+    "cell_z_RMSE": 0.9233,
+    "macro_ind_z_MAE": 0.6184,
+    "ZeroHeavy_z_MAE": 0.2294,
+    "r0_full_panel_MAE": 0.3374,
+    "r1_screening_MAE": 0.5313,
+    "mean_Spearman_rho": 0.7663,
+    "Occ_AUROC": 0.9034,
+    "Zero_F1": 0.1413,
+    "bound_violation_pct": 0.0,
+    "fit_sec": 1.61
+  },
+  "leaderboard": [
+    {
+      "model": "PureCausal_CatBoost_Shrink",
+      "cell_z_MAE": 0.3404,
+      "cell_z_RMSE": 0.9233,
+      "macro_ind_z_MAE": 0.6184,
+      "ZeroHeavy_z_MAE": 0.2294,
+      "r0_full_panel_MAE": 0.3374,
+      "r1_screening_MAE": 0.5313,
+      "mean_Spearman_rho": 0.7663,
+      "Occ_AUROC": 0.9034,
+      "Zero_F1": 0.1413,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 1.61
+    },
+    {
+      "model": "PureCausal_MetaEnsemble_v2",
+      "cell_z_MAE": 0.3408,
+      "cell_z_RMSE": 0.9225,
+      "macro_ind_z_MAE": 0.6216,
+      "ZeroHeavy_z_MAE": 0.2397,
+      "r0_full_panel_MAE": 0.3379,
+      "r1_screening_MAE": 0.5182,
+      "mean_Spearman_rho": 0.7651,
+      "Occ_AUROC": 0.9109,
+      "Zero_F1": 0.0,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.1,
+      "weights_fold0": {
+        "PureCausal_LightGBM_Shrink": 0.1244,
+        "PureCausal_CatBoost_Shrink": 0.2671,
+        "PureCausal_XGBoost_Shrink": 0.1958,
+        "Theta_Forecast": 0.2207,
+        "DampedHolt_ETS": 0.0151,
+        "LastValueCarry": 0.1769
+      }
+    },
+    {
+      "model": "PureCausal_XGBoost_Shrink",
+      "cell_z_MAE": 0.3422,
+      "cell_z_RMSE": 0.9233,
+      "macro_ind_z_MAE": 0.6269,
+      "ZeroHeavy_z_MAE": 0.2452,
+      "r0_full_panel_MAE": 0.3393,
+      "r1_screening_MAE": 0.5231,
+      "mean_Spearman_rho": 0.7685,
+      "Occ_AUROC": 0.8919,
+      "Zero_F1": 0.0,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.87
+    },
+    {
+      "model": "Theta_Forecast",
+      "cell_z_MAE": 0.3435,
+      "cell_z_RMSE": 0.9212,
+      "macro_ind_z_MAE": 0.6298,
+      "ZeroHeavy_z_MAE": 0.2524,
+      "r0_full_panel_MAE": 0.3408,
+      "r1_screening_MAE": 0.5154,
+      "mean_Spearman_rho": 0.7976,
+      "Occ_AUROC": 0.9746,
+      "Zero_F1": 0.8566,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    },
+    {
+      "model": "PureCausal_LightGBM_Shrink",
+      "cell_z_MAE": 0.3435,
+      "cell_z_RMSE": 0.9284,
+      "macro_ind_z_MAE": 0.6221,
+      "ZeroHeavy_z_MAE": 0.2348,
+      "r0_full_panel_MAE": 0.3405,
+      "r1_screening_MAE": 0.5332,
+      "mean_Spearman_rho": 0.7921,
+      "Occ_AUROC": 0.9056,
+      "Zero_F1": 0.1571,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 2.65
+    },
+    {
+      "model": "LastValueCarry",
+      "cell_z_MAE": 0.3447,
+      "cell_z_RMSE": 0.9228,
+      "macro_ind_z_MAE": 0.6302,
+      "ZeroHeavy_z_MAE": 0.252,
+      "r0_full_panel_MAE": 0.3419,
+      "r1_screening_MAE": 0.5167,
+      "mean_Spearman_rho": 0.8058,
+      "Occ_AUROC": 0.9699,
+      "Zero_F1": 0.8521,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    },
+    {
+      "model": "DampedHolt_ETS",
+      "cell_z_MAE": 0.3477,
+      "cell_z_RMSE": 0.9307,
+      "macro_ind_z_MAE": 0.6365,
+      "ZeroHeavy_z_MAE": 0.2488,
+      "r0_full_panel_MAE": 0.3449,
+      "r1_screening_MAE": 0.5227,
+      "mean_Spearman_rho": 0.7965,
+      "Occ_AUROC": 0.9699,
+      "Zero_F1": 0.8532,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    },
+    {
+      "model": "Ridge_AR_Drift",
+      "cell_z_MAE": 0.3533,
+      "cell_z_RMSE": 0.9485,
+      "macro_ind_z_MAE": 0.6376,
+      "ZeroHeavy_z_MAE": 0.2461,
+      "r0_full_panel_MAE": 0.3505,
+      "r1_screening_MAE": 0.5311,
+      "mean_Spearman_rho": 0.7946,
+      "Occ_AUROC": 0.9697,
+      "Zero_F1": 0.8521,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    }
+  ],
+  "pure_causal_summary": {
+    "n_test_cells": 2280,
+    "LastValueCarry_40pct": {
+      "cell_z_MAE": 0.3934,
+      "cell_z_RMSE": 0.9736,
+      "macro_ind_z_MAE": 0.6307,
+      "ZeroHeavy_z_MAE": 0.3237,
+      "r0_full_panel_MAE": 0.3918,
+      "r1_screening_MAE": 0.5164,
+      "mean_Spearman_rho": 0.8202,
+      "Occ_AUROC": 0.9626,
+      "Zero_F1": 0.8889,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    },
+    "Theta_Forecast_40pct": {
+      "cell_z_MAE": 0.3917,
+      "cell_z_RMSE": 0.971,
+      "macro_ind_z_MAE": 0.6271,
+      "ZeroHeavy_z_MAE": 0.3208,
+      "r0_full_panel_MAE": 0.3903,
+      "r1_screening_MAE": 0.4932,
+      "mean_Spearman_rho": 0.8114,
+      "Occ_AUROC": 0.9692,
+      "Zero_F1": 0.8889,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    },
+    "Hybrid_ALS_PeerDelta_40pct": {
+      "cell_z_MAE": 0.4058,
+      "cell_z_RMSE": 0.9186,
+      "macro_ind_z_MAE": 0.638,
+      "ZeroHeavy_z_MAE": 0.4031,
+      "r0_full_panel_MAE": 0.405,
+      "r1_screening_MAE": 0.4614,
+      "mean_Spearman_rho": 0.7629,
+      "Occ_AUROC": 0.6961,
+      "Zero_F1": 0.0508,
+      "bound_violation_pct": 0.0,
+      "fit_sec": 0.0
+    }
+  },
+  "horizon_p90_z_radius": {
+    "1": 0.9208,
+    "2": 0.6705,
+    "3": 1.1168,
+    "4": 2.3509
+  },
+  "r2b_own_series_global": {
+    "n_eval_cells": 1415,
+    "models": {
+      "LastValueCarry": {
+        "cell_z_MAE": 0.9601,
+        "cell_z_RMSE": 1.2952
+      },
+      "DampedHolt_ETS": {
+        "cell_z_MAE": 0.9688,
+        "cell_z_RMSE": 1.3138
+      },
+      "Theta_Forecast": {
+        "cell_z_MAE": 0.9584,
+        "cell_z_RMSE": 1.291
+      },
+      "Ridge_Shrink_Trend": {
+        "cell_z_MAE": 0.9608,
+        "cell_z_RMSE": 1.297
+      }
+    }
+  }
+}
