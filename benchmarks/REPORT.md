@@ -124,6 +124,22 @@ Conformal p90 residual half-widths (`horizon_p90_z_radius`): `h=1: 0.9208`, `h=2
 
 ---
 
+### Round 6: PriorLabs Cloud TabPFN v4 + R5 Hybrid (`R5_Plus_TabPFN_NestedBlend`)
+
+Evaluated on the identical 3-fold `R1_CountrySeries_3Fold` split (`45,257` observed cells) via [benchmark_tabpfn_cloud.py](file:///Users/quinndupont/dev/bit/temp-climate-indicators-explorer/pipeline/benchmark_tabpfn_cloud.py) ([tabpfn_cloud_benchmark.json](file:///Users/quinndupont/dev/bit/temp-climate-indicators-explorer/benchmarks/tabpfn_cloud_benchmark.json)):
+
+| Model | `cell_z_MAE` | `cell_z_RMSE` | `macro_ind_z_MAE` | `ZeroHeavy_z_MAE` | `mean_Spearman_rho` | `Occ_AUROC` | `Zero_F1*` | `bound_viol_%` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **R5_Plus_TabPFN_NestedBlend** | **0.3287** | **0.6789** | **0.5538** | **0.2843** | **0.5614** | **0.9324** | **0.7027** | **0.0** |
+| TabPFN_Cloud_Asinh_Bag3 | 0.3305 | 0.6758 | 0.5636 | 0.2848 | 0.5693 | 0.9292 | 0.6988 | 0.0 |
+| TabPFN_Cloud_Combined | 0.3332 | 0.6704 | 0.5592 | 0.2887 | 0.5683 | 0.9292 | 0.6988 | 0.0 |
+| RegimeSwitching_MetaEnsemble_v3 | 0.3340 | 0.6991 | 0.5579 | 0.2877 | 0.5321 | 0.9218 | 0.6826 | 0.0 |
+| TabPFN_Cloud_RawZ_Bag3 | 0.3391 | 0.6751 | 0.5581 | 0.2952 | 0.5672 | 0.9292 | 0.6988 | 0.0 |
+
+*(Previous `best_model` `RegimeSwitching_MetaEnsemble_v3` `cell_z_MAE = 0.3340` → upgraded to `R5_Plus_TabPFN_NestedBlend` `cell_z_MAE = 0.3287` in rebuilt shards.)*
+
+---
+
 ## 5. Reproduction Commands
 
 ```bash

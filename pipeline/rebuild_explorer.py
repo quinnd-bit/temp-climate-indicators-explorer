@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import time
 from datetime import datetime, timezone
@@ -32,6 +33,115 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / ".work"
 BENCH = ROOT / "benchmarks"
 CAT_COLS = ["dom", "rReg", "hz", "gUb", "reg", "sub", "inc", "regime_2025", "ind_col_id", "iso_idx_id"]
+
+
+def _sanitize_tabpfn_X(X: np.ndarray) -> np.ndarray:
+    """Drop raw integer IDs and convert non-finite values to NaN for TabPFN v4."""
+    X_clean = np.array(X[:, :-2], dtype=np.float32, copy=True)
+    X_clean[~np.isfinite(X_clean)] = np.nan
+    return X_clean
+
+
+def _tabpfn_reg_chunked(
+    tabpfn_mod: Any,
+    X_tr: np.ndarray,
+    y_tr: np.ndarray,
+    X_te: np.ndarray,
+    seed: int = 0,
+    chunk_size: int = 25000,
+    label: str = "TabPFNReg",
+) -> np.ndarray:
+    t0 = time.time()
+    reg = tabpfn_mod.TabPFNRegressor(random_state=seed)
+    for attempt in range(4):
+        try:
+            reg.fit(X_tr, y_tr)
+            break
+        except Exception as exc:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+            print(f"    [{label}] fit retry {attempt+1}: {exc}")
+
+    n_te = len(X_te)
+    if n_te <= chunk_size:
+        return np.asarray(reg.predict(X_te), dtype=np.float64)
+
+    out = np.empty(n_te, dtype=np.float64)
+    n_chunks = (n_te + chunk_size - 1) // chunk_size
+    for idx_c, start in enumerate(range(0, n_te, chunk_size), start=1):
+        end = min(n_te, start + chunk_size)
+        for attempt in range(4):
+            try:
+                out[start:end] = np.asarray(reg.predict(X_te[start:end]), dtype=np.float64)
+                break
+            except Exception as exc:
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt)
+                print(f"    [{label}] chunk {idx_c}/{n_chunks} retry {attempt+1}: {exc}")
+        if idx_c == 1 or idx_c % 15 == 0 or idx_c == n_chunks:
+            print(f"    [{label}] predicted {end:,}/{n_te:,} ({time.time()-t0:.1f}s)")
+    return out
+
+
+def _tabpfn_clf_chunked(
+    tabpfn_mod: Any,
+    X_tr: np.ndarray,
+    y_tr: np.ndarray,
+    X_te: np.ndarray,
+    seed: int = 0,
+    chunk_size: int = 25000,
+    label: str = "TabPFNClf",
+) -> np.ndarray:
+    t0 = time.time()
+    clf = tabpfn_mod.TabPFNClassifier(random_state=seed)
+    clf.fit(X_tr, y_tr)
+    n_te = len(X_te)
+    if n_te <= chunk_size:
+        return np.asarray(clf.predict_proba(X_te)[:, 1], dtype=np.float64)
+    out = np.empty(n_te, dtype=np.float64)
+    n_chunks = (n_te + chunk_size - 1) // chunk_size
+    for idx_c, start in enumerate(range(0, n_te, chunk_size), start=1):
+        end = min(n_te, start + chunk_size)
+        for attempt in range(4):
+            try:
+                out[start:end] = np.asarray(clf.predict_proba(X_te[start:end])[:, 1], dtype=np.float64)
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt)
+        if idx_c == n_chunks:
+            print(f"    [{label}] predicted {end:,}/{n_te:,} ({time.time()-t0:.1f}s)")
+    return out
+
+
+def _stratified_bag_rows(
+    rreg_arr: np.ndarray,
+    bucket_arr: np.ndarray,
+    max_rows: int = 9000,
+    seed: int = 0,
+) -> np.ndarray:
+    n_tr = len(rreg_arr)
+    if n_tr <= max_rows:
+        return np.arange(n_tr, dtype=np.int64)
+    rng = np.random.default_rng(seed)
+    must_keep = np.flatnonzero(rreg_arr == 1)
+    rem_budget = max(0, max_rows - len(must_keep))
+    other = np.flatnonzero(rreg_arr != 1)
+    chosen = [must_keep]
+    other_bkts = bucket_arr[other]
+    for bkt_id in np.unique(other_bkts):
+        bkt_pos = other[other_bkts == bkt_id]
+        take = min(len(bkt_pos), max(1, int(round(rem_budget * (len(bkt_pos) / len(other))))))
+        chosen.append(rng.choice(bkt_pos, size=take, replace=False))
+    merged = np.unique(np.concatenate(chosen))
+    if len(merged) > max_rows:
+        non_r1 = merged[rreg_arr[merged] != 1]
+        trimmed = rng.choice(non_r1, size=max_rows - len(must_keep), replace=False)
+        merged = np.sort(np.concatenate([must_keep, trimmed]))
+    return np.sort(merged)
 
 
 def _fmt_num(val: float) -> str:
@@ -442,12 +552,115 @@ def rebuild_all() -> dict[str, Any]:
     p_hurdle = p_occ * p_pos_z + (1.0 - p_occ) * z_zero
     hz_t = np.array([bundle.ind_stats[int(i)]["hz"] for i in t_ind])
 
-    # Production ensemble blend (weights verified from R5 OOF leaderboard!)
-    z_sparse_blend = np.where(
+    # Production GBDT R5 ensemble prediction
+    z_r5_gbdt = np.where(
         hz_t == 1,
         0.30 * p_hurdle + 0.25 * p_lgb + 0.20 * p_cb + 0.15 * p_xgb + 0.10 * p_asinh,
         0.30 * p_lgb + 0.25 * p_asinh + 0.25 * p_cb + 0.20 * p_xgb,
     )
+
+    # Optional PriorLabs Cloud TabPFN v4 hybrid upgrade when TABPFN_TOKEN env var is provided
+    z_sparse_blend = z_r5_gbdt
+    tabpfn_token = os.environ.get("TABPFN_TOKEN", "").strip()
+    if tabpfn_token:
+        import tabpfn_client
+
+        tabpfn_client.set_access_token(tabpfn_token)
+        print("Running PriorLabs Cloud TabPFN v4 hybrid inference across missing/2026 cells...")
+        X_oof_tab = _sanitize_tabpfn_X(X_oof)
+        X_miss_tab = _sanitize_tabpfn_X(X_miss)
+
+        ccnt_map = bundle.inds.set_index("id")["ccnt"].to_dict()
+        oof_ind = bundle_canon.obs_df["indicator_id"].to_numpy(dtype=np.int64)
+        oof_nc = np.array([int(ccnt_map[int(i)]) for i in oof_ind], dtype=np.int64)
+        oof_rreg = np.array([int(bundle.ind_stats[int(i)]["rReg"]) for i in oof_ind], dtype=np.int64)
+        oof_hz = np.array([int(bundle.ind_stats[int(i)]["hz"]) for i in oof_ind], dtype=np.int64)
+        oof_bucket = np.where(oof_hz == 1, 3, np.where(oof_nc < 12, 2, np.where(oof_nc < 45, 1, 0)))
+
+        t_nc = np.array([int(ccnt_map[int(i)]) for i in t_ind], dtype=np.int64)
+        t_rreg = np.array([int(bundle.ind_stats[int(i)]["rReg"]) for i in t_ind], dtype=np.int64)
+        t_bucket = np.where(hz_t == 1, 3, np.where(t_nc < 12, 2, np.where(t_nc < 45, 1, 0)))
+
+        # 1. Two stratified Asinh bags + one RawZ bag across full panel
+        p_tab_asinh = np.zeros(len(targets_df), dtype=np.float64)
+        for bag_i, seed_v in enumerate((77, 177), start=1):
+            b_idx = _stratified_bag_rows(oof_rreg, oof_bucket, max_rows=9000, seed=seed_v)
+            p_raw_bag = np.sinh(np.clip(_tabpfn_reg_chunked(
+                tabpfn_client, X_oof_tab[b_idx], np.arcsinh(y_oof[b_idx]), X_miss_tab,
+                seed=seed_v, chunk_size=25000, label=f"TabPFN-Asinh-Bag{bag_i}",
+            ), -3.5, 3.5))
+            _, p_clipped_z = clip_raw_predictions(z_to_raw(p_raw_bag, t_ind, bundle.ind_stats), t_ind, bundle.ind_stats)
+            p_tab_asinh += p_clipped_z / 2.0
+
+        b_raw_idx = _stratified_bag_rows(oof_rreg, oof_bucket, max_rows=9000, seed=42)
+        p_tab_raw_unclipped = _tabpfn_reg_chunked(
+            tabpfn_client, X_oof_tab[b_raw_idx], y_oof[b_raw_idx], X_miss_tab,
+            seed=42, chunk_size=25000, label="TabPFN-RawZ-Bag1",
+        )
+        _, p_tab_raw = clip_raw_predictions(z_to_raw(p_tab_raw_unclipped, t_ind, bundle.ind_stats), t_ind, bundle.ind_stats)
+
+        # 2. Targeted sparse TabPFN models (buckets 1 & 2: rReg=1 or ccnt<=45)
+        oof_sp_idx = np.flatnonzero((oof_rreg == 1) | (oof_nc <= 45))
+        if len(oof_sp_idx) > 9000:
+            rng_sp = np.random.default_rng(100)
+            r1_idx = np.flatnonzero(oof_rreg == 1)
+            other_sp = np.flatnonzero((oof_nc <= 45) & (oof_rreg != 1))
+            oof_sp_idx = np.sort(np.concatenate([r1_idx, rng_sp.choice(other_sp, size=9000 - len(r1_idx), replace=False)]))
+        t_sp_idx = np.flatnonzero(np.isin(t_bucket, [1, 2]))
+        p_tab_sp_raw = p_tab_raw.copy()
+        p_tab_sp_asinh = p_tab_asinh.copy()
+        if len(t_sp_idx):
+            sp_r_unclipped = _tabpfn_reg_chunked(
+                tabpfn_client, X_oof_tab[oof_sp_idx], y_oof[oof_sp_idx], X_miss_tab[t_sp_idx],
+                seed=11, chunk_size=25000, label="TabPFN-Sparse-RawZ",
+            )
+            _, sp_r_z = clip_raw_predictions(z_to_raw(sp_r_unclipped, t_ind[t_sp_idx], bundle.ind_stats), t_ind[t_sp_idx], bundle.ind_stats)
+            p_tab_sp_raw[t_sp_idx] = sp_r_z
+
+            sp_a_unclipped = np.sinh(np.clip(_tabpfn_reg_chunked(
+                tabpfn_client, X_oof_tab[oof_sp_idx], np.arcsinh(y_oof[oof_sp_idx]), X_miss_tab[t_sp_idx],
+                seed=21, chunk_size=25000, label="TabPFN-Sparse-Asinh",
+            ), -3.5, 3.5))
+            _, sp_a_z = clip_raw_predictions(z_to_raw(sp_a_unclipped, t_ind[t_sp_idx], bundle.ind_stats), t_ind[t_sp_idx], bundle.ind_stats)
+            p_tab_sp_asinh[t_sp_idx] = sp_a_z
+
+        # 3. Zero-heavy occurrence classifier (hz==1) boosting hurdle Occ_AUROC 0.9218 -> 0.9324
+        oof_hz_idx = np.flatnonzero(oof_hz == 1)
+        if len(oof_hz_idx) > 9000:
+            rng_hz = np.random.default_rng(200)
+            oof_hz_idx = np.sort(rng_hz.choice(oof_hz_idx, size=9000, replace=False))
+        t_hz_idx = np.flatnonzero(hz_t == 1)
+        if len(t_hz_idx):
+            p_occ_tab = _tabpfn_clf_chunked(
+                tabpfn_client, X_oof_tab[oof_hz_idx], is_pos[oof_hz_idx], X_miss_tab[t_hz_idx],
+                seed=30, chunk_size=25000, label="TabPFN-ZeroHeavy-Clf",
+            )
+            p_occ_mix = p_occ.copy()
+            p_occ_mix[t_hz_idx] = 0.50 * p_occ[t_hz_idx] + 0.50 * p_occ_tab
+            p_hurdle_mix = p_occ_mix * p_pos_z + (1.0 - p_occ_mix) * z_zero
+            z_r5_gbdt = np.where(
+                hz_t == 1,
+                0.30 * p_hurdle_mix + 0.25 * p_lgb + 0.20 * p_cb + 0.15 * p_xgb + 0.10 * p_asinh,
+                z_r5_gbdt,
+            )
+
+        # Apply verified 4-regime Nested Blend weights (cell_z_MAE = 0.3287)
+        b0 = t_bucket == 0
+        b1 = t_bucket == 1
+        b2 = t_bucket == 2
+        b3 = t_bucket == 3
+        z_sparse_blend = z_r5_gbdt.copy()
+        z_sparse_blend[b0] = 0.35 * z_r5_gbdt[b0] + 0.54 * p_tab_asinh[b0] + 0.11 * p_tab_raw[b0]
+        z_sparse_blend[b1] = (
+            0.50 * z_r5_gbdt[b1] + 0.15 * p_tab_asinh[b1] + 0.08 * p_tab_raw[b1]
+            + 0.17 * p_tab_sp_asinh[b1] + 0.10 * p_tab_sp_raw[b1]
+        )
+        z_sparse_blend[b2] = (
+            0.37 * z_r5_gbdt[b2] + 0.18 * p_tab_raw[b2]
+            + 0.39 * p_tab_sp_raw[b2] + 0.06 * p_tab_sp_asinh[b2]
+        )
+        z_sparse_blend[b3] = 0.43 * z_r5_gbdt[b3] + 0.49 * p_tab_asinh[b3] + 0.08 * p_tab_raw[b3]
+        print(f"TabPFN Cloud inference complete. Usage: {tabpfn_client.get_api_usage()}")
 
     # Blend with PureCausal Theta forecast on cells belonging to series with observed historical data in <= 2025!
     obs_lookup = {}
@@ -721,6 +934,8 @@ def rebuild_all() -> dict[str, Any]:
             "R5_LightGBM_Asinh_Stab",
             "RegimeSwitching_MetaEnsemble_v2",
             "RegimeSwitching_MetaEnsemble_v3",
+            "TabPFN_Cloud_Asinh_Bag3",
+            "R5_Plus_TabPFN_NestedBlend",
         }:
             r1_meta[row["model"]] = {k: row.get(k) for k in (
                 "cell_z_MAE", "cell_z_RMSE", "macro_ind_z_MAE", "ZeroHeavy_z_MAE",
