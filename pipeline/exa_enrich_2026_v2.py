@@ -14,11 +14,13 @@ from .exa_enrich_2026 import (
     EXA_SEARCH_ENDPOINT,
     LITELLM_ORIGIN,
     WORK,
+    build_empirical_decisions,
     extract_json_block,
-    jev_verify_doc,
     load_creds,
+    parse_empirical_decisions,
     pick_model,
     sha256_obj,
+    verify_doc_decisions_or_jev,
 )
 
 PASS2_QUERIES = [
@@ -53,22 +55,28 @@ def exa_search_deep(slug: str, query: str, exa_key: str, client: httpx.Client) -
                 "highlights": {"numSentences": 7, "highlightsPerUrl": 4},
                 "text": {"maxCharacters": 8000},
             },
+            "decisions": build_empirical_decisions(query),
         },
         timeout=45.0,
     )
     resp.raise_for_status()
+    body = resp.json()
+    exa_decisions = parse_empirical_decisions(body.get("decisions"), body.get("requestId"))
     rows = []
-    for r in resp.json().get("results", []):
+    for r in body.get("results", []):
         hl = " ... ".join(str(x).strip() for x in (r.get("highlights") or []) if str(x).strip())
         txt = str(r.get("text") or "").strip()
-        rows.append({
+        row = {
             "slug": slug,
             "url": r.get("url", ""),
             "title": str(r.get("title") or "").strip(),
             "published_date": str(r.get("publishedDate") or "")[:10] or None,
             "highlights": hl[:3200],
             "text": txt[:8000],
-        })
+        }
+        if exa_decisions is not None:
+            row["exa_decisions"] = exa_decisions
+        rows.append(row)
     cf.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
     return rows
 
@@ -130,7 +138,7 @@ def main():
             for d in rows:
                 if not d["url"] or not d["title"]:
                     continue
-                jev = jev_verify_doc(d, creds["litellm"], client)
+                jev = verify_doc_decisions_or_jev(d, creds["litellm"], client)
                 all_docs.append(d)
                 if jev["empirical_authority"] >= 0.65 and jev["contains_2025_2026_figures"] >= 0.45:
                     s = seen_bucket_url.setdefault(bucket, set())
