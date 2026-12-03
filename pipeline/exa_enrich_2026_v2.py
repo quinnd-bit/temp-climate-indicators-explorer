@@ -17,9 +17,9 @@ from .exa_enrich_2026 import (
     build_empirical_decisions,
     extract_json_block,
     load_creds,
-    parse_empirical_decisions,
     pick_model,
     sha256_obj,
+    triage_empirical_search_decisions,
     verify_doc_decisions_or_jev,
 )
 
@@ -61,7 +61,7 @@ def exa_search_deep(slug: str, query: str, exa_key: str, client: httpx.Client) -
     )
     resp.raise_for_status()
     body = resp.json()
-    exa_decisions = parse_empirical_decisions(body.get("decisions"), body.get("requestId"))
+    triage = triage_empirical_search_decisions(body.get("decisions"), body.get("requestId"))
     rows = []
     for r in body.get("results", []):
         hl = " ... ".join(str(x).strip() for x in (r.get("highlights") or []) if str(x).strip())
@@ -74,8 +74,8 @@ def exa_search_deep(slug: str, query: str, exa_key: str, client: httpx.Client) -
             "highlights": hl[:3200],
             "text": txt[:8000],
         }
-        if exa_decisions is not None:
-            row["exa_decisions"] = exa_decisions
+        if triage is not None:
+            row["exa_search_triage"] = triage
         rows.append(row)
     cf.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
     return rows
